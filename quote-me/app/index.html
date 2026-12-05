@@ -5,6 +5,18 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Quote Me</title>
     <meta name="description" content="Record a job-site voice note, review the quote, send the PDF." />
+    <!-- 2026-12-04 OUTAGE FIX: the 2026-11-21 build (index-BV9UqtXs.js) was made without VITE_API_BASE_URL, so the app sent
+         sign-in and sign-up to calasautomations.com/api/... (a static site, answers 405) instead of the Quote Me server.
+         This sends every /api/ call to the real server. Remove it once the app is rebuilt with VITE_API_BASE_URL set. -->
+    <script>
+      (function () {
+        var API = 'https://sitequote.calasdan.workers.dev', f = window.fetch;
+        window.fetch = function (u, o) {
+          if (typeof u === 'string' && u.indexOf('/api/') === 0) u = API + u;
+          return f.call(this, u, o);
+        };
+      })();
+    </script>
     <script type="module" crossorigin src="/quote-me/app/assets/index-BV9UqtXs.js"></script>
     <link rel="stylesheet" crossorigin href="/quote-me/app/assets/index-B8oJmnSy.css">
     <!-- 2026-12-04: the Sign in / Create account tabs were dark text on a dark fill (a global button rule beat the tab rule), so the labels could not be read. -->
