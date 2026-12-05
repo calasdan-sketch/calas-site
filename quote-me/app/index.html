@@ -7,8 +7,22 @@
     <meta name="description" content="Record a job-site voice note, review the quote, send the PDF." />
     <script type="module" crossorigin src="/quote-me/app/assets/index-BV9UqtXs.js"></script>
     <link rel="stylesheet" crossorigin href="/quote-me/app/assets/index-B8oJmnSy.css">
+    <!-- 2026-12-04: the Sign in / Create account tabs were dark text on a dark fill (a global button rule beat the tab rule), so the labels could not be read. -->
+    <style>.auth-tabs button{background:transparent!important}</style>
   </head>
   <body>
     <div id="root"></div>
+    <!-- 2026-12-04: links ending in ?signup (for example from our emails) open straight on "Create account" instead of "Sign in".
+         Remove this once LoginPage reads the link itself (source: ventures/apps/sitequote/app/src/pages/LoginPage.tsx). -->
+    <script>
+      (function () {
+        if (!/[?&#/]signup\b/i.test(location.search + location.hash)) return;
+        var tries = 0, t = setInterval(function () {
+          var tab = [].filter.call(document.querySelectorAll('.auth-tabs [role=tab]'), function (b) { return /create account/i.test(b.textContent); })[0];
+          if (tab) { if (tab.getAttribute('aria-selected') !== 'true') tab.click(); clearInterval(t); }
+          else if (++tries > 80) clearInterval(t);
+        }, 100);
+      })();
+    </script>
   </body>
 </html>
