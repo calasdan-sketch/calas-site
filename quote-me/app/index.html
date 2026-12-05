@@ -20,7 +20,9 @@
     <script type="module" crossorigin src="/quote-me/app/assets/index-BV9UqtXs.js"></script>
     <link rel="stylesheet" crossorigin href="/quote-me/app/assets/index-B8oJmnSy.css">
     <!-- 2026-12-04: the Sign in / Create account tabs were dark text on a dark fill (a global button rule beat the tab rule), so the labels could not be read. -->
-    <style>.auth-tabs button{background:transparent!important}</style>
+    <!-- Same cause for the top menu: muted grey text was sitting on a dark fill. Root cause in the app's CSS: the rule
+         button:not(.secondary):not(.danger):not(.linklike):not(.link-button){background:var(--accent)} outranks 'nav.topbar button' and '.auth-tabs button'. -->
+    <style>.auth-tabs button,nav.topbar button{background:transparent!important}</style>
   </head>
   <body>
     <div id="root"></div>
