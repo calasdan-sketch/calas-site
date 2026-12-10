@@ -10,7 +10,7 @@
          This sends every /api/ call to the real server. Remove it once the app is rebuilt with VITE_API_BASE_URL set. -->
     <script>
       (function () {
-        var API = 'https://sitequote.calasdan.workers.dev', f = window.fetch;
+        var API = 'https://quoteme.calasdan.workers.dev', f = window.fetch;
         window.fetch = function (u, o) {
           if (typeof u === 'string' && u.indexOf('/api/') === 0) u = API + u;
           return f.call(this, u, o);
