@@ -1,0 +1,1804 @@
+<!doctype html>
+<html lang="en-CA"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Magnus LLP Chartered Professional Accountants | website concept</title>
+<meta name="description" content="A website concept prepared for Magnus LLP Chartered Professional Accountants. Not the live site.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>/* Calas mock-up kit: one stylesheet, themed per site through CSS variables set on <body>. */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 var(--body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg,canvas{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+h1,h2,h3{font-family:var(--head);font-weight:var(--hw);line-height:1.05;margin:0;letter-spacing:var(--track);text-transform:var(--caps,none)}
+p{margin:0}
+.wrap{width:min(1180px,92vw);margin-inline:auto}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:4px}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;z-index:99;background:var(--accent);color:var(--on-accent);padding:10px 14px;border-radius:8px}
+
+/* concept ribbon */
+.ribbon{background:#0b1220;color:#cfd8e6;font:500 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 14px}
+.ribbon b{color:#7cc4ea;font-weight:600}
+
+/* scroll progress */
+.bar{position:fixed;inset:0 0 auto 0;height:3px;background:var(--accent);transform-origin:0 50%;transform:scaleX(0);z-index:60}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:50;transition:background .35s,box-shadow .35s,padding .35s;padding:16px 0;background:var(--nav-bg,transparent);color:var(--nav-ink,inherit)}
+.nav.on{background:color-mix(in srgb,var(--nav-bg,var(--bg)) 90%,transparent);backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line);padding:10px 0}
+.nav .wrap{display:flex;align-items:center;gap:28px}
+.brand{font:var(--hw) 21px/1 var(--head);letter-spacing:var(--track);display:flex;align-items:center;gap:10px;margin-right:auto}
+.brand i{width:34px;height:34px;border-radius:var(--r-s);background:var(--accent);color:var(--on-accent);display:grid;place-items:center}
+.brand i svg{width:19px;height:19px}
+.brand img{height:var(--logo-h,46px);width:auto;max-width:none;mix-blend-mode:var(--logo-blend,normal)}
+/* John's Electric: their roadside sign, set in type */
+.sign{display:block;background:#fff;color:#111;border:3px solid #111;box-shadow:0 0 0 2px #fff;padding:5px 12px 6px;text-align:center;font-family:'Barlow Condensed',sans-serif;line-height:1;text-transform:uppercase}
+.sign b{display:block;font-weight:700;font-size:21px;letter-spacing:.06em}
+.sign small{display:block;font-weight:600;font-size:10.5px;letter-spacing:.1em;margin-top:4px;border-top:1.5px solid #111;padding-top:3px}
+/* Magnus LLP: the M mark with the firm name beside it */
+.mlogo{display:flex;align-items:center;gap:12px}
+.mlogo svg{width:46px;height:auto}
+.mlogo b{display:block;font:700 21px/1 var(--head);letter-spacing:.2em}
+.mlogo small{display:block;font:600 8.5px/1 var(--body);letter-spacing:.16em;margin-top:6px;opacity:.85}
+.links{display:flex;gap:26px;font-size:15px;font-weight:500}
+.links a{position:relative;opacity:.82;padding:6px 0}
+.links a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--accent);transform:scaleX(0);transform-origin:0 50%;transition:transform .3s}
+.links a:hover{opacity:1}.links a:hover::after{transform:scaleX(1)}
+.menu{display:none;background:none;border:1px solid color-mix(in srgb,currentColor 28%,transparent);color:inherit;border-radius:10px;width:44px;height:44px;cursor:pointer}
+.menu span{display:block;width:18px;height:2px;background:currentColor;margin:4px auto;transition:transform .3s,opacity .3s}
+
+/* buttons */
+.btn{--bx:0px;--by:0px;display:inline-flex;align-items:center;gap:10px;padding:15px 24px;border-radius:var(--r-b);font:600 16px/1 var(--body);border:1.5px solid transparent;cursor:pointer;transform:translate(var(--bx),var(--by));transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s;white-space:nowrap}
+.btn svg{width:18px;height:18px}
+.btn.pri{background:var(--accent);color:var(--on-accent);box-shadow:0 10px 30px -12px var(--accent)}
+.btn.pri:hover{box-shadow:0 16px 38px -12px var(--accent);filter:brightness(1.06)}
+.btn.sec{border-color:var(--line-2);color:var(--ink)}.btn.sec:hover{background:var(--ink);color:var(--bg)}
+.btn.sm{padding:11px 18px;font-size:15px}
+
+/* hero */
+.hero{position:relative;isolation:isolate;background:var(--bg);color:var(--ink);padding:clamp(56px,9vw,120px) 0 var(--hero-pb,clamp(64px,9vw,120px));min-height:min(100svh,960px);display:grid;align-items:center;margin-top:calc(var(--navh,84px)*-1);padding-top:calc(clamp(56px,9vw,120px) + var(--navh,84px));overflow:hidden}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.hero::after{content:"";position:absolute;inset:0;z-index:-1;background:var(--hero-veil)}
+.hero .wrap{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(28px,5vw,72px);align-items:end}
+.hero.center .wrap{grid-template-columns:1fr;text-align:center;justify-items:center}
+.hero.center::after{background:radial-gradient(46% 42% at 50% 44%,color-mix(in srgb,var(--bg) 86%,transparent) 0%,transparent 100%)}
+.hero.center{padding-bottom:var(--hero-pb,clamp(90px,12vw,170px))}
+.kick{display:inline-flex;align-items:center;gap:10px;font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:22px}
+.kick::before{content:"";width:28px;height:2px;background:var(--accent)}
+.hero h1{font-size:clamp(34px,6.6vw,var(--h1-max,92px));text-wrap:balance}
+.hero h1 em{font-style:var(--em-style);color:var(--accent-ink)}
+.lead{font-size:clamp(18px,1.6vw,21px);max-width:56ch;margin-top:24px;opacity:.86}
+.hero.center .lead{margin-inline:auto}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.hero.center .acts{justify-content:center}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px;padding:0;list-style:none}
+.hero.center .chips{justify-content:center}
+.chips li{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:500;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:color-mix(in srgb,var(--surface) 70%,transparent);backdrop-filter:blur(6px)}
+.chips svg{width:15px;height:15px;color:var(--accent-ink)}
+.w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
+.w>span{display:inline-block;transform:translateY(110%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*55ms + 120ms)}
+@keyframes rise{to{transform:none}}
+
+/* scene controls and hints */
+.fxctl,.fxhint{position:absolute;right:4vw;top:calc(var(--navh,84px) + 20px);z-index:2}
+.fxhint{font:500 13px/1.4 var(--body);opacity:.7;max-width:30ch;text-align:right;padding-right:16px;border-right:2px solid var(--accent)}
+.breaker{display:flex;align-items:center;gap:12px;background:#111;color:#fff;border:1.5px solid rgba(255,255,255,.25);border-radius:10px;padding:10px 16px 10px 10px;font:600 14px/1 var(--body);cursor:pointer;letter-spacing:.04em}
+.breaker i{width:26px;height:44px;border-radius:6px;background:#2a2a2a;position:relative;box-shadow:inset 0 0 0 1.5px #555}
+.breaker i::after{content:"";position:absolute;left:4px;right:4px;top:4px;height:18px;border-radius:4px;background:var(--accent);box-shadow:0 0 16px var(--accent);transition:transform .25s cubic-bezier(.3,1.6,.5,1),background .25s,box-shadow .25s}
+.breaker[aria-pressed=false] i::after{transform:translateY(18px);background:#777;box-shadow:none}
+.breaker b{color:var(--accent)}.breaker[aria-pressed=false] b{color:#999}
+.hero h1 em,.hero .btn.pri,.hero .kick{transition:color .4s,filter .4s,opacity .4s}
+.hero.off h1 em{color:#4a4a4a}.hero.off .btn.pri{filter:grayscale(1) brightness(.5)}.hero.off .kick{opacity:.35}
+.stat-dial{display:grid;gap:8px;background:color-mix(in srgb,var(--surface) 85%,transparent);backdrop-filter:blur(10px);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;font:600 13px/1 var(--body);letter-spacing:.08em;text-transform:uppercase;min-width:230px}
+.stat-dial b{font:800 26px/1 var(--head);color:var(--accent-ink);letter-spacing:0;float:right;margin-top:-6px}
+.stat-dial input{padding:0;border:0;accent-color:var(--accent);height:22px}
+
+/* hero side card */
+.side{background:color-mix(in srgb,var(--surface) 82%,transparent);backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow)}
+.side h2{font-size:21px;margin-bottom:6px}
+.side .big{font:var(--hw) clamp(28px,3vw,38px)/1.1 var(--head);color:var(--accent-ink);display:block;margin:10px 0 4px;letter-spacing:var(--track)}
+.side dl{margin:18px 0 0;display:grid;gap:12px;font-size:15px}
+.side dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.6}
+.side dd{margin:2px 0 0}
+.pulse{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35d07f;box-shadow:0 0 0 0 #35d07f99;animation:pulse 1.8s infinite;margin-right:8px;vertical-align:middle}
+@keyframes pulse{to{box-shadow:0 0 0 12px #35d07f00}}
+
+/* sections */
+section{padding:clamp(64px,9vw,120px) 0;position:relative}
+section.alt{background:var(--surface)}
+section.inv{background:var(--inv-bg);color:var(--inv-ink)}
+.head{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:end;margin-bottom:clamp(32px,5vw,60px)}
+.head h2{font-size:clamp(30px,4.2vw,56px);text-wrap:balance}
+.head p{opacity:.8;max-width:52ch}
+.eyebrow{font:600 13px/1 var(--body);letter-spacing:.16em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:16px;display:block}
+section.inv .eyebrow{color:var(--inv-accent)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--d,0)*80ms)}
+.rv.in{opacity:1;transform:none}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.stat{background:var(--bg);padding:30px 26px}
+section.alt .stat{background:var(--surface)}
+.stat b{display:block;font:var(--hw) clamp(34px,4.2vw,56px)/1 var(--head);letter-spacing:min(var(--track),.02em);color:var(--accent-ink)}
+.stat>span{display:block;margin-top:10px;font-size:15px;opacity:.78}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.card{--mx:50%;--my:50%;position:relative;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;overflow:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .35s,box-shadow .35s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg))}
+.card::before{content:"";position:absolute;inset:0;background:radial-gradient(420px circle at var(--mx) var(--my),color-mix(in srgb,var(--accent) 20%,transparent),transparent 60%);opacity:0;transition:opacity .35s;pointer-events:none}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 55%,var(--line));box-shadow:var(--shadow)}
+.card:hover::before{opacity:1}
+.card .ic{width:48px;height:48px;border-radius:var(--r-s);background:color-mix(in srgb,var(--accent) 16%,transparent);color:var(--accent-ink);display:grid;place-items:center;margin-bottom:20px}
+.card .ic svg{width:24px;height:24px}
+.card h3{font-size:22px;margin-bottom:8px}
+.card p:empty{display:none}
+.card p{font-size:15.5px;opacity:.78}
+.card .tag{font:600 12px/1 var(--body);letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin-bottom:14px;display:block}
+.card .num{position:absolute;right:20px;top:14px;font:var(--hw) 54px/1 var(--head);opacity:.08}
+
+/* split */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:start}
+.split h2{font-size:clamp(30px,4.2vw,56px);margin-bottom:22px;text-wrap:balance}
+.split p+p{margin-top:16px}
+.split p{opacity:.84}
+.ticks{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.ticks li{display:flex;gap:14px;align-items:flex-start;padding:16px 0;border-bottom:1px solid var(--line);font-weight:500}
+.ticks svg{flex:none;width:22px;height:22px;color:var(--accent-ink);margin-top:2px}
+.ticks small{display:block;font-weight:400;opacity:.72;font-size:15px}
+
+/* marquee */
+.mq{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);padding:6px 0}
+.mq div{display:flex;gap:56px;width:max-content;animation:slide 38s linear infinite}
+.mq:hover div{animation-play-state:paused}
+.mq span{font:var(--hw) clamp(22px,2.6vw,34px)/1.2 var(--head);letter-spacing:var(--track);opacity:.55;white-space:nowrap;display:flex;align-items:center;gap:56px}
+.mq span::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* quote */
+.quote{max-width:900px;margin-inline:auto;text-align:center}
+.quote blockquote{margin:0;font:var(--qw) clamp(24px,3.2vw,40px)/1.3 var(--head);letter-spacing:var(--track);text-wrap:balance}
+.quote cite{display:block;margin-top:24px;font-style:normal;font-size:15px;opacity:.7}
+.quote svg{width:44px;height:44px;color:var(--accent);margin:0 auto 24px}
+
+/* offices / people */
+.rows{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row{background:var(--card);padding:26px;transition:background .3s;box-shadow:0 0 0 .5px var(--line)}
+.row:hover{background:color-mix(in srgb,var(--accent) 9%,var(--card))}
+.row h3{font-size:20px;margin-bottom:8px}
+.row p{font-size:15px;opacity:.78}
+.row a{display:inline-block;margin-top:12px;font-weight:600;color:var(--accent-ink);border-bottom:1.5px solid currentColor}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:26px;counter-reset:s}
+.step{position:relative;padding-top:26px;border-top:2px solid var(--line)}
+.step::before{counter-increment:s;content:"0" counter(s);font:600 13px/1 var(--body);letter-spacing:.16em;color:var(--accent-ink)}
+.step::after{content:"";position:absolute;left:0;top:-2px;height:2px;width:0;background:var(--accent);transition:width 1.1s cubic-bezier(.2,.8,.2,1) calc(var(--d,0)*160ms)}
+.step.in::after{width:100%}
+.step h3{font-size:22px;margin:14px 0 8px}
+.step p{font-size:15.5px;opacity:.78}
+
+/* contact */
+.contact{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px)}
+.contact h2 em,.split h2 em,.head h2 em{font-style:var(--em-style);color:var(--accent-ink)}
+section.inv h2 em{color:inherit;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}
+.contact h2{font-size:clamp(32px,4.6vw,60px);margin-bottom:18px;text-wrap:balance}
+.contact .way{display:flex;gap:14px;align-items:center;padding:16px 0;border-bottom:1px solid var(--inv-line)}
+.contact .way svg{width:22px;height:22px;color:var(--inv-accent);flex:none}
+.contact .way b{display:block;font:var(--hw) 22px/1.2 var(--head);letter-spacing:var(--track)}
+.contact .way small{opacity:.7}
+form{background:var(--form-bg);color:var(--form-ink);border-radius:var(--r);padding:clamp(22px,3vw,36px);display:grid;gap:16px;box-shadow:var(--shadow)}
+form h3{font-size:24px}
+label{display:grid;gap:6px;font-size:14px;font-weight:600}
+input,select,textarea{font:400 16px/1.4 var(--body);padding:14px;border-radius:var(--r-s);border:1.5px solid color-mix(in srgb,var(--form-ink) 18%,transparent);background:transparent;color:inherit;width:100%;transition:border-color .25s,box-shadow .25s}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 22%,transparent)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{display:block;font-weight:500}
+.pick input{position:absolute;opacity:0;width:0}
+.pick span{display:block;padding:10px 14px;border-radius:99px;border:1.5px solid color-mix(in srgb,var(--form-ink) 18%,transparent);cursor:pointer;transition:all .2s;font-size:14.5px}
+.pick input:checked+span{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.pick input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.sent{display:none;padding:16px;border-radius:var(--r-s);background:color-mix(in srgb,var(--accent) 16%,transparent);font-size:15px}
+form.done .sent{display:block}
+
+/* footer */
+footer{padding:44px 0 110px;font-size:14.5px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;justify-content:space-between;opacity:.78}
+footer b{font-family:var(--head);font-weight:var(--hw)}
+
+/* sticky call bar, phones only */
+.callbar{display:none}
+
+/* ---------- taste pass (round 5): photographs, flat grounds, ruled lists, a quiet hover layer ---------- */
+
+/* opening: the firm's own logo, then the page lifts in. The hero enters once. */
+.intro{position:fixed;inset:0;z-index:90;display:grid;place-items:center;align-content:center;gap:30px;background:var(--nav-bg,var(--bg));color:var(--nav-ink,var(--ink));pointer-events:none;clip-path:inset(0);animation:lift .8s cubic-bezier(.76,0,.24,1) .9s forwards}
+.intro .brand{margin:0;animation:introin .8s cubic-bezier(.2,.8,.2,1) both}
+.intro i{display:block;width:min(220px,40vw);height:1px;background:color-mix(in srgb,currentColor 18%,transparent);position:relative;overflow:hidden}
+.intro i::after{content:"";position:absolute;inset:0;background:var(--accent);transform-origin:0 50%;animation:fill .9s cubic-bezier(.6,0,.2,1) both}
+@keyframes lift{to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+@keyframes introin{from{opacity:0;transform:scale(1.9)}to{transform:scale(2)}}
+@keyframes fill{from{transform:scaleX(0)}}
+.hero .w>span{animation-delay:calc(var(--i)*55ms + 1250ms)}
+
+/* nothing fades in on scroll: only the hero enters */
+.rv{opacity:1;transform:none;transition:none}
+.hero .rv{opacity:0;transform:translateY(14px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(1.4s + var(--d,0)*80ms)}
+.hero .rv.in{opacity:1;transform:none}
+
+/* type: size and tracking carry the headlines */
+body{font-size:16px;line-height:1.625}
+h1,h2,h3{line-height:1.06}
+.hero h1{font-size:clamp(36px,6vw,var(--h1-max,80px))}
+.head h2,.split h2{font-size:clamp(30px,3.5vw,48px);max-width:18ch}
+.contact h2{font-size:clamp(32px,4vw,56px)}
+.lead{font-size:clamp(17px,1.4vw,20px);max-width:52ch;line-height:1.5}
+.head p,.split p{max-width:56ch}
+.kick,.eyebrow{font:500 14px/1.3 var(--body);letter-spacing:0;text-transform:none}
+.kick::before{display:none}
+.eyebrow:empty{display:none}
+.eyebrow{margin-bottom:18px}
+
+/* rhythm: a section holds a screen */
+section{padding:clamp(88px,13vh,148px) 0}
+section.s-cards,section.s-split,section.s-rows,section.s-steps,section.s-quote,section.inv{min-height:min(100svh,920px);display:grid;align-content:center}
+section>.wrap{min-width:0}
+section.s-stats{padding:clamp(48px,7vh,80px) 0}
+section.s-photos{padding:clamp(48px,7vh,80px) 0 clamp(88px,13vh,148px)}
+section.s-band{padding:0}
+.head{margin-bottom:clamp(40px,6vh,72px)}
+
+/* the hero's facts: a plain line, not pills */
+.chips{gap:0;margin-top:40px}
+.chips li{border:0;border-radius:0;background:none;backdrop-filter:none;padding:2px 18px;border-left:1px solid var(--line-2);font-size:14px}
+.chips li:first-child{padding-left:0;border-left:0}
+.hero.center .chips li:first-child{padding-left:18px}
+.side{backdrop-filter:none;background:var(--surface);box-shadow:none}
+.stat-dial{backdrop-filter:none;background:var(--surface)}
+
+/* buttons step, never glow */
+.btn{transform:none;transition:transform .15s ease-out,background .15s,color .15s,border-color .15s}
+.btn.pri,.btn.pri:hover{box-shadow:none;filter:none}
+.btn:active{transform:translateY(1px) scale(.985);transition-duration:.09s}
+.btn svg{transition:transform .15s ease-out}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px)}
+  .btn.pri:hover{background:color-mix(in srgb,var(--accent) 86%,var(--on-accent))}
+  .btn:hover svg:last-child:not(:first-child){transform:translateX(3px)}
+  .shot:hover img{transform:scale(1.03)}
+}
+.links a.here{opacity:1}.links a.here::after{transform:scaleX(1)}
+
+/* stats: figures on a rule, no box */
+.stats{gap:0 clamp(24px,4vw,56px);background:none;border:0;border-radius:0;overflow:visible}
+.stat,section.alt .stat{background:none;padding:22px 0 0;border-top:1px solid var(--line-2)}
+.stat b{font-size:clamp(34px,3.6vw,52px);font-weight:var(--hw);color:var(--ink)}
+.stat>span{font-size:15px;max-width:26ch;opacity:.72}
+
+/* ruled lists replace the card grid */
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.list.few{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.item{padding:22px 0 30px;border-top:1px solid var(--line-2)}
+.lab{display:block;font:500 13px/1 var(--body);color:var(--accent-ink);margin-bottom:14px}
+.lab:empty{display:none}
+.item h3,.shot h3{font-size:20px;line-height:1.25;letter-spacing:min(var(--track),0em);text-transform:none}
+.item p,.shot p{font-size:15.5px;line-height:1.55;opacity:.74;margin-top:8px;max-width:44ch}
+.item p:empty{display:none}
+.item a{display:inline-block;margin-top:12px;font-weight:500;color:var(--accent-ink);background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .15s}
+.item a:hover{background-size:100% 1px}
+
+/* photographs: the firm's own, plain, one radius */
+.ph,.band{overflow:hidden;border-radius:var(--r);background:var(--surface)}
+.ph img,.band img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.band{border-radius:0;height:min(72svh,46vw)}
+.mosaic{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:clamp(12px,1.4vw,20px);height:min(78svh,54vw)}
+.mosaic .ph:nth-child(1){grid-column:1/8;grid-row:1/3}
+.mosaic .ph:nth-child(2){grid-column:8/13;grid-row:1}
+.mosaic .ph:nth-child(3){grid-column:8/13;grid-row:2}
+.work{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-bottom:clamp(40px,6vh,64px)}
+.shot .ph{aspect-ratio:4/5;margin-bottom:20px}
+.shot .lab{margin-bottom:10px}
+
+/* split, steps */
+.ticks li{padding:18px 0;border-bottom:0;border-top:1px solid var(--line-2);font-weight:500}
+.ticks svg{width:20px;height:20px}
+.step{border-top:1px solid var(--line-2)}
+.step::after{display:none}
+.step::before{font:500 13px/1 var(--body);letter-spacing:0}
+.step h3{font-size:20px}
+
+/* the client names, set as type */
+.names{display:flex;flex-wrap:wrap;gap:.1em .7em;font:var(--hw) clamp(30px,4.6vw,64px)/1.12 var(--head);letter-spacing:var(--track);text-transform:var(--caps,none);margin-top:10px}
+.names span:nth-child(even){opacity:.42}
+
+/* quote: the page's statement, read in word by word */
+.quote{max-width:1000px;text-align:left;margin-inline:0}
+.quote blockquote{font-size:clamp(28px,3.8vw,52px);line-height:1.16}
+.quote cite{margin-top:32px;font-size:15px}
+.fx .quote .q{opacity:.2;transition:opacity .35s}
+.fx .quote .q.lit{opacity:1}
+
+/* contact band and form: flat */
+form{box-shadow:none;border:1px solid color-mix(in srgb,var(--form-ink) 14%,transparent)}
+.contact .way{border-bottom:0;border-top:1px solid var(--inv-line)}
+
+/* 3D scenes: the name of whatever the pointer is near */
+.fxtip{position:absolute;left:0;top:0;z-index:3;pointer-events:none;white-space:nowrap;font:500 13px/1 var(--body);padding:8px 12px;border-radius:99px;background:var(--accent-2);color:#fff;opacity:0;transition:opacity .15s}
+.fxtip.on{opacity:1}
+
+/* ---------- round 7: the hero stays put while the page slides over it; type and pictures keyed to the scroll ---------- */
+.fxlab{position:absolute;left:0;top:0;z-index:1;pointer-events:none;white-space:nowrap;font:500 11px/1 var(--body);letter-spacing:.28em;text-transform:uppercase;color:var(--ink);opacity:0;transition:opacity .3s}
+main>section:not(.hero){z-index:1}
+main>section:not(.hero):not(.alt):not(.inv){background:var(--bg)}
+@media (min-width:900px){
+  .hero.pin{position:sticky;top:0}
+  .hero.pin>.wrap{opacity:calc(1 - var(--hs,0)*1.3);transform:translateY(calc(var(--hs,0)*-60px))}
+}
+
+/* the big line: the firm's own words, pulled sideways by the scroll */
+section.shout{padding:clamp(36px,7vh,96px) 0;overflow:hidden;min-height:0}
+.shout div{display:flex;gap:.55em;width:max-content;white-space:nowrap;font:var(--hw) clamp(60px,12.5vw,210px)/1.02 var(--head);letter-spacing:var(--track);text-transform:var(--caps,none)}
+.shout span:nth-child(even){-webkit-text-fill-color:transparent;-webkit-text-stroke:1.5px var(--accent-ink)}
+
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .shout div{animation:shout linear both;animation-timeline:view()}
+    .ph img,.band img{animation:phin linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+    .head h2,.split h2,.contact h2{animation:h2in linear both;animation-timeline:view();animation-range:entry 0% entry 95%}
+    .item,.stat,.step,.ticks li,.shot h3,.shot p{animation:rowin linear both;animation-timeline:view();animation-range:entry 0% entry 80%}
+    .names span{animation:rowin linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  }
+}
+@keyframes shout{from{transform:translateX(3%)}to{transform:translateX(-42%)}}
+@keyframes phin{from{transform:scale(1.24);clip-path:inset(14%)}to{transform:none;clip-path:inset(0)}}
+@keyframes h2in{from{opacity:0;transform:translateY(54px)}to{opacity:1;transform:none}}
+@keyframes rowin{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+
+/* footer wordmark fills with colour as it arrives */
+footer{padding-top:clamp(56px,8vh,96px)}
+.mark{width:min(1180px,92vw);margin:0 auto 40px;overflow:hidden}
+.mark span{display:inline-block;white-space:nowrap;font:var(--hw) 100px/1.05 var(--head);letter-spacing:var(--track);text-transform:var(--caps,none);-webkit-text-stroke:1px color-mix(in srgb,currentColor 30%,transparent);-webkit-text-fill-color:transparent;background:linear-gradient(90deg,var(--accent-ink) var(--fill,100%),transparent var(--fill,100%));-webkit-background-clip:text;background-clip:text}
+
+@media (max-width:900px){
+  .links{position:fixed;inset:0 0 auto 0;top:0;flex-direction:column;gap:0;background:var(--nav-bg,var(--bg));padding:96px 6vw 28px;transform:translateY(-105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:0 20px 40px -20px #0006;z-index:-1}
+  .links a{padding:16px 0;font-size:20px;border-bottom:1px solid var(--line)}
+  .nav.open .links{transform:none}
+  .nav.open{background:var(--nav-bg,var(--bg))}
+  .nav.open .menu span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+  .nav.open .menu span:nth-child(2){opacity:0}
+  .nav.open .menu span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+  .menu{display:block}
+  .nav .btn{display:none}
+  .hero .wrap,.head,.split,.contact,.two{grid-template-columns:1fr}
+  .fxctl{position:static;margin:0 0 22px;display:inline-block}.fxhint{display:none}
+  .head{gap:14px}
+  .callbar{display:flex;position:fixed;inset:auto 0 0 0;z-index:55;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(14px);border-top:1px solid var(--line)}
+  .callbar .btn{flex:1;justify-content:center;padding:15px 10px}
+  .mosaic,.work{grid-template-columns:1fr}.mosaic .ph{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
+  .split.pic{grid-template-columns:1fr}.band{height:62vw}
+  section.s-quote{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}.w>span{transform:none}.step::after{width:100%}
+  .intro{display:none}.hero .rv{opacity:1;transform:none}
+}
+
+/* Calas offer: sits under the firm's footer in Calas's own plain dress, so it never reads as part of their site */
+.ribbon a{color:#7cc4ea;text-decoration:underline;margin-left:6px}
+.offer{background:#0b1220;color:#e8eef7;font:400 17px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;padding:clamp(64px,10vh,120px) 0 clamp(120px,14vh,150px);position:relative;z-index:5}
+.offer h2{font:650 clamp(32px,4.6vw,58px)/1.05 system-ui,-apple-system,"Segoe UI",sans-serif;letter-spacing:-.02em;text-transform:none;margin:10px 0 18px;color:#fff}
+.offer h3{font:650 22px/1.2 system-ui,sans-serif;letter-spacing:0;text-transform:none;color:#fff}
+.o-eye{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:#7cc4ea;font-weight:600}
+.o-lead{max-width:62ch;color:#b9c5d6;margin-bottom:40px}
+.o-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid #ffffff26;border-bottom:1px solid #ffffff26}
+.o-card{padding:78px 30px 36px;border-left:1px solid #ffffff1c;position:relative}
+.o-card:first-child{border-left:0;padding-left:0}
+.o-card.o-pick{background:#ffffff0d}
+.o-tag{display:inline-block;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#0b1220;background:#7cc4ea;padding:4px 9px;border-radius:3px;font-weight:650;position:absolute;top:34px;left:30px}
+.o-price{font:650 clamp(34px,3.4vw,46px)/1 system-ui,sans-serif;color:#fff;margin:14px 0 6px;letter-spacing:-.02em}
+.o-price small{font-size:15px;font-weight:400;color:#9fb0c6;letter-spacing:0}
+.o-care{color:#9fb0c6;font-size:15px;margin-bottom:16px}
+.o-line{color:#e8eef7;margin-bottom:16px}
+.o-card ul{list-style:none;margin:0;padding:0;font-size:15.5px;color:#c6d1e0}
+.o-card li{padding:9px 0;border-top:1px solid #ffffff14}
+.o-all{color:#9fb0c6;font-size:15px;margin:22px 0 0;max-width:70ch}
+.o-promise{margin:34px 0 26px;max-width:62ch;font-size:19px;color:#c6d1e0}
+.o-promise b{color:#fff;display:block;font-size:clamp(21px,2.1vw,27px);line-height:1.3;margin-bottom:8px;font-weight:650}
+.o-acts{display:flex;flex-wrap:wrap;gap:12px}
+.o-btn{display:inline-flex;align-items:center;padding:16px 26px;border-radius:6px;background:#7cc4ea;color:#0b1220;font-weight:650;transition:transform .2s,background .2s}
+.o-btn:hover{background:#a3d6f1;transform:translateY(-2px)}
+.o-btn.alt{background:transparent;color:#e8eef7;border:1px solid #ffffff40}
+.o-btn.alt:hover{background:#ffffff12}
+.o-btn:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.o-foot{margin-top:44px;font-size:13.5px;color:#8696ad}
+@media (max-width:860px){
+  .o-grid{grid-template-columns:1fr}
+  .o-card,.o-card:first-child{border-left:0;border-top:1px solid #ffffff1c;padding:30px 18px}
+  .o-card:first-child{border-top:0}
+  .o-tag{position:static;margin-bottom:14px}
+  .o-btn{flex:1 1 100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){.o-btn{transition:none}}
+.offer{scroll-margin-top:0}
+.offer .wrap{padding-top:24px}
+</style></head>
+<body style="--bg:#003f82;--ink:#ffffff;--surface:#00346f;--card:#0a4b91;--accent:#77d4ff;--accent-2:#a9b9da;--accent-3:#a9b9da;--accent-ink:#a8e2ff;--on-accent:#00002c;--inv-bg:#ffffff;--inv-ink:#00002c;--inv-accent:#003f82;--inv-line:color-mix(in srgb,#00002c 18%,transparent);--form-bg:#003f82;--form-ink:#ffffff;--hero-veil:radial-gradient(75% 85% at 14% 52%,color-mix(in srgb,#003f82 82%,transparent) 0%,transparent 68%);--shadow:0 30px 60px -30px rgba(0,0,0,.7);--head:&#x27;Cormorant Garamond&#x27;,Georgia,serif;--body:&#x27;Hanken Grotesk&#x27;,system-ui,-apple-system,&#x27;Segoe UI&#x27;,sans-serif;--hw:600;--qw:600;--track:-0.01em;--em-style:italic;--r:2px;--r-s:2px;--r-b:2px;--line:rgba(255,255,255,.13);--line-2:rgba(255,255,255,.34);--fx-line:rgba(255,255,255,.07);--nav-bg:#00002c">
+<div class="intro" aria-hidden="true"><div class="brand"><span class='mlogo'><svg viewBox='0 0 100 85' aria-hidden='true'><rect width='100' height='85' fill='#00002c'/><rect x='4' y='4' width='92' height='77' fill='#fff'/><path d='M23 10h6v66H8z' fill='#1f3f97'/><path d='M71 10h6l15 66H71z' fill='#1f3f97'/><path d='M41 10h18l-9 58z' fill='#7d8085'/></svg><span><b>MAGNUS LLP</b><small>CHARTERED PROFESSIONAL ACCOUNTANTS</small></span></span></div><i></i></div>
+<a class="skip" href="#main">Skip to content</a>
+<p class="ribbon"><b>Concept preview</b> prepared for Magnus LLP Chartered Professional Accountants by Calas Automations. Not the live site. Wording is taken from magnusllp.ca. <a href="#offer">See prices</a></p>
+<div class="bar" aria-hidden="true"></div>
+<header class="nav"><div class="wrap">
+<a class="brand" href="#top" aria-label="Magnus LLP Chartered Professional Accountants"><span class='mlogo'><svg viewBox='0 0 100 85' aria-hidden='true'><rect width='100' height='85' fill='#00002c'/><rect x='4' y='4' width='92' height='77' fill='#fff'/><path d='M23 10h6v66H8z' fill='#1f3f97'/><path d='M71 10h6l15 66H71z' fill='#1f3f97'/><path d='M41 10h18l-9 58z' fill='#7d8085'/></svg><span><b>MAGNUS LLP</b><small>CHARTERED PROFESSIONAL ACCOUNTANTS</small></span></span></a>
+<nav class="links" aria-label="Main"><a href='#services'>Services</a><a href='#clients'>Clients</a><a href='#transactions'>Transactions</a><a href='#careers'>Careers</a><a href='#contact'>Contact</a></nav>
+<a class="btn pri sm" href="tel:+12049424441"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> (204) 942-4441</a>
+<button class="menu" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+</div></header>
+<main id="main">
+<section class="hero " id="top" aria-labelledby="h-hero" style="">
+<canvas data-fx="figures" aria-hidden="true"></canvas>
+<div class="wrap"><div>
+<span class="kick">Chartered Professional Accountants, Winnipeg</span>
+<h1 id="h-hero" data-split>Assurance, tax and advisory. <em>Since 1975.</em></h1>
+<p class="lead rv" style="--d:2">A Winnipeg based professional advisory firm serving owner managed business, not-for-profit organizations and large non-listed entities in Manitoba, Ontario, Saskatchewan, Alberta and British Columbia.</p>
+<div class="acts rv" style="--d:3"><a class="btn pri" href="#contact">Contact the firm <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn sec" href="#services">Our services</a></div>
+<ul class="chips rv" style="--d:4"><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v6c0 4.4 3 7.6 7 9 4-1.4 7-4.6 7-9V6z"/><path d="m9 12 2 2 4-4"/></svg>Participating member of CPAB</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.500"/><path d="M2.500 20c.5-4 3-6 6.500-6s6 2 6.500 6"/><path d="M16 5a3.500 3.500 0 0 1 0 6.500M18 14c2 .800 3.200 2.800 3.500 6"/></svg>15 Chartered Professional Accountants</li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>Clients in five provinces</li></ul>
+</div></div></section>
+<section class='s-stats'><div class='wrap'><div class='stats'><div class='stat rv'><b>1975</b><span>Serving clients since</span></div><div class='stat rv'><b>~<span data-count='25'>0</span></b><span>Professional staff</span></div><div class='stat rv'><b><span data-count='15'>0</span></b><span>Chartered Professional Accountants</span></div><div class='stat rv'><b><span data-count='500'>0</span>+</b><span>Corporate T2 returns prepared each year</span></div></div></div></section>
+<section class='alt s-cards' id='services'><div class='wrap'><div class='head'><div class='rv'><span class='eyebrow'>Services</span><h2 class='sp' id='h1'>Four practice areas, each led by a <em>partner who knows it.</em></h2></div><p class='rv' style='--d:1'>All of our partners have general knowledge of each area. Certain areas are monitored by the partner with the specific knowledge, working closely with the partner in charge of the client.</p></div><div class='list few'><article class='item'><span class='lab'>01</span><h3>Assurance</h3><p>Audit, review and compilation engagements for owner-managed business, not-for-profit entities and public entities.</p></article><article class='item'><span class='lab'>02</span><h3>Taxation</h3><p>Corporate T2 compliance, tax planning, commodity taxes, and U.S. and international structures.</p></article><article class='item'><span class='lab'>03</span><h3>Estate Planning</h3><p>The orderly and tax effective transfer of assets to your intended beneficiaries.</p></article><article class='item'><span class='lab'>04</span><h3>Transaction Support</h3><p>Due diligence, valuation, cash flow analysis and financing for transactions from $1 million to $20 million.</p></article></div></div></section>
+<section class='s-rows' id='clients'><div class='wrap'><div class='head'><div class='rv'><span class='eyebrow'>Our clients</span><h2 class='sp' id='h2'>Three kinds of client, <em>one standard.</em></h2></div></div><div class='list few'><div class='item'><h3>Owner-managed business</h3><p>The largest part of our practice. Manufacturing, distribution, retail and service clients, from small operations up to $100+ million in annual revenue.</p></div><div class='item'><h3>Not-for-profit entities</h3><p>Audit services for Manitoba based entities with annual budgets of up to $20 million, by a focused team that knows the sector.</p></div><div class='item'><h3>Large non-listed entities</h3><p>Audit services for large private entities, usually reporting under IFRS, working closely with their audit committees.</p></div></div></div></section>
+<section class='alt s-quote'><div class='wrap'><figure class='quote'><blockquote>Our firm is one of only a handful of local firms that continue to be members in good standing with CPAB.</blockquote><cite>Canadian Public Accountability Board participating member</cite></figure></div></section>
+<section class='s-steps' id='transactions'><div class='wrap'><div class='head'><div class='rv'><span class='eyebrow'>Transaction support</span><h2 class='sp' id='h4'>From first look to <em>closing.</em></h2></div><p class='rv' style='--d:1'>Targeted primarily at transactions with values from $1 million to $20 million, tailored to each client.</p></div><div class='steps'><div class='step' style='--d:0'><h3>Planning</h3><p>Evaluation of the deal or opportunity, development of the letter of intent, and limited access due diligence.</p></div><div class='step' style='--d:1'><h3>Evaluation</h3><p>Business valuation, detailed due diligence review, tax review and synergy analysis.</p></div><div class='step' style='--d:2'><h3>Execution</h3><p>Purchase and sale agreements, tax structuring review, and help with financing the transaction.</p></div></div></div></section>
+<section class='alt s-split' id='careers'><div class='wrap'><div class='split'><div><span class='eyebrow'>CPA students and careers</span><h2 id='h5'>A firm that <em>invests</em> in its students.</h2><p>Our environment is focused on a balance between work and personal life. From top to bottom, Magnus maintains an open door policy for all staff.</p><p>We are a growing firm and encourage growth from within.</p></div><ul class='ticks'><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>CPA student dues, module fees and CFE fees paid by the firm</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Paid time off for sessions and study time</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>A mentor for each student who has completed the program</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Flexible hours and three weeks vacation from the start</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg><span>Files are 100% paperless</span></li></ul></div></div></section>
+<section class='shout' aria-hidden='true'><div><span>Assurance, tax and advisory.</span><span>Assurance, tax and advisory.</span><span>Assurance, tax and advisory.</span><span>Assurance, tax and advisory.</span></div></section>
+<section class='inv' id='contact' aria-labelledby='hc'><div class='wrap contact'><div class='rv'><span class='eyebrow'>Contact</span><h2 class='sp' id='hc'>Start with a <em>conversation.</em></h2><p style='opacity:.8;margin-bottom:22px'>For more information about Magnus LLP Chartered Professional Accountants and what we offer.</p><a class='way' href='tel:+12049424441'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg><span><b>(204) 942-4441</b><small>Brian T. Highfield, CPA, CA</small></span></a><a class='way' href='mailto:BTH@MagnusLLP.ca'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><span><b>BTH@MagnusLLP.ca</b><small>Email</small></span></a><div class='way'><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.800 7 11 7 11"/><circle cx="12" cy="10" r="2.5"/></svg><span><b>430 - Five Donald Street, Winnipeg, MB R3L 2T4</b><small>Contact: Brian T. Highfield, CPA, CA</small></span></div></div><form class='rv' style='--d:1' novalidate><h3>Contact the firm</h3><fieldset style='border:0;padding:0;margin:0'><legend style='font-size:14px;font-weight:600;margin-bottom:8px'>Area of interest</legend><div class='pick'><label><input type='radio' name='need' value='Assurance' checked><span>Assurance</span></label><label><input type='radio' name='need' value='Taxation'><span>Taxation</span></label><label><input type='radio' name='need' value='Estate planning'><span>Estate planning</span></label><label><input type='radio' name='need' value='Transaction support'><span>Transaction support</span></label><label><input type='radio' name='need' value='Careers'><span>Careers</span></label></div></fieldset><div class='two'><label>Name<input name='name' autocomplete='name' required></label><label>Phone<input name='phone' type='tel' autocomplete='tel' inputmode='tel'></label></div><label>Email<input name='email' type='email' autocomplete='email'></label><label>How can we help?<textarea name='msg' rows='3'></textarea></label><button class='btn pri' type='submit'>Send message <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button><p class='sent' tabindex='-1' role='status'>Preview only: nothing was sent. On the live site this would go straight to Magnus LLP Chartered Professional Accountants.</p></form></div></section>
+</main>
+<footer><div class="mark" aria-hidden="true"><span>Magnus LLP</span></div><div class="wrap"><span><b>Magnus LLP Chartered Professional Accountants</b> &middot; 430 - Five Donald Street, Winnipeg, MB R3L 2T4</span><span>(204) 942-4441</span>
+<span>Concept by Calas Automations, Winnipeg &middot; office@calasautomations.com &middot; 431-244-9026</span></div></footer>
+<section class='offer' id='offer' aria-labelledby='h-offer'><div class='wrap'><span class='o-eye'>From Calas Automations, Winnipeg</span><h2 id='h-offer'>Like it? It can be your website.</h2><p class='o-lead'>Three fixed prices. Each one uses your own logo, colours, words and photographs, and each is checked on a real phone before you see it.</p><div class='o-grid'><article class='o-card'><h3>Essential</h3><p class='o-price'>C$1,200<small> one time</small></p><p class='o-care'>then C$59 a month for care</p><p class='o-line'>A clean one-page site in your own logo, colours and words.</p><ul><li>One page</li><li>A lighter animated top section</li><li>Up to 5 of your own photographs</li><li>Contact form</li><li>Basic Google setup</li><li>30 minutes of changes a month</li><li>Live in 5 working days</li></ul></article><article class='o-card o-pick'><span class='o-tag'>The one you are looking at</span><h3>Signature</h3><p class='o-price'>C$2,900<small> one time</small></p><p class='o-care'>then C$129 a month for care</p><p class='o-line'>The page you have just scrolled through, live on your domain.</p><ul><li>One long page plus contact</li><li>The interactive 3D top section</li><li>Up to 15 of your own photographs</li><li>Form that emails your office</li><li>Google setup and Business Profile tidy-up</li><li>1 hour of changes a month</li><li>Live in 10 working days</li></ul></article><article class='o-card'><h3>Flagship</h3><p class='o-price'>C$5,900<small> one time</small></p><p class='o-care'>then C$249 a month for care</p><p class='o-line'>This page, plus a full site built around it.</p><ul><li>Up to 8 pages: services, team, careers, locations</li><li>The 3D top section plus a short film of your work</li><li>Unlimited photographs</li><li>Form plus online booking or quote request</li><li>A search page for each service</li><li>3 hours of changes a month, done first</li><li>Live in 3 to 4 weeks</li></ul></article></div><p class='o-all'>Every level includes hosting, security updates, backups and a site that fits a phone. Prices are in Canadian dollars, plus tax.</p><p class='o-promise'><b>You pay nothing until it is live on your domain and you have approved it.</b> Monthly care starts the day you go live. You own the site and the domain.</p><div class='o-acts'><a class='o-btn' href='mailto:office@calasautomations.com?subject=Website%20for%20Magnus%20LLP'>Make this my site</a><a class='o-btn alt' href='tel:+14312449026'>Call 431-244-9026</a></div><p class='o-foot'>Calas Automations Inc. &middot; office@calasautomations.com &middot; 431-244-9026. This preview is unlisted: it does not appear on Google.</p></div></section>
+<div class="callbar"><a class="btn pri" href="tel:+12049424441"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg> Call</a><a class="btn sec" href="#contact">Contact</a></div>
+<script src="three.min.js"></script>
+<script>/* 3D hero scenes (three.js). Used when WebGL is there; the flat scene in scenes.js is the fallback.
+   Each scene gets the same stage `s` as a flat one, plus s.gl (the renderer) and s.canvas, and returns { seed(), draw(t) }. */
+window.SCENES3D = {};
+window.S3 = (() => {
+  const T = window.THREE;
+  const disc = (stops) => {
+    const c = document.createElement("canvas");
+    c.width = c.height = 64;
+    const g = c.getContext("2d"), grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
+    stops.forEach(([at, a]) => grad.addColorStop(at, `rgba(255,255,255,${a})`));
+    g.fillStyle = grad;
+    g.fillRect(0, 0, 64, 64);
+    return new T.CanvasTexture(c);
+  };
+  let glow = null, dot = null;
+  const glowTex = () => glow || (glow = disc([[0, 1], [0.3, 0.5], [1, 0]]));
+  const dotTex = () => dot || (dot = disc([[0, 1], [0.8, 1], [0.9, 0], [1, 0]]));
+
+  /* drag with the mouse to turn the model; it keeps a little spin after release */
+  const drag = (s, inside, gain = () => 0.006) => {
+    const st = { yaw: 0, vel: 0, held: false };
+    const free = (e) => !e.target.closest("a,button,input,label,textarea");
+    const at = (e) => { const box = s.canvas.getBoundingClientRect(); return [e.clientX - box.left, e.clientY - box.top]; };
+    let lastX = 0;
+    s.hero.addEventListener("pointerdown", (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0 || !free(e) || !inside(...at(e))) return;
+      st.held = true; lastX = e.clientX;
+      s.hero.setPointerCapture(e.pointerId);
+      s.hero.style.cursor = "grabbing";
+      e.preventDefault();
+    });
+    s.hero.addEventListener("pointermove", (e) => {
+      if (st.held) { st.vel = (e.clientX - lastX) * gain(); st.yaw += st.vel; lastX = e.clientX; return; }
+      if (e.pointerType === "mouse") s.hero.style.cursor = free(e) && inside(...at(e)) ? "grab" : "";
+    });
+    const drop = () => { st.held = false; s.hero.style.cursor = ""; };
+    s.hero.addEventListener("pointerup", drop);
+    s.hero.addEventListener("pointercancel", drop);
+    st.step = () => { if (!st.held) { st.yaw += st.vel; st.vel *= 0.94; } };
+    return st;
+  };
+  return { T, glowTex, dotTex, drag };
+})();
+/* Shared helpers for the 3D scenes: where the model sits in the hero, and how the camera frames it. */
+Object.assign(window.S3, (() => {
+  const T = window.THREE;
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const ease = (v) => 1 - Math.pow(1 - clamp(v), 3);
+  /* the model's area: the right side on a desktop, the whole hero (and fainter) on a phone */
+  const region = (s, wide = 0.46) => (s.w < 900
+    ? { x: s.w * 0.04, y: s.h * 0.1, w: s.w * 0.92, h: s.h * 0.5, dim: 0.32 }
+    : { x: s.w * (1 - wide - 0.02), y: s.h * 0.2, w: s.w * wide, h: s.h * 0.6, dim: 1 });
+  /* point a perspective camera so `units` of model fill the box, looking at height lookY from angle `lift` */
+  const aim = (s, cam, box, units, lookY = 0, lift = 0.3) => {
+    s.canvas.style.opacity = box.dim;
+    cam.aspect = s.w / s.h;
+    const unit = units / Math.min(box.w, box.h * 1.5), dist = s.h * unit / (2 * Math.tan(cam.fov * Math.PI / 360));
+    cam.position.set(0, lookY + dist * Math.sin(lift), dist * Math.cos(lift));
+    cam.lookAt(0, lookY, 0);
+    cam.setViewOffset(s.w, s.h, s.w / 2 - (box.x + box.w / 2), s.h / 2 - (box.y + box.h / 2), s.w, s.h);
+    cam.updateProjectionMatrix();
+    return dist;
+  };
+  /* a tube along straight runs that can draw itself in: part(0..1) */
+  const pipe = (parent, pts, tint, radius, extra = {}) => {
+    const path = new T.CurvePath();
+    for (let i = 0; i < pts.length - 1; i++) path.add(new T.LineCurve3(pts[i], pts[i + 1]));
+    const n = Math.max(2, Math.ceil(path.getLength() * 10)), sides = 6;
+    const mesh = new T.Mesh(new T.TubeGeometry(path, n, radius, sides), new T.MeshBasicMaterial({ color: tint, transparent: true, ...extra }));
+    parent.add(mesh);
+    return { mesh, path, part: (u) => mesh.geometry.setDrawRange(0, Math.floor(clamp(u) * n) * sides * 6) };
+  };
+  const glowSprite = (parent, tint, size) => {
+    const sp = new T.Sprite(new T.SpriteMaterial({ map: window.S3.glowTex(), color: tint, blending: T.AdditiveBlending, depthWrite: false, transparent: true }));
+    sp.scale.setScalar(size); parent.add(sp);
+    return sp;
+  };
+  return { clamp, ease, region, aim, pipe, glowSprite };
+})());
+/* Star Produce: the globe, with land as dots, their seven offices marked, and produce arriving from the south.
+   Office places are from their own offices list. The two growing regions (Chile, northern Mexico) are the ones
+   their own site photographs name; the lines between them are a picture, not a shipping map. */
+window.SCENES3D.globe = (s) => {
+  const { T, dotTex, drag } = window.S3, { gl, col } = s;
+  const D = Math.PI / 180, MW = 360, MH = 180;
+  const vec = (lat, lon, r = 1) => new T.Vector3(Math.cos(lat * D) * Math.sin(lon * D) * r, Math.sin(lat * D) * r, Math.cos(lat * D) * Math.cos(lon * D) * r);
+  const mask = Uint8Array.from(atob(window.LAND_MASK), (ch) => ch.charCodeAt(0));
+  const land = (lat, lon) => {
+    const i = Math.min(MH - 1, Math.floor((90 - lat) / 180 * MH)) * MW + Math.min(MW - 1, Math.floor((lon + 180) / 360 * MW));
+    return (mask[i >> 3] >> (7 - (i & 7))) & 1;
+  };
+  const OFFICES = [[52.13, -106.67, "Saskatoon head office"], [51.05, -114.07, "Calgary office and warehouse"], [49.1, -122.8, "Vancouver office and warehouse"],
+    [49.9, -97.14, "Winnipeg office"], [26.14, -81.79, "Florida office"], [31.34, -110.94, "Arizona office"], [47.38, -122.23, "Washington office"]];
+  const FIELDS = [[-33.4, -70.7], [25.5, -103.4]];
+  const ROUTES = [[0, 4], [0, 6], [0, 2], [1, 5], [1, 1], [1, 0], [1, 3]];           /* field -> office */
+
+  const scene = new T.Scene(), cam = new T.OrthographicCamera(-1, 1, 1, -1, -4000, 4000);
+  const tilt = new T.Group(), ball = new T.Group();
+  tilt.add(ball); scene.add(tilt);
+  tilt.rotation.x = -14 * D;
+  scene.add(new T.AmbientLight("#ffffff", 2.4));
+  const sun = new T.DirectionalLight("#ffffff", 1.1);
+  sun.position.set(-1, 1.2, 1.4); scene.add(sun);
+  ball.add(new T.Mesh(new T.SphereGeometry(1, 96, 64), new T.MeshLambertMaterial({ color: "#f3f7ec" })));
+  const halo = new T.Mesh(new T.SphereGeometry(1.2, 64, 48), new T.ShaderMaterial({
+    side: T.BackSide, transparent: true, depthWrite: false, uniforms: { tint: { value: new T.Color(col.accent3) } },
+    vertexShader: "varying vec3 n; void main(){ n = normalize(normalMatrix * normal); gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }",
+    fragmentShader: "uniform vec3 tint; varying vec3 n; void main(){ float a = pow(clamp(-n.z / 0.56, 0.0, 1.0), 2.4) * 0.34; gl_FragColor = vec4(tint, a); }",
+  }));
+  tilt.add(halo);
+
+  const spots = [];
+  for (let i = 0, N = 26000; i < N; i++) {
+    const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.399963, x = Math.cos(a) * r, z = Math.sin(a) * r;
+    if (land(Math.asin(y) / D, Math.atan2(x, z) / D)) spots.push(x * 1.004, y * 1.004, z * 1.004);
+  }
+  const dotGeo = new T.BufferGeometry();
+  dotGeo.setAttribute("position", new T.Float32BufferAttribute(spots, 3));
+  const dots = new T.PointsMaterial({ color: col.accent, size: 3, sizeAttenuation: false, map: dotTex(), alphaTest: 0.5 });
+  ball.add(new T.Points(dotGeo, dots));
+
+  const out = new T.Vector3(0, 0, 1);
+  const pin = (lat, lon, tint, size) => {
+    const g = new T.Group(), p = vec(lat, lon, 1.008);
+    g.position.copy(p); g.quaternion.setFromUnitVectors(out, p.clone().normalize());
+    g.add(new T.Mesh(new T.CircleGeometry(size, 24), new T.MeshBasicMaterial({ color: tint })));
+    const ring = new T.Mesh(new T.RingGeometry(size * 1.5, size * 1.8, 40), new T.MeshBasicMaterial({ color: tint, transparent: true }));
+    g.add(ring); ball.add(g);
+    return { g, ring };
+  };
+  const offices = OFFICES.map(([lat, lon, name], i) => ({ ...pin(lat, lon, col.accent2, 0.011), name, phase: i * 0.37 }));
+  FIELDS.forEach(([lat, lon]) => pin(lat, lon, col.accent3, 0.014).ring.scale.setScalar(1.2));
+
+  const RAD = 6, SEG = 90;
+  const routes = ROUTES.map(([f, o], i) => {
+    const a = vec(...FIELDS[f]), b = vec(OFFICES[o][0], OFFICES[o][1]), span = a.angleTo(b), pts = [];
+    for (let k = 0; k <= 40; k++) pts.push(a.clone().lerp(b, k / 40).normalize().multiplyScalar(1.01 + span * 0.16 * Math.sin(Math.PI * k / 40)));
+    const curve = new T.CatmullRomCurve3(pts);
+    const trail = new T.Line(new T.BufferGeometry().setFromPoints(curve.getPoints(80)), new T.LineBasicMaterial({ color: col.accent2, transparent: true, opacity: 0.16 }));
+    const tube = new T.Mesh(new T.TubeGeometry(curve, SEG, 0.0042, RAD), new T.MeshBasicMaterial({ color: i % 2 ? col.accent2 : col.accent3 }));
+    ball.add(trail, tube);
+    return { tube, phase: i * 0.21, speed: 0.16 + (i % 3) * 0.03 };
+  });
+
+  const tip = document.createElement("div");
+  tip.className = "fxtip"; tip.setAttribute("aria-hidden", "true");
+  s.hero.append(tip);
+  let R = 400, cy = 0;
+  const turn = drag(s, (x, y) => Math.hypot(x - s.w / 2, y - cy) < R, () => 1 / R);
+  const spot = new T.Vector3();
+
+  return {
+    seed() {
+      R = Math.max(s.w * 0.44, 360); cy = s.h + R * 0.5;
+      cam.left = -s.w / 2; cam.right = s.w / 2; cam.top = s.h / 2; cam.bottom = -s.h / 2; cam.updateProjectionMatrix();
+      tilt.position.set(0, s.h / 2 - cy, 0); tilt.scale.setScalar(R);
+      dots.size = Math.max(2.2, R * 0.0052);
+    },
+    draw(t) {
+      turn.step();
+      if (!turn.held) turn.yaw *= 0.994;                                               /* drift back to North America */
+      ball.rotation.y = 100 * D + Math.sin(t * 0.2) * 0.26 + turn.yaw - s.scroll * 0.9;
+      tilt.position.y = s.h / 2 - cy + s.scroll * R * 0.85; tilt.rotation.x = (-14 + s.scroll * 22) * D;
+      offices.forEach((o) => {
+        const u = (t * 0.45 + o.phase) % 1;
+        o.ring.scale.setScalar(1 + u * 2.2); o.ring.material.opacity = 0.8 * (1 - u);
+      });
+      routes.forEach((r) => {
+        const head = s.still ? 1 : ((t * r.speed + r.phase) % 1) * 1.5, from = Math.max(0, head - 0.5), to = Math.min(1, head);
+        r.tube.geometry.setDrawRange(Math.floor(from * SEG) * RAD * 6, Math.max(0, Math.floor((to - from) * SEG)) * RAD * 6);
+      });
+      gl.render(scene, cam);
+      let near = null, best = 30;
+      if (s.ptr.on && !turn.held) offices.forEach((o) => {
+        o.g.getWorldPosition(spot);
+        if (spot.z < R * 0.12) return;
+        const d = Math.hypot(spot.x + s.w / 2 - s.ptr.x, s.h / 2 - spot.y - s.ptr.y);
+        if (d < best) { best = d; near = { name: o.name, x: spot.x + s.w / 2, y: s.h / 2 - spot.y }; }
+      });
+      tip.classList.toggle("on", !!near);
+      if (near) { tip.textContent = near.name; tip.style.transform = `translate(${near.x}px,${near.y}px) translate(-50%,-150%)`; }
+    },
+  };
+};
+/* Sykes Electric: a glass house you can turn. The new wiring runs from the panel and switches each room on;
+   flip the switch to see the old knob and tube that was in the walls before. */
+window.SCENES3D.xray = (s) => {
+  const { T, glowTex, drag } = window.S3, { gl, col } = s;
+  const clamp = (v) => Math.max(0, Math.min(1, v));
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 200), house = new T.Group();
+  scene.add(house);
+
+  /* the frame: walls, floors, roof, chimney, windows and door, drawn as lines */
+  const seg = [], faint = [], top = [];
+  const run = (list, ...p) => { for (let i = 0; i < p.length - 1; i++) list.push(p[i], p[i + 1]); };
+  const rect = (list, a, b, c, d) => run(list, a, b, c, d, a);
+  [-3.5, 3.5].forEach((z) => rect(seg, V(-5, 0, z), V(5, 0, z), V(5, 5.4, z), V(-5, 5.4, z)));
+  [-5, 5].forEach((x) => {
+    run(seg, V(x, 0, -3.5), V(x, 0, 3.5)); run(seg, V(x, 5.4, -3.5), V(x, 5.4, 3.5));
+    run(top, V(x, 5.4, 3.5), V(x, 7.9, 0), V(x, 5.4, -3.5));
+    const e = x * 1.08;
+    run(top, V(e, 5.3, 3.95), V(e, 8.15, 0), V(e, 5.3, -3.95));
+  });
+  [[5.3, 3.95], [8.15, 0], [5.3, -3.95]].forEach(([y, z]) => run(top, V(-5.4, y, z), V(5.4, y, z)));
+  rect(faint, V(-5, 2.7, -3.5), V(5, 2.7, -3.5), V(5, 2.7, 3.5), V(-5, 2.7, 3.5));
+  rect(faint, V(-0.8, 0, -3.5), V(-0.8, 0, 3.5), V(-0.8, 2.7, 3.5), V(-0.8, 2.7, -3.5));
+  rect(faint, V(1.5, 2.7, -3.5), V(1.5, 2.7, 3.5), V(1.5, 5.4, 3.5), V(1.5, 5.4, -3.5));
+  for (let x = -4.4; x < 5; x += 0.6) [-3.5, 3.5].forEach((z) => run(faint, V(x, 0, z), V(x, 5.4, z)));
+  [[-3.6, 3.5, 1.7, 1.2], [2, 3.5, 1.9, 1.2], [1.4, 0.9, 2.2, 1.3]].forEach(([x, y, w, h]) => {
+    rect(seg, V(x, y, 3.5), V(x + w, y, 3.5), V(x + w, y + h, 3.5), V(x, y + h, 3.5));
+    run(seg, V(x + w / 2, y, 3.5), V(x + w / 2, y + h, 3.5)); run(seg, V(x, y + h / 2, 3.5), V(x + w, y + h / 2, 3.5));
+  });
+  rect(seg, V(-3.1, 0, 3.5), V(-2, 0, 3.5), V(-2, 2.15, 3.5), V(-3.1, 2.15, 3.5));
+  [-1.5, -0.6].forEach((z) => [2.6, 3.5].forEach((x) => run(top, V(x, 6.2, z), V(x, 9, z))));
+  rect(top, V(2.6, 9, -1.5), V(3.5, 9, -1.5), V(3.5, 9, -0.6), V(2.6, 9, -0.6));
+  const lines = (list, opacity) => { const l = new T.LineSegments(new T.BufferGeometry().setFromPoints(list), new T.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity })); house.add(l); return l; };
+  lines(seg, 0.62); lines(faint, 0.13);
+  const roof = lines(top, 0.62);
+  const glass = new T.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.035, depthWrite: false, side: T.DoubleSide });
+  const shell = new T.Mesh(new T.BoxGeometry(10, 5.4, 7), glass);
+  shell.position.y = 2.7; house.add(shell);
+  const pad = new T.Mesh(new T.CircleGeometry(9.5, 72), new T.MeshBasicMaterial({ color: "#ffffff", transparent: true, opacity: 0.045, depthWrite: false }));
+  pad.rotation.x = -Math.PI / 2; pad.position.y = -0.02; house.add(pad);
+
+  /* wiring: each run is a tube that draws itself from `at` (0..1 of the whole job) */
+  const SEG_PER = 10, RAD = 5;
+  const wire = (pts, tint, radius, extra = {}) => {
+    const path = new T.CurvePath();
+    for (let i = 0; i < pts.length - 1; i++) path.add(new T.LineCurve3(pts[i], pts[i + 1]));
+    const n = Math.ceil(path.getLength() * SEG_PER);
+    const mesh = new T.Mesh(new T.TubeGeometry(path, n, radius, RAD), new T.MeshBasicMaterial({ color: tint, transparent: true, ...extra }));
+    house.add(mesh);
+    return { mesh, n };
+  };
+  const NEW = [
+    [0, [V(-4.9, 1.6, 1.5), V(-4.9, 2.6, 1.5), V(-4.9, 2.6, 0), V(4.9, 2.6, 0), V(4.9, 0.45, 0)]],
+    [0.2, [V(-4, 2.6, 0), V(-4, 2.6, 3.4), V(-4, 0.45, 3.4)]],
+    [0.3, [V(-0.8, 2.6, 0), V(-0.8, 5.3, 0), V(-4.4, 5.3, 0)]],
+    [0.45, [V(-0.8, 5.3, 0), V(4.4, 5.3, 0)]],
+    [0.5, [V(2.6, 2.6, 0), V(2.6, 2.6, -3.4), V(2.6, 0.45, -3.4)]],
+    [0.6, [V(-2.6, 5.3, 0), V(-2.6, 5.3, -3.4), V(-2.6, 3.15, -3.4)]],
+    [0.7, [V(0.6, 5.3, 0), V(0.6, 5.3, 3.4), V(0.6, 3.15, 3.4)]],
+  ].map(([at, pts]) => ({ at, core: wire(pts, col.accent, 0.05), aura: wire(pts, col.accent, 0.16, { opacity: 0.16, blending: T.AdditiveBlending, depthWrite: false }), end: pts[pts.length - 1] }));
+  const OLD_PATHS = [[V(-4.8, 5.3, -2.2), V(4.8, 5.3, -2.2)], [V(-4.8, 5.3, 2.2), V(4.8, 5.3, 2.2)], [V(4.9, 5.3, 2.2), V(4.9, 0.6, 2.2)],
+    [V(-4.8, 2.6, 2.4), V(1.6, 2.6, 2.4), V(1.6, 2.6, -3.2)], [V(-4.9, 5.3, -2.2), V(-4.9, 0.6, -2.2)]];
+  const OLD = OLD_PATHS.map((pts) => wire(pts, "#ff5a3c", 0.04));
+  const knobMat = new T.MeshBasicMaterial({ color: "#ffe3da", transparent: true }), knobs = [];
+  OLD_PATHS.forEach((pts) => { for (let i = 0; i < pts.length - 1; i++) for (let k = 0, n = Math.round(pts[i].distanceTo(pts[i + 1]) / 1.2); k <= n; k++) knobs.push(pts[i].clone().lerp(pts[i + 1], k / n)); });
+  knobs.forEach((p) => { const m = new T.Mesh(new T.SphereGeometry(0.09, 8, 6), knobMat); m.position.copy(p); house.add(m); });
+
+  const sprite = (tint, size) => { const sp = new T.Sprite(new T.SpriteMaterial({ map: glowTex(), color: tint, blending: T.AdditiveBlending, depthWrite: false, transparent: true })); sp.scale.setScalar(size); house.add(sp); return sp; };
+  const lamps = [[-3, 2.45, 0, 0.14], [2, 2.45, 0, 0.3], [-3.2, 5.15, 0, 0.52], [3, 5.15, 0, 0.62]].map(([x, y, z, at]) => {
+    const bulb = new T.Mesh(new T.SphereGeometry(0.13, 12, 8), new T.MeshBasicMaterial({ color: "#555555" }));
+    bulb.position.set(x, y, z); house.add(bulb);
+    const glowSp = sprite(col.accent, 1); glowSp.position.set(x, y, z);
+    const pool = new T.Mesh(new T.CircleGeometry(2.1, 32), new T.MeshBasicMaterial({ map: glowTex(), color: col.accent, transparent: true, blending: T.AdditiveBlending, depthWrite: false }));
+    pool.rotation.x = -Math.PI / 2; pool.position.set(x, y > 3 ? 2.73 : 0.02, z); house.add(pool);
+    return { bulb, glowSp, pool, at };
+  });
+  const outlets = NEW.map((w) => { const m = new T.Mesh(new T.BoxGeometry(0.26, 0.36, 0.26), new T.MeshBasicMaterial({ color: "#555555" })); m.position.copy(w.end); house.add(m); return { m, at: w.at }; });
+  const panel = new T.Mesh(new T.BoxGeometry(0.2, 1.1, 0.8), new T.MeshBasicMaterial({ color: col.accent }));
+  panel.position.set(-4.9, 1.3, 1.5); house.add(panel);
+  const sparks = [0, 1, 2].map(() => sprite("#ffb199", 0.7));
+
+  let isNew = true, since = 0, now = 0, from = 0, box = { x: 0, y: 0, w: 1, h: 1, dim: 1 };
+  const btn = s.ctl("<button type='button' class='breaker' aria-pressed='true'><i></i><span>Wiring: <b>NEW</b></span></button>").firstChild;
+  let job = 0;
+  btn.addEventListener("click", () => {
+    isNew = !isNew; since = now; from = job;
+    btn.setAttribute("aria-pressed", isNew);
+    btn.querySelector("b").textContent = isNew ? "NEW" : "OLD";
+  });
+  const turn = drag(s, (x, y) => x > box.x && x < box.x + box.w && y > box.y - 40 && y < box.y + box.h + 60);
+  const yel = new T.Color(col.accent), off = new T.Color("#555555");
+
+  return {
+    seed() {
+      box = s.w < 900 ? { x: s.w * 0.04, y: s.h * 0.1, w: s.w * 0.92, h: s.h * 0.5, dim: 0.32 } : { x: s.w * 0.52, y: s.h * 0.2, w: s.w * 0.46, h: s.h * 0.6, dim: 1 };
+      s.canvas.style.opacity = box.dim;
+      cam.aspect = s.w / s.h;
+      const unit = 15.5 / Math.min(box.w, box.h * 1.5), dist = s.h * unit / (2 * Math.tan(15 * Math.PI / 180));
+      cam.position.set(0, 4.2 + dist * 0.3, dist * 0.954); cam.lookAt(0, 4.2, 0);
+      cam.setViewOffset(s.w, s.h, s.w / 2 - (box.x + box.w / 2), s.h / 2 - (box.y + box.h / 2), s.w, s.h);
+      cam.updateProjectionMatrix();
+    },
+    draw(t) {
+      now = t; turn.step();
+      job = s.still ? (isNew ? 1 : 0) : isNew ? Math.min(1, from + clamp((t - since - (since ? 0 : 1.4)) / 3.4)) : from * (1 - clamp((t - since) / 0.45));
+      const old = s.still ? (isNew ? 0 : 1) : isNew ? 1 - clamp((t - since) / 0.4) : clamp((t - since) / 0.6);
+      if (!since && !s.still && isNew) { /* first run: nothing to clear */ }
+      house.rotation.y = -0.62 + Math.sin(t * 0.22) * 0.3 + turn.yaw + s.scroll * 0.9;
+      roof.position.y = s.scroll * 5; roof.rotation.z = s.scroll * 0.12;
+      NEW.forEach((w) => [w.core, w.aura].forEach((part) => part.mesh.geometry.setDrawRange(0, Math.floor(clamp((job - w.at) / 0.3) * part.n) * RAD * 6)));
+      lamps.forEach((l) => {
+        const lit = clamp((job - l.at) / 0.07);
+        l.bulb.material.color.copy(off).lerp(yel, lit); l.glowSp.scale.setScalar(0.01 + 2.6 * lit); l.pool.material.opacity = 0.34 * lit;
+      });
+      outlets.forEach((o) => o.m.material.color.copy(off).lerp(yel, clamp((job - o.at - 0.28) / 0.05)));
+      const first = !since && isNew;
+      const show = first ? 0 : old;
+      OLD.forEach((w, i) => { w.mesh.visible = show > 0.01; w.mesh.material.opacity = show * (0.7 + 0.3 * Math.sin(t * 9 + i * 2)); });
+      knobMat.opacity = show; knobMat.visible = show > 0.01;
+      sparks.forEach((sp, i) => {
+        sp.visible = show > 0.5 && !s.still && Math.sin(t * 13 + i * 2.1) > 0.55;
+        if (sp.visible) sp.position.copy(knobs[Math.floor((t * 3 + i * 7.3) % knobs.length)]);
+      });
+      gl.render(scene, cam);
+    },
+  };
+};
+/* Wurch Electric: a commercial and industrial district at night, seen from the air. Power leaves the substation
+   and the blocks light up street by street. The main breaker cuts it. Scrolling lifts the camera overhead. */
+window.SCENES3D.city = (s) => {
+  const { T, clamp, glowSprite, drag } = window.S3, { gl, col } = s;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(34, 1, 1, 900), town = new T.Group();
+  scene.add(town);
+  scene.fog = new T.Fog("#0b0b0b", 90, 210);
+  const rnd = (() => { let a = 7; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();   /* same town every visit */
+
+  const GRID = 13, CELL = 9, ROAD = 3, half = GRID * CELL / 2;
+  const lots = [];
+  for (let gx = 0; gx < GRID; gx++) for (let gz = 0; gz < GRID; gz++) {
+    const x = gx * CELL - half + CELL / 2, z = gz * CELL - half + CELL / 2, far = Math.hypot(x, z) / half;
+    if (gx === 6 && gz === 6) continue;                                                /* the substation stands here */
+    const tall = rnd() < 0.5 - far * 0.3, w = (CELL - ROAD) * (0.6 + rnd() * 0.4), d = (CELL - ROAD) * (0.6 + rnd() * 0.4);
+    lots.push({ x, z, w, d, h: tall ? 9 + rnd() * 22 * (1.1 - far) : 2.5 + rnd() * 4, far });
+  }
+  const box = new T.BoxGeometry(1, 1, 1), m4 = new T.Matrix4();
+  const blocks = new T.InstancedMesh(box, new T.MeshBasicMaterial({ color: "#161616" }), lots.length);
+  const roofs = new T.InstancedMesh(box, new T.MeshBasicMaterial({ color: "#232323" }), lots.length);
+  lots.forEach((l, i) => {
+    blocks.setMatrixAt(i, m4.makeScale(l.w, l.h, l.d).setPosition(l.x, l.h / 2, l.z));
+    roofs.setMatrixAt(i, m4.makeScale(l.w, 0.12, l.d).setPosition(l.x, l.h + 0.06, l.z));
+  });
+  town.add(blocks, roofs);
+  const ground = new T.Mesh(new T.PlaneGeometry(half * 3, half * 3), new T.MeshBasicMaterial({ color: "#0d0d0d" }));
+  ground.rotation.x = -Math.PI / 2; town.add(ground);
+
+  /* windows: one small quad each, on the two faces the camera sees most, lit by distance from the substation */
+  const wins = [];
+  lots.forEach((l) => {
+    for (let y = 1.4; y < l.h - 0.8; y += 1.7) {
+      for (let u = -l.w / 2 + 0.8; u < l.w / 2 - 0.5; u += 1.25) if (rnd() < 0.62) wins.push({ x: l.x + u, y, z: l.z + l.d / 2 + 0.03, ry: 0, far: l.far, f: rnd() * 9 });
+      for (let u = -l.d / 2 + 0.8; u < l.d / 2 - 0.5; u += 1.25) if (rnd() < 0.62) wins.push({ x: l.x + l.w / 2 + 0.03, y, z: l.z + u, ry: Math.PI / 2, far: l.far, f: rnd() * 9 });
+    }
+  });
+  const panes = new T.InstancedMesh(new T.PlaneGeometry(0.62, 0.9), new T.MeshBasicMaterial({ color: "#ffffff" }), wins.length);
+  const q = new T.Quaternion(), up = new T.Vector3(0, 1, 0), one = new T.Vector3(1, 1, 1), p3 = new T.Vector3();
+  wins.forEach((w, i) => panes.setMatrixAt(i, m4.compose(p3.set(w.x, w.y, w.z), q.setFromAxisAngle(up, w.ry), one)));
+  town.add(panes);
+  const lit = new T.Color(col.accent), dark = new T.Color("#1c1c1c"), tint = new T.Color();
+
+  /* the substation, and the current running out along the streets */
+  const sub = new T.Mesh(new T.BoxGeometry(4, 2.4, 4), new T.MeshBasicMaterial({ color: col.accent }));
+  sub.position.y = 1.2; town.add(sub);
+  const beacon = glowSprite(town, col.accent, 16); beacon.position.y = 3;
+  const streets = new T.Group(); town.add(streets);
+  const lineMat = new T.MeshBasicMaterial({ color: col.accent, transparent: true, opacity: 0.2 });
+  for (let k = 0; k <= GRID; k++) [0, 1].forEach((turn) => {
+    const road = new T.Mesh(new T.PlaneGeometry(half * 2, 0.14), lineMat);
+    road.rotation.x = -Math.PI / 2; road.rotation.z = turn * Math.PI / 2;
+    road.position.set(turn ? k * CELL - half : 0, 0.03, turn ? 0 : k * CELL - half); streets.add(road);
+  });
+  const pulses = Array.from({ length: 28 }, (_, i) => ({ sp: glowSprite(town, col.accent, 2.6), lane: (i % 7) * 2 * CELL - half + CELL, turn: i % 2, dir: i % 4 < 2 ? 1 : -1, off: rnd() }));
+
+  let on = true, since = 0, now = 0, dist = 150;
+  const btn = s.ctl("<button type='button' class='breaker' aria-pressed='true'><i></i><span>Main breaker: <b>ON</b></span></button>").firstChild;
+  btn.addEventListener("click", () => {
+    on = !on; since = now;
+    btn.setAttribute("aria-pressed", on);
+    btn.querySelector("b").textContent = on ? "ON" : "OFF";
+    s.hero.classList.toggle("off", !on);
+  });
+  const turn = drag(s, (x, y) => y > s.h * 0.55);
+  let lastPower = -1;
+
+  return {
+    seed() { cam.aspect = s.w / s.h; dist = s.w < 900 ? 190 : 150; cam.updateProjectionMatrix(); },
+    draw(t) {
+      now = t; turn.step();
+      const power = s.still ? (on ? 1 : 0) : on ? clamp((t - since - (since ? 0 : 1.2)) / 2.6) : 1 - clamp((t - since) / 0.35);
+      if (power !== lastPower || (power > 0 && power < 1) || !s.still) {
+        wins.forEach((w, i) => {
+          const reach = clamp((power * 1.5 - w.far) / 0.12), flick = 0.82 + 0.18 * Math.sin(t * 1.3 + w.f);
+          panes.setColorAt(i, tint.copy(dark).lerp(lit, reach * flick));
+        });
+        panes.instanceColor.needsUpdate = true; lastPower = power;
+      }
+      sub.material.color.copy(dark).lerp(lit, 0.25 + 0.75 * power);
+      beacon.material.opacity = power * (0.7 + 0.3 * Math.sin(t * 4));
+      lineMat.opacity = 0.05 + 0.2 * power;
+      pulses.forEach((p) => {
+        const u = ((t * 0.16 + p.off) % 1) * half * p.dir;
+        p.sp.position.set(p.turn ? p.lane : u, 0.4, p.turn ? u : p.lane);
+        p.sp.material.opacity = power * (1 - Math.abs(u) / half);
+      });
+      const lift = 0.34 + s.scroll * 0.9, a = -0.5 + Math.sin(t * 0.07) * 0.25 + turn.yaw;
+      cam.position.set(Math.sin(a) * dist * Math.cos(lift), dist * Math.sin(lift), Math.cos(a) * dist * Math.cos(lift));
+      cam.lookAt(0, 4, 0);
+      cam.setViewOffset(s.w, s.h, 0, -s.h * (0.27 - s.scroll * 0.2), s.w, s.h);       /* the town sits in the lower part of the hero */
+      gl.render(scene, cam);
+    },
+  };
+};
+/* A&J Mechanical: an in-floor heating loop you can turn. Hot water leaves the boiler red, winds through the slab
+   and comes back blue. The thermostat sets how hard it runs. */
+window.SCENES3D.pipes = (s) => {
+  const { T, clamp, region, aim, pipe, glowSprite, drag } = window.S3, { gl, col } = s;
+  const V = (x, y, z) => new T.Vector3(x, y, z);
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 300), rig = new T.Group();
+  scene.add(rig);
+  const HOT = "#ff3b4e", COLD = col.accent2 || "#3d63b8";
+
+  const edges = (geo, at, opacity = 0.5) => { const l = new T.LineSegments(new T.EdgesGeometry(geo), new T.LineBasicMaterial({ color: "#ffffff", transparent: true, opacity })); l.position.copy(at); rig.add(l); return l; };
+  const slabGeo = new T.BoxGeometry(12.6, 0.36, 8.4);
+  const slab = new T.Mesh(slabGeo, new T.MeshBasicMaterial({ color: "#26282d" }));
+  slab.position.y = -0.2; rig.add(slab); edges(slabGeo, V(0, -0.2, 0), 0.28);
+  const boilerGeo = new T.BoxGeometry(1.5, 2.6, 1.3);
+  const boiler = new T.Mesh(boilerGeo, new T.MeshBasicMaterial({ color: "#eceff3" }));
+  boiler.position.set(-7.4, 1.9, -2.6); rig.add(boiler); edges(boilerGeo, boiler.position, 0.9);
+  const flame = glowSprite(rig, HOT, 2.4); flame.position.set(-7.4, 0.9, -1.9);
+
+  /* the loop in the slab: one long run, coloured from hot to cold along its length */
+  const loopPts = [];
+  for (let row = 0; row < 9; row++) { const z = -3.2 + row * 0.8, a = row % 2 ? 5.4 : -5.4; loopPts.push(V(a, 0.06, z), V(-a, 0.06, z)); }
+  const loop = pipe(rig, loopPts, "#ffffff", 0.085, { vertexColors: true });
+  const uv = loop.mesh.geometry.attributes.uv, tints = new Float32Array(uv.count * 3), hot = new T.Color(HOT), cold = new T.Color(COLD), mix = new T.Color();
+  for (let i = 0; i < uv.count; i++) mix.copy(hot).lerp(cold, uv.getX(i)).toArray(tints, i * 3);
+  loop.mesh.geometry.setAttribute("color", new T.BufferAttribute(tints, 3));
+  const supply = pipe(rig, [V(-6.65, 1.3, -2.6), V(-5.4, 1.3, -2.6), V(-5.4, 1.3, -3.2), V(-5.4, 0.06, -3.2)], HOT, 0.12);
+  const back = pipe(rig, [V(5.4, 0.06, 3.2), V(6.3, 0.06, 3.2), V(6.3, 3.9, 3.2), V(6.3, 3.9, -3.9), V(-7.4, 3.9, -3.9), V(-7.4, 3.9, -2.6), V(-7.4, 3.2, -2.6)], COLD, 0.12);
+  const warmth = Array.from({ length: 6 }, (_, i) => { const sp = glowSprite(rig, HOT, 6); sp.position.set(-4.2 + (i % 3) * 4.2, 0.5, i < 3 ? -1.7 : 1.7); return sp; });
+  const drops = Array.from({ length: 16 }, (_, i) => ({ sp: glowSprite(rig, "#ffffff", 0.7), off: i / 16 }));
+
+  let temp = 21, box = region(s);
+  const dial = s.ctl("<label class='stat-dial'>Thermostat <b>21&deg;C</b><input type='range' min='16' max='26' value='21' aria-label='Thermostat'></label>");
+  dial.querySelector("input").addEventListener("input", (e) => { temp = Number(e.target.value); dial.querySelector("b").innerHTML = `${temp}&deg;C`; });
+  const turn = drag(s, (x, y) => x > box.x && x < box.x + box.w && y > box.y - 30 && y < box.y + box.h + 60);
+  const spot = new T.Vector3();
+  let flowAt = 0, last = 0;
+
+  return {
+    seed() { box = region(s, 0.48); if (s.w >= 900) box.y += s.h * 0.07; aim(s, cam, box, 14.5, 1.4, 0.5 + s.scroll * 0.5); },
+    draw(t) {
+      turn.step();
+      const heat = (temp - 16) / 10, built = s.still ? 1 : clamp((t - 1.3) / 3.2);
+      supply.part(built / 0.12); loop.part((built - 0.1) / 0.72); back.part((built - 0.8) / 0.2);
+      flowAt += (t - last) * (0.012 + heat * 0.05); last = t;
+      drops.forEach((d) => {
+        const u = (flowAt + d.off) % 1;
+        loop.path.getPointAt(u, spot); d.sp.position.copy(spot); d.sp.position.y += 0.12;
+        d.sp.material.color.copy(hot).lerp(cold, u); d.sp.material.opacity = built >= 0.82 ? 0.9 : 0;
+      });
+      warmth.forEach((w, i) => { w.material.opacity = clamp(built - 0.6) * (0.05 + heat * 0.42) * (0.8 + 0.2 * Math.sin(t * 1.4 + i)); });
+      flame.material.opacity = 0.35 + heat * 0.65 * (0.8 + 0.2 * Math.sin(t * 11)); flame.scale.setScalar(1.6 + heat * 1.8);
+      rig.rotation.y = -0.5 + Math.sin(t * 0.2) * 0.28 + turn.yaw + s.scroll * 0.8;
+      aim(s, cam, box, 14.5, 1.4, 0.5 + s.scroll * 0.5);
+      gl.render(scene, cam);
+    },
+  };
+};
+/* John's Electric: a prairie night under the northern lights, with the line running from Neepawa north to Dauphin.
+   Light travels down the wire. The pointer shifts the view; scrolling carries the camera up the line. */
+window.SCENES3D.aurora = (s) => {
+  const { T, clamp, glowSprite } = window.S3, { gl, col } = s;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(46, 1, 0.5, 900);
+  const rnd = (() => { let a = 11; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
+
+  const starPos = [];
+  for (let i = 0; i < 900; i++) starPos.push((rnd() - 0.5) * 900, 20 + rnd() * 260, -260 - rnd() * 300);
+  const starGeo = new T.BufferGeometry(); starGeo.setAttribute("position", new T.Float32BufferAttribute(starPos, 3));
+  scene.add(new T.Points(starGeo, new T.PointsMaterial({ color: "#dff6ff", size: 1.6, sizeAttenuation: false, transparent: true, opacity: 0.8 })));
+
+  /* the lights: tall curtains that fold and drift */
+  const curtainMat = (tintA, tintB, seed) => new T.ShaderMaterial({
+    transparent: true, depthWrite: false, side: T.DoubleSide, blending: T.AdditiveBlending,
+    uniforms: { time: { value: 0 }, a: { value: new T.Color(tintA) }, b: { value: new T.Color(tintB) }, seed: { value: seed }, power: { value: 1 } },
+    vertexShader: "uniform float time; uniform float seed; varying vec2 vUv; void main(){ vUv = uv; vec3 p = position; p.z += sin(p.x * 0.035 + time * 0.25 + seed) * 22.0 + sin(p.x * 0.09 - time * 0.4 + seed * 2.0) * 7.0; p.y += sin(p.x * 0.05 + time * 0.3 + seed) * 5.0; gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.0); }",
+    fragmentShader: "uniform float time; uniform float seed; uniform float power; uniform vec3 a; uniform vec3 b; varying vec2 vUv; void main(){ float rays = 0.55 + 0.45 * sin(vUv.x * 190.0 + sin(vUv.x * 23.0 + time * 0.6 + seed) * 5.0); float fall = pow(1.0 - vUv.y, 2.2) * smoothstep(0.0, 0.08, vUv.y); float side = smoothstep(0.0, 0.18, vUv.x) * smoothstep(1.0, 0.82, vUv.x); gl_FragColor = vec4(mix(a, b, vUv.y), fall * rays * side * 0.62 * power); }",
+  });
+  const curtains = [[col.accent, "#7a5cff", 0, -210, 0], [col.accent, "#39ff9a", 2.4, -280, -60], ["#39ff9a", col.accent, 4.1, -340, 70]].map(([a, b, seed, z, x]) => {
+    const mesh = new T.Mesh(new T.PlaneGeometry(520, 130, 160, 1), curtainMat(a, b, seed));
+    mesh.position.set(x, 122, z); scene.add(mesh);
+    return mesh;
+  });
+
+  const land = new T.Mesh(new T.PlaneGeometry(1400, 900), new T.MeshBasicMaterial({ color: "#020814" }));
+  land.rotation.x = -Math.PI / 2; land.position.z = -330; scene.add(land);
+
+  /* the line: poles with crossarms, a wire, and light running north along it */
+  const LINE_X = 30, GAP = 26, COUNT = 15;
+  const poles = new T.InstancedMesh(new T.BoxGeometry(1, 1, 1), new T.MeshBasicMaterial({ color: "#1b426b" }), COUNT * 2);
+  const m4 = new T.Matrix4();
+  for (let i = 0; i < COUNT; i++) {
+    const z = -14 - i * GAP;
+    poles.setMatrixAt(i * 2, m4.makeScale(0.45, 13, 0.45).setPosition(LINE_X, 6.5, z));
+    poles.setMatrixAt(i * 2 + 1, m4.makeScale(4.4, 0.35, 0.35).setPosition(LINE_X, 12, z));
+  }
+  scene.add(poles);
+  const sag = [];
+  for (let i = 0; i < COUNT - 1; i++) for (let k = 0; k <= 8; k++) sag.push(new T.Vector3(LINE_X - 1.9, 12 - Math.sin(Math.PI * k / 8) * 1.5, -14 - (i + k / 8) * GAP));
+  const wirePath = new T.CatmullRomCurve3(sag);
+  [-1.9, 1.9].forEach((dx) => { const l = new T.Line(new T.BufferGeometry().setFromPoints(wirePath.getPoints(240)), new T.LineBasicMaterial({ color: col.accent, transparent: true, opacity: 0.5 })); l.position.x = dx + 1.9; scene.add(l); });
+  const sparks = Array.from({ length: 7 }, (_, i) => ({ sp: glowSprite(scene, col.accent, 3.2), off: i / 7 }));
+  const towns = [[-30, 30, "Neepawa", 9], [LINE_X + 6, -14 - (COUNT - 1) * GAP - 10, "Dauphin", 7]].map(([x, z, name, n]) => {
+    for (let i = 0; i < n; i++) { const sp = glowSprite(scene, "#ffd98a", 2.2); sp.position.set(x + (rnd() - 0.5) * 34, 0.8 + rnd() * 2, z + (rnd() - 0.5) * 14); }
+    const tag = document.createElement("div"); tag.className = "fxlab"; tag.textContent = name; tag.setAttribute("aria-hidden", "true"); s.hero.append(tag);
+    return { at: new T.Vector3(x, 7, z), tag };
+  });
+  const spot = new T.Vector3(), eye = { x: 0, y: 0 };
+
+  return {
+    seed() { cam.aspect = s.w / s.h; cam.fov = s.w < 900 ? 62 : 46; cam.updateProjectionMatrix(); },
+    draw(t) {
+      const px = s.ptr.on ? (s.ptr.x / s.w - 0.5) : 0, py = s.ptr.on ? (s.ptr.y / s.h - 0.5) : 0;
+      eye.x += (px - eye.x) * 0.05; eye.y += (py - eye.y) * 0.05;
+      const go = s.scroll * 150;
+      cam.position.set(eye.x * 12, 7.5 - eye.y * 3 + s.scroll * 10, 58 - go);
+      cam.lookAt(16 + eye.x * 20, 56 + s.scroll * 30, -160 - go);
+      curtains.forEach((c) => { c.material.uniforms.time.value = s.still ? 4 : t; c.material.uniforms.power.value = 1 + s.scroll * 0.8; });
+      sparks.forEach((k) => { const u = (t * 0.09 + k.off) % 1; wirePath.getPointAt(u, spot); k.sp.position.copy(spot); k.sp.material.opacity = Math.sin(Math.PI * u); });
+      gl.render(scene, cam);
+      towns.forEach((town) => {
+        spot.copy(town.at).project(cam);
+        const show = spot.z < 1 && Math.abs(spot.x) < 1 && s.w >= 900;
+        town.tag.style.opacity = show ? 0.85 * clamp(1 - s.scroll * 3) : 0;
+        if (show) town.tag.style.transform = `translate(${(spot.x * 0.5 + 0.5) * s.w}px,${(-spot.y * 0.5 + 0.5) * s.h}px) translate(-50%,-100%)`;
+      });
+    },
+  };
+};
+/* Magnus LLP: order out of noise. A cloud of points settles into the firm's M, and as the page scrolls the same
+   points re-sort into rising columns. No figures are shown, so nothing here can be read as a real number. */
+window.SCENES3D.figures = (s) => {
+  const { T, clamp, ease, region, aim, glowTex, drag } = window.S3, { gl, col } = s;
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 0.1, 300), rig = new T.Group();
+  scene.add(rig);
+  const N = 5200, rnd = (() => { let a = 5; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
+  const cloud = new Float32Array(N * 3), letter = new Float32Array(N * 3), bars = new Float32Array(N * 3), pos = new Float32Array(N * 3), lag = new Float32Array(N);
+  for (let i = 0; i < N; i++) {
+    const a = rnd() * 6.283, b = Math.acos(2 * rnd() - 1), r = 5 + rnd() * 5;
+    cloud.set([Math.sin(b) * Math.cos(a) * r, Math.cos(b) * r, Math.sin(b) * Math.sin(a) * r], i * 3);
+    const k = i % 7, tall = 1.4 + k * 1.05;                                           /* seven columns, each taller than the last */
+    bars.set([-4.8 + k * 1.6 + (rnd() - 0.5) * 0.9, -3.6 + rnd() * tall, (rnd() - 0.5) * 0.9], i * 3);
+    lag[i] = rnd();
+  }
+  const shape = () => {                                                                 /* sample the letter from type */
+    const c = document.createElement("canvas"); c.width = c.height = 220;
+    const g = c.getContext("2d");
+    g.font = "700 250px 'Cormorant Garamond',Georgia,serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("M", 110, 122);
+    const px = g.getImageData(0, 0, 220, 220).data, hits = [];
+    for (let y = 0; y < 220; y += 2) for (let x = 0; x < 220; x += 2) if (px[(y * 220 + x) * 4 + 3] > 128) hits.push(x, y);
+    if (!hits.length) return;
+    for (let i = 0; i < N; i++) {
+      const h = Math.floor(rnd() * hits.length / 2) * 2;
+      letter.set([(hits[h] - 110 + rnd() * 2) * 0.052, (112 - hits[h + 1] + rnd() * 2) * 0.052, (rnd() - 0.5) * 0.7], i * 3);
+    }
+  };
+  shape();
+  if (document.fonts) document.fonts.ready.then(shape);
+
+  const geo = new T.BufferGeometry();
+  geo.setAttribute("position", new T.BufferAttribute(pos, 3));
+  const mat = new T.PointsMaterial({ color: "#e4f5ff", size: 0.3, map: glowTex(), transparent: true, depthWrite: false, blending: T.AdditiveBlending });
+  rig.add(new T.Points(geo, mat));
+  const floor = new T.GridHelper(22, 22, "#ffffff", "#ffffff");
+  floor.material.transparent = true; floor.material.opacity = 0.1; floor.position.y = -3.7; rig.add(floor);
+
+  let box = region(s);
+  const turn = drag(s, (x, y) => x > box.x && x < box.x + box.w && y > box.y - 30 && y < box.y + box.h + 60);
+
+  return {
+    seed() { box = region(s); aim(s, cam, box, 13.5, 0, 0.12); },
+    draw(t) {
+      turn.step();
+      const settle = s.still ? 1 : (t - 1.2) / 2.6, sort = clamp(s.scroll * 2.4);
+      for (let i = 0; i < N; i++) {
+        const u = ease(settle - lag[i] * 0.7), v = ease(sort * 1.6 - lag[i] * 0.6), wob = s.still ? 0 : Math.sin(t * 0.9 + i) * 0.035;
+        for (let k = 0; k < 3; k++) {
+          const j = i * 3 + k, a = cloud[j] + (letter[j] - cloud[j]) * u;
+          pos[j] = a + (bars[j] - a) * v + wob;
+        }
+      }
+      geo.attributes.position.needsUpdate = true;
+      const px = s.ptr.on ? s.ptr.x / s.w - 0.5 : 0;
+      rig.rotation.y = Math.sin(t * 0.25) * 0.22 + px * 0.5 + turn.yaw + sort * 0.5;
+      rig.rotation.x = sort * 0.12;
+      gl.render(scene, cam);
+    },
+  };
+};
+/* Steingarten & Company: the client at the centre, the firm's services in orbit round it. A tilted ring system of
+   gold dust with four named bodies. The pointer tips the plane; scrolling turns it to face you. */
+window.SCENES3D.orbit = (s) => {
+  const { T, clamp, glowTex, glowSprite, drag } = window.S3, { gl, col } = s;
+  const NAMES = ["Assurance Services", "Taxes", "Corporate Finance", "Litigation Support"];
+  const scene = new T.Scene(), cam = new T.PerspectiveCamera(30, 1, 1, 400), plane = new T.Group(), disc = new T.Group();
+  plane.add(disc); scene.add(plane);
+  const rnd = (() => { let a = 3; return () => { a = (a * 16807) % 2147483647; return a / 2147483647; }; })();
+  const PLUM = "#b56cc4";
+
+  /* dust: three bands, denser toward each band's middle */
+  const dust = [], tints = [], gold = new T.Color(col.accent), plum = new T.Color(PLUM), white = new T.Color("#fff3cf"), c = new T.Color();
+  for (let i = 0; i < 14000; i++) {
+    const band = i % 3, r = 12 + band * 7.5 + (rnd() + rnd() + rnd() - 1.5) * 3.2, a = rnd() * 6.283;
+    dust.push(Math.cos(a) * r, (rnd() - 0.5) * 0.5, Math.sin(a) * r);
+    c.copy(band === 1 ? plum : gold).lerp(white, rnd() * 0.5).toArray(tints, i * 3);
+  }
+  const geo = new T.BufferGeometry();
+  geo.setAttribute("position", new T.Float32BufferAttribute(dust, 3));
+  geo.setAttribute("color", new T.Float32BufferAttribute(tints, 3));
+  disc.add(new T.Points(geo, new T.PointsMaterial({ size: 0.62, map: glowTex(), vertexColors: true, transparent: true, opacity: 0.85, depthWrite: false, blending: T.AdditiveBlending })));
+  const core = glowSprite(plane, col.accent, 26); core.material.opacity = 0.5;
+
+  const bodies = NAMES.map((name, i) => {
+    const r = 12 + i * 5.6, path = new T.Mesh(new T.RingGeometry(r - 0.03, r + 0.03, 160), new T.MeshBasicMaterial({ color: i % 2 ? PLUM : col.accent, transparent: true, opacity: 0.4, side: T.DoubleSide }));
+    path.rotation.x = -Math.PI / 2; plane.add(path);
+    const ball = new T.Mesh(new T.SphereGeometry(0.62, 24, 16), new T.MeshBasicMaterial({ color: i % 2 ? PLUM : col.accent }));
+    plane.add(ball);
+    const halo = glowSprite(ball, i % 2 ? PLUM : col.accent, 5.5); halo.material.opacity = 0.7;
+    const tag = document.createElement("div"); tag.className = "fxlab"; tag.textContent = name; tag.setAttribute("aria-hidden", "true"); s.hero.append(tag);
+    return { r, ball, tag, speed: 0.24 - i * 0.04, start: i * 1.9 };
+  });
+  const spot = new T.Vector3(), eye = { x: 0, y: 0 };
+  const turn = drag(s, (x, y) => y > s.h * 0.62 || y < s.h * 0.2);
+
+  return {
+    seed() { cam.aspect = s.w / s.h; cam.position.set(0, 0, s.w < 900 ? 150 : 96); cam.lookAt(0, 0, 0); cam.updateProjectionMatrix(); s.canvas.style.opacity = s.w < 900 ? 0.55 : 1; },
+    draw(t) {
+      turn.step();
+      const px = s.ptr.on ? s.ptr.x / s.w - 0.5 : 0, py = s.ptr.on ? s.ptr.y / s.h - 0.5 : 0;
+      eye.x += (px - eye.x) * 0.05; eye.y += (py - eye.y) * 0.05;
+      plane.rotation.x = 0.4 + s.scroll * 0.8 + eye.y * 0.25;
+      plane.rotation.z = -0.2 + eye.x * 0.3;
+      plane.position.y = -3 + s.scroll * 6;
+      disc.rotation.y = (s.still ? 1 : t) * 0.03 + turn.yaw;
+      core.scale.setScalar(26 + Math.sin(t * 0.8) * 2);
+      bodies.forEach((b) => {
+        const a = (s.still ? 2 : t) * b.speed + b.start + turn.yaw;
+        b.ball.position.set(Math.cos(a) * b.r, 0, Math.sin(a) * b.r);
+      });
+      gl.render(scene, cam);
+      bodies.forEach((b) => {
+        b.ball.getWorldPosition(spot); const depth = spot.z; spot.project(cam);
+        b.tag.style.opacity = s.w < 700 ? 0 : clamp(0.45 + depth / 30) * clamp(1 - s.scroll * 2.5);
+        b.tag.style.transform = `translate(${(spot.x * 0.5 + 0.5) * s.w}px,${(-spot.y * 0.5 + 0.5) * s.h}px) translate(14px,-50%)`;
+      });
+    },
+  };
+};
+/* Hero scenes: one living picture per business, drawn on the hero canvas. Vanilla JS, no libraries.
+   Each scene gets a stage `s` (ctx, s.w, s.h, s.col, s.ptr, s.still, s.ctl) and returns { seed(), draw(t) }, t in seconds. */
+window.SCENES = (() => {
+  const rand = (a, b) => a + Math.random() * (b - a);
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const ease = (v) => 1 - Math.pow(1 - clamp(v), 3);
+  const rgba = (hex, a) => {
+    const n = parseInt(hex.replace("#", ""), 16);
+    return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`;
+  };
+  /* the scene's own area: right side on a desktop, the whole hero (and fainter) on a phone */
+  const stage = (s, wide = 0.5) => (s.w < 900
+    ? { x: s.w * 0.06, y: s.h * 0.12, w: s.w * 0.88, h: s.h * 0.5, dim: 0.3 }
+    : { x: s.w * (1 - wide) - 20, y: s.h * 0.2, w: s.w * wide - 30, h: s.h * 0.56, dim: 1 });
+
+  /* Wurch Electric: a commercial and industrial district the visitor powers up with the main breaker.
+     Each kind of building stands for one of the services listed on their site. */
+  const city = (s) => {
+    const { ctx, col } = s;
+    /* kind, service it stands for, width range (px), height range (share of the hero) */
+    const SPEC = [["tower", "Design Build", 50, 72, 0.15, 0.2], ["office", "Voice and Data Cabling", 62, 104, 0.1, 0.18],
+      ["plant", "PLC and Controls", 112, 150, 0.06, 0.085], ["warehouse", "Service and Maintenance", 92, 128, 0.055, 0.075],
+      ["site", "New Construction", 62, 84, 0.12, 0.17], ["shop", "Renovation", 52, 72, 0.05, 0.062]];
+    const LIFT = { tower: 46, site: 62, plant: 46, office: 24, warehouse: 6, shop: 6 };
+    const TONES = ["#141414", "#181818", "#111111", "#1b1b1b"];
+    let blocks = [], on = true, since = 0, now = 0;
+    const btn = s.ctl("<button type='button' class='breaker' aria-pressed='true'><i></i><span>Main breaker: <b>ON</b></span></button>");
+    btn.firstChild.addEventListener("click", (e) => {
+      on = !on; since = now;
+      e.currentTarget.setAttribute("aria-pressed", on);
+      e.currentTarget.querySelector("b").textContent = on ? "ON" : "OFF";
+      s.hero.classList.toggle("off", !on);
+    });
+    return {
+      seed() {
+        blocks = [];
+        const G = s.h - 6;
+        for (let x = -10; x < s.w;) {
+          const far = clamp(x / s.w);
+          const [kind, label, w0, w1, h0, h1] = SPEC[Math.floor(Math.random() < far * 0.8 ? rand(0, 2) : rand(0, SPEC.length))];
+          const tall = kind === "tower" || kind === "office";
+          const bw = rand(w0, w1), bh = s.h * rand(h0, h1 + (tall ? 0.3 * far * far : 0.05 * far)), top = G - bh, wins = [];
+          const win = (wx, wy, w, h, p = 0.6) => { if (Math.random() < p) wins.push({ x: wx, y: wy, w, h, d: far * 1.5 + rand(0, 0.7), f: rand(0, 9) }); };
+          if (tall) {
+            for (let cx = x + 9; cx < x + bw - 12; cx += 15) for (let cy = top + 12; cy < G - 30; cy += 19) win(cx, cy, 8, 10);
+            win(x + bw / 2 - 6, G - 15, 12, 15, 1);                                        /* lobby door */
+          }
+          if (kind === "plant") { for (let cx = x + 10; cx < x + bw - 34; cx += 22) win(cx, top + 10, 15, 7, 0.85); win(x + 12, G - 16, 10, 16, 1); }
+          if (kind === "warehouse") for (let k = 0; k < 3; k++) win(x + 12 + k * (bw - 24) / 3, G - 22, (bw - 24) / 3 - 8, 22, 1);   /* loading bays */
+          if (kind === "shop") { win(x + 6, G - 20, bw / 2 - 12, 16, 1); win(x + bw / 2 + 6, G - 20, bw / 2 - 12, 16, 1); }
+          if (kind === "site") for (let k = 0; k < 5; k++) win(x + rand(6, bw - 8), rand(top + 6, G - 10), 3, 3, 1);                 /* work lights */
+          blocks.push({ x, bw, bh, kind, label, wins, tone: TONES[Math.floor(rand(0, 4))], roof: [rand(0.08, 0.35), rand(0.5, 0.78)], tank: Math.random() < 0.4 });
+          x += bw + rand(2, 9);
+        }
+      },
+      draw(t) {
+        now = t;
+        const G = s.h - 6, power = on ? clamp((t - since) / 1.2) : 1 - clamp((t - since) / 0.5);
+        const beacon = on && Math.sin(t * 3) > -0.3 ? "#ff4d4d" : "#333";
+        ctx.clearRect(0, 0, s.w, s.h);
+        blocks.forEach((b) => {
+          const top = G - b.bh, mid = b.x + b.bw / 2;
+          if (b.kind === "site") {                                                          /* steel frame going up, with a crane */
+            ctx.strokeStyle = "rgba(255,255,255,.2)"; ctx.lineWidth = 1.2; ctx.beginPath();
+            for (let x = b.x; x <= b.x + b.bw + 1; x += b.bw / 4) { ctx.moveTo(x, top); ctx.lineTo(x, G); }
+            for (let y = top; y < G; y += 19) { ctx.moveTo(b.x, y); ctx.lineTo(b.x + b.bw, y); }
+            ctx.stroke();
+            const cx = b.x + b.bw * 0.3, cy = top - 46, hook = cx + 34 + Math.sin(t * 0.4) * 8;
+            ctx.strokeStyle = rgba(col.accent, 0.55); ctx.beginPath();
+            ctx.moveTo(cx, top); ctx.lineTo(cx, cy - 8); ctx.moveTo(cx - 16, cy); ctx.lineTo(cx + 48, cy);
+            ctx.moveTo(cx, cy - 8); ctx.lineTo(cx + 48, cy); ctx.moveTo(cx, cy - 8); ctx.lineTo(cx - 16, cy);
+            ctx.moveTo(hook, cy); ctx.lineTo(hook, cy + 22 + Math.sin(t * 0.7) * 4); ctx.stroke();
+            ctx.fillStyle = beacon; ctx.fillRect(cx - 2, cy - 12, 4.5, 4.5);
+          } else {
+            ctx.fillStyle = b.tone; ctx.fillRect(b.x, top, b.bw, b.bh);
+            ctx.fillStyle = "rgba(0,0,0,.3)"; ctx.fillRect(b.x + b.bw * 0.8, top, b.bw * 0.2, b.bh);   /* shaded side */
+            ctx.fillStyle = "rgba(255,255,255,.13)"; ctx.fillRect(b.x, top, b.bw, 1.5);
+          }
+          ctx.fillStyle = "#222";
+          if (b.kind === "office") {                                                        /* rooftop units and a water tank */
+            b.roof.forEach((f) => ctx.fillRect(b.x + b.bw * f, top - 6, 12, 6));
+            if (b.tank) { ctx.fillRect(mid - 7, top - 21, 14, 12); ctx.fillRect(mid - 6, top - 9, 1.5, 9); ctx.fillRect(mid + 4.5, top - 9, 1.5, 9); }
+          }
+          if (b.kind === "tower") {                                                         /* stepped crown and a mast */
+            ctx.fillStyle = b.tone; ctx.fillRect(b.x + b.bw * 0.25, top - 14, b.bw * 0.5, 14);
+            ctx.fillStyle = "rgba(255,255,255,.13)"; ctx.fillRect(b.x + b.bw * 0.25, top - 14, b.bw * 0.5, 1.5);
+            ctx.fillRect(mid - 0.75, top - 40, 1.5, 26); ctx.fillStyle = beacon; ctx.fillRect(mid - 2, top - 44, 4.5, 4.5);
+          }
+          if (b.kind === "plant") {                                                         /* sawtooth roof, stack and steam */
+            const n = Math.round((b.bw - 30) / 26), w = (b.bw - 30) / n;
+            ctx.fillStyle = b.tone;
+            for (let k = 0; k < n; k++) { ctx.beginPath(); ctx.moveTo(b.x + k * w, top + 1); ctx.lineTo(b.x + k * w, top - 11); ctx.lineTo(b.x + (k + 1) * w, top + 1); ctx.fill(); }
+            ctx.fillStyle = "#1c1c1c"; ctx.fillRect(b.x + b.bw - 20, top - 40, 9, 40);
+            ctx.fillStyle = beacon; ctx.fillRect(b.x + b.bw - 18, top - 44, 4.5, 4.5);
+            for (let j = 0; j < 3; j++) {
+              const p = (t * 0.25 + j / 3) % 1;
+              ctx.fillStyle = `rgba(255,255,255,${0.1 * (1 - p) * power})`; ctx.beginPath(); ctx.arc(b.x + b.bw - 15 + p * 16, top - 48 - p * 34, 4 + p * 9, 0, 7); ctx.fill();
+            }
+          }
+          if (b.kind === "warehouse") { ctx.fillStyle = rgba(col.accent, 0.12 + 0.5 * power); ctx.fillRect(b.x + b.bw * 0.25, top + 8, b.bw * 0.5, 4); }
+          if (b.kind === "shop") { ctx.fillStyle = rgba(col.accent, 0.2 + 0.55 * power); ctx.fillRect(b.x + 3, G - 26, b.bw - 6, 4); }
+          b.wins.forEach((win) => {
+            const lit = on ? clamp((t - since - win.d) / 0.25) : 1 - clamp((t - since - win.d * 0.35) / 0.18);
+            const near = s.ptr.on ? clamp(1 - Math.hypot(win.x - s.ptr.x, win.y - s.ptr.y) / 150) : 0;
+            const glow = lit * (0.55 + 0.25 * Math.sin(t * 1.3 + win.f)) + near * 0.5 * (on ? 1 : 0.25);
+            ctx.fillStyle = glow > 0.04 ? rgba(col.accent, clamp(glow)) : "rgba(255,255,255,.045)";
+            ctx.fillRect(win.x, win.y, win.w, win.h);
+          });
+        });
+        ctx.fillStyle = "#0c0c0c"; ctx.fillRect(0, G, s.w, 6);                               /* the street */
+        ctx.fillStyle = "rgba(255,255,255,.14)"; for (let x = 6; x < s.w; x += 28) ctx.fillRect(x, G + 2.5, 11, 1);
+        for (let x = 40; x < s.w; x += 104) {                                               /* street lights come on down the block */
+          const d = x / s.w * 1.5, lit = on ? clamp((t - since - d) / 0.25) : 1 - clamp((t - since - d * 0.35) / 0.18);
+          ctx.fillStyle = "#333"; ctx.fillRect(x, G - 30, 1.5, 30); ctx.fillRect(x, G - 30, 10, 1.5);
+          if (lit > 0.02) {
+            const cone = ctx.createLinearGradient(0, G - 28, 0, G); cone.addColorStop(0, `rgba(255,233,168,${0.26 * lit})`); cone.addColorStop(1, "rgba(255,233,168,0)");
+            ctx.fillStyle = cone; ctx.beginPath(); ctx.moveTo(x + 9, G - 28); ctx.lineTo(x - 8, G); ctx.lineTo(x + 26, G); ctx.fill();
+          }
+          ctx.fillStyle = `rgba(255,233,168,${0.15 + 0.85 * lit})`; ctx.fillRect(x + 7, G - 29, 4, 2.5);
+        }
+        const vx = ((t * 42) % (s.w + 160)) - 80;                                           /* a service van out on a call, lights on either way */
+        const beam = ctx.createLinearGradient(vx + 32, 0, vx + 96, 0); beam.addColorStop(0, "rgba(255,240,190,.4)"); beam.addColorStop(1, "rgba(255,240,190,0)");
+        ctx.fillStyle = beam; ctx.beginPath(); ctx.moveTo(vx + 32, G - 5); ctx.lineTo(vx + 96, G - 13); ctx.lineTo(vx + 96, G + 1); ctx.fill();
+        ctx.fillStyle = "#3a3a3a"; ctx.fillRect(vx, G - 13, 24, 11); ctx.fillRect(vx + 24, G - 9, 8, 7);
+        ctx.fillStyle = col.accent; ctx.fillRect(vx + 2, G - 9, 20, 2);
+        ctx.fillStyle = "#5a5a5a"; [6, 26].forEach((o) => { ctx.beginPath(); ctx.arc(vx + o, G - 1.5, 2.8, 0, 7); ctx.fill(); });
+        if (s.w >= 700) {                                                                   /* name the service the building stands for */
+          const seen = blocks.filter((b) => b.x > 4 && b.x + b.bw < s.w - 4);
+          const pick = (s.ptr.on && seen.find((b) => s.ptr.x >= b.x && s.ptr.x <= b.x + b.bw && s.ptr.y > G - b.bh - 80)) || seen[Math.floor(t / 2.8) % seen.length];
+          if (pick) {
+            const mid = pick.x + pick.bw / 2, top = G - pick.bh - LIFT[pick.kind], text = pick.label.toUpperCase();
+            ctx.font = "600 11px Inter, sans-serif"; ctx.textAlign = "left";
+            const tw = ctx.measureText(text).width + 16, lx = clamp(mid - tw / 2, 6, s.w - tw - 6);
+            ctx.strokeStyle = rgba(col.accent, 0.75); ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(mid, top - 2); ctx.lineTo(mid, top - 14); ctx.stroke();
+            ctx.fillStyle = "rgba(0,0,0,.8)"; ctx.fillRect(lx, top - 36, tw, 22); ctx.strokeRect(lx + 0.5, top - 35.5, tw - 1, 21);
+            ctx.fillStyle = col.accent; ctx.fillText(text, lx + 8, top - 21);
+          }
+        }
+        if (on && s.ptr.on && !s.still) {                       /* a live arc from the pointer to the nearest roof */
+          const b = blocks.reduce((best, k) => (Math.abs(k.x + k.bw / 2 - s.ptr.x) < Math.abs(best.x + best.bw / 2 - s.ptr.x) ? k : best));
+          const tx = b.x + b.bw / 2, ty = G - b.bh - (b.kind === "tower" ? 42 : 0), dist = Math.hypot(tx - s.ptr.x, ty - s.ptr.y);
+          if (dist < 300 && s.ptr.y < ty - 90) {
+            ctx.strokeStyle = col.accent; ctx.lineWidth = 1.6; ctx.shadowColor = col.accent; ctx.shadowBlur = 16;
+            ctx.globalAlpha = 0.5 + Math.random() * 0.5; ctx.beginPath(); ctx.moveTo(s.ptr.x, s.ptr.y);
+            for (let k = 1; k < 8; k++) ctx.lineTo(s.ptr.x + (tx - s.ptr.x) * k / 8 + rand(-11, 11), s.ptr.y + (ty - s.ptr.y) * k / 8 + rand(-7, 7));
+            ctx.lineTo(tx, ty); ctx.stroke(); ctx.shadowBlur = 0; ctx.globalAlpha = 1;
+          }
+        }
+      },
+    };
+  };
+
+  /* Sykes Electric: an older home, and a lens that shows the knob and tube wiring still in its walls */
+  const xray = (s) => {
+    const { ctx, col } = s;
+    const OLD = [[0.08, 0.95], [0.08, 0.42], [0.3, 0.3], [0.5, 0.18], [0.72, 0.32], [0.92, 0.42], [0.92, 0.66], [0.62, 0.66], [0.62, 0.95]];
+    const NEW = [[0.16, 0.9], [0.16, 0.74], [0.5, 0.74], [0.5, 0.46], [0.84, 0.46], [0.84, 0.6]];
+    const OUTLETS = [[0.3, 0.9], [0.5, 0.6], [0.72, 0.9], [0.84, 0.6], [0.3, 0.6]];
+    s.hint("Move over the house to see what is still in the walls");
+    const path = (b, pts, upTo = 1) => {
+      const total = pts.length - 1, whole = Math.floor(total * upTo), part = total * upTo - whole;
+      ctx.beginPath();
+      pts.forEach(([x, y], i) => {
+        if (i > whole + 1) return;
+        let px = b.x + x * b.w, py = b.y + y * b.h;
+        if (i === whole + 1) { const [ox, oy] = pts[i - 1]; px = b.x + (ox + (x - ox) * part) * b.w; py = b.y + (oy + (y - oy) * part) * b.h; }
+        i ? ctx.lineTo(px, py) : ctx.moveTo(px, py);
+      });
+      ctx.stroke();
+    };
+    return {
+      seed() {},
+      draw(t) {
+        const b = stage(s, 0.46); b.h = Math.min(b.h * 1.25, b.w * 0.78);
+        const P = (x, y) => [b.x + x * b.w, b.y + y * b.h];
+        ctx.clearRect(0, 0, s.w, s.h); ctx.globalAlpha = b.dim; ctx.lineJoin = "round"; ctx.lineCap = "round";
+        const line = (pts) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(...P(x, y)) : ctx.moveTo(...P(x, y)))); ctx.stroke(); };
+        ctx.strokeStyle = "rgba(255,255,255,.07)"; ctx.lineWidth = 1;                       /* wall studs */
+        for (let x = 0.06; x < 1; x += 0.055) line([[x, 0.4], [x, 1]]);
+        ctx.strokeStyle = "rgba(255,255,255,.55)"; ctx.lineWidth = 2;                       /* the house: walls, roof with eaves, chimney, ground */
+        line([[-0.07, 1], [1.07, 1]]); line([[0, 1], [0, 0.38]]); line([[1, 0.38], [1, 1]]);
+        line([[-0.05, 0.416], [0.5, 0.02], [1.05, 0.416]]);
+        line([[0.74, 0.193], [0.74, 0.07], [0.83, 0.07], [0.83, 0.258]]); line([[0.725, 0.07], [0.845, 0.07]]);
+        ctx.lineWidth = 1.2; ctx.strokeStyle = "rgba(255,255,255,.3)";
+        [[0, 0.38, 1, 0.38], [0, 0.68, 1, 0.68], [0.42, 0.68, 0.42, 1], [0.6, 0.38, 0.6, 0.68]].forEach(([a, c, d, e]) => line([[a, c], [d, e]]));
+        [[0.14, 0.46, 0.14, 0.13], [0.7, 0.46, 0.16, 0.13], [0.66, 0.76, 0.18, 0.13]].forEach(([x, y, ww, hh]) => {   /* windows with panes and a sill */
+          ctx.strokeRect(...P(x, y), ww * b.w, hh * b.h);
+          line([[x + ww / 2, y], [x + ww / 2, y + hh]]); line([[x, y + hh / 2], [x + ww, y + hh / 2]]); line([[x - 0.012, y + hh + 0.012], [x + ww + 0.012, y + hh + 0.012]]);
+        });
+        ctx.strokeRect(...P(0.2, 0.78), 0.1 * b.w, 0.22 * b.h);                             /* front door, panels and knob */
+        ctx.strokeRect(...P(0.215, 0.8), 0.07 * b.w, 0.07 * b.h); ctx.strokeRect(...P(0.215, 0.89), 0.07 * b.w, 0.09 * b.h);
+        ctx.beginPath(); ctx.arc(...P(0.285, 0.885), 2, 0, 7); ctx.stroke();
+        ctx.beginPath(); ctx.arc(...P(0.5, 0.25), Math.max(6, b.w * 0.022), 0, 7); ctx.stroke();   /* attic vent */
+        ctx.beginPath(); ctx.arc(...P(-0.03, 0.88), 6, 0, 7); ctx.stroke(); line([[-0.03, 0.865], [-0.03, 0.44]]);   /* meter and service mast */
+        ctx.font = "600 10px sans-serif"; ctx.fillStyle = "rgba(255,255,255,.34)";
+        [["ATTIC", 0.3, 0.35], ["BEDROOM", 0.03, 0.655], ["BATH", 0.63, 0.655], ["HALL", 0.32, 0.975], ["KITCHEN", 0.45, 0.975]].forEach(([name, x, y]) => ctx.fillText(name, ...P(x, y)));
+        const drawn = s.still ? 1 : ease((t - 0.6) / 2.6);                                   /* new wiring draws itself in */
+        ctx.strokeStyle = col.accent; ctx.lineWidth = 2.6; ctx.shadowColor = col.accent; ctx.shadowBlur = 10; path(b, NEW, drawn); ctx.shadowBlur = 0;
+        ctx.fillStyle = col.accent;
+        OUTLETS.forEach(([x, y], i) => { if (drawn > (i + 1) / 6) ctx.fillRect(P(x, y)[0] - 4, P(x, y)[1] - 5, 8, 10); });
+        const [px, py] = P(0.1, 0.84);                                                      /* the new panel and its breakers */
+        ctx.strokeRect(px, py, b.w * 0.07, b.h * 0.1);
+        ctx.lineWidth = 1.4; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(px + 5, py + b.h * 0.025 * k); ctx.lineTo(px + b.w * 0.07 - 5, py + b.h * 0.025 * k); ctx.stroke(); }
+        ctx.font = "600 12px sans-serif"; ctx.fillText("New panel", px, P(0.1, 0.82)[1]);
+        [[0.07, 0.68, 0.25], [0.8, 0.68, 0.45], [0.36, 0.38, 0.62], [0.93, 0.38, 0.88]].forEach(([x, y, at]) => {   /* ceiling lights come on as the new wiring reaches each room */
+          const [lx0, ly0] = P(x, y), lit = s.still ? 1 : clamp((drawn - at) / 0.08);
+          ctx.strokeStyle = "rgba(255,255,255,.4)"; ctx.lineWidth = 1.2; ctx.beginPath(); ctx.moveTo(lx0, ly0); ctx.lineTo(lx0, ly0 + 12); ctx.stroke();
+          if (lit > 0) { const g = ctx.createRadialGradient(lx0, ly0 + 16, 0, lx0, ly0 + 16, 54); g.addColorStop(0, rgba(col.accent, 0.3 * lit)); g.addColorStop(1, rgba(col.accent, 0)); ctx.fillStyle = g; ctx.fillRect(lx0 - 54, ly0 - 38, 108, 108); }
+          ctx.fillStyle = lit > 0 ? rgba(col.accent, 0.3 + 0.7 * lit) : "rgba(255,255,255,.3)"; ctx.beginPath(); ctx.arc(lx0, ly0 + 16, 4.5, 0, 7); ctx.fill();
+        });
+        /* the lens */
+        const auto = !s.ptr.on || s.w < 900;
+        const lx = auto ? b.x + b.w * (0.5 + 0.34 * Math.sin(t * 0.5)) : s.ptr.x;
+        const ly = auto ? b.y + b.h * (0.55 + 0.25 * Math.sin(t * 0.8)) : s.ptr.y;
+        const r = Math.min(105, b.w * 0.2);
+        ctx.save(); ctx.beginPath(); ctx.arc(lx, ly, r, 0, 7); ctx.clip();
+        ctx.fillStyle = "rgba(40,6,2,.78)"; ctx.fillRect(lx - r, ly - r, r * 2, r * 2);
+        ctx.strokeStyle = "#ff5a3c"; ctx.lineWidth = 2.2; ctx.setLineDash([9, 6]); ctx.shadowColor = "#ff5a3c"; ctx.shadowBlur = 12; path(b, OLD); ctx.setLineDash([]);
+        ctx.fillStyle = "#ffd9cf";
+        OLD.forEach(([x, y]) => { ctx.beginPath(); ctx.arc(...P(x, y), 4.5, 0, 7); ctx.fill(); });
+        if (!s.still) for (let k = 0; k < 3; k++) { const [x, y] = OLD[Math.floor(rand(0, OLD.length))]; ctx.fillRect(P(x, y)[0] + rand(-12, 12), P(x, y)[1] + rand(-12, 12), 2, 2); }
+        ctx.restore(); ctx.shadowBlur = 0;
+        ctx.strokeStyle = "#fff"; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(lx, ly, r, 0, 7); ctx.stroke();
+        ctx.fillStyle = "#ff8d73"; ctx.font = "600 12px sans-serif"; ctx.textAlign = "center";
+        ctx.fillText("OLD KNOB AND TUBE", lx, ly + r + 18); ctx.textAlign = "left"; ctx.globalAlpha = 1;
+      },
+    };
+  };
+
+  /* John's Electric: a prairie night, northern lights, and power running down the line from Neepawa to Dauphin */
+  const aurora = (s) => {
+    const { ctx, col } = s;
+    let stars = [], yard = [], shoot = null;
+    return {
+      seed() {
+        stars = Array.from({ length: Math.round(s.w / 7) }, () => ({ x: rand(0, s.w), y: rand(0, s.h * 0.78), r: rand(0.4, 1.5), p: rand(0, 9), z: rand(0.2, 1) }));
+        yard = (s.w < 820 ? [[0.14, "house"], [0.5, "elevator"], [0.82, "farm"]]
+          : [[0.05, "house"], [0.12, "town"], [0.25, "shop"], [0.5, "elevator", 1], [0.62, "farm", 1], [0.77, "house", 1], [0.88, "town"]])
+          .map(([f, kind, cap]) => ({ f, kind, cap }));
+      },
+      draw(t) {
+        const ground = s.h - Math.min(150, s.h * 0.2);
+        ctx.clearRect(0, 0, s.w, s.h);
+        const px = s.ptr.on ? (s.ptr.x / s.w - 0.5) * 18 : 0;
+        stars.forEach((st) => { ctx.globalAlpha = 0.35 + 0.5 * Math.abs(Math.sin(t * 0.8 + st.p)); ctx.fillStyle = "#fff"; ctx.fillRect(st.x - px * st.z, st.y, st.r, st.r); });
+        if (!s.still && !shoot && Math.random() < 0.004) shoot = { x: rand(s.w * 0.3, s.w), y: rand(0, s.h * 0.3), life: 0 };
+        if (shoot) {
+          shoot.life += 0.03; const sx = shoot.x - shoot.life * 420, sy = shoot.y + shoot.life * 170;
+          const g = ctx.createLinearGradient(sx, sy, sx + 90, sy - 36); g.addColorStop(0, "#fff"); g.addColorStop(1, "rgba(255,255,255,0)");
+          ctx.globalAlpha = 1 - shoot.life; ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.beginPath(); ctx.moveTo(sx, sy); ctx.lineTo(sx + 90, sy - 36); ctx.stroke();
+          if (shoot.life >= 1) shoot = null;
+        }
+        for (let i = 0; i < 3; i++) {                                                        /* aurora curtains */
+          const g = ctx.createLinearGradient(0, s.h * 0.04, 0, s.h * 0.62);
+          g.addColorStop(0, rgba(col.accent, 0)); g.addColorStop(0.3, i === 1 ? "#58f0a8" : col.accent); g.addColorStop(0.7, col.accent2); g.addColorStop(1, rgba(col.accent2, 0));
+          ctx.strokeStyle = g; ctx.lineWidth = 7; ctx.globalAlpha = 0.11;
+          for (let x = 0; x < s.w; x += 7) {
+            const top = s.h * (0.08 + 0.07 * i) + Math.sin(x * 0.004 + t * 0.22 + i * 2) * 46 + Math.sin(x * 0.013 + t * 0.4) * 14;
+            const len = s.h * 0.22 + Math.sin(x * 0.011 + t * 0.55 + i * 1.7) * s.h * 0.1;
+            ctx.beginPath(); ctx.moveTo(x, top); ctx.lineTo(x, top + len); ctx.stroke();
+          }
+        }
+        ctx.globalAlpha = 1; ctx.fillStyle = "#010611"; ctx.fillRect(0, ground, s.w, s.h - ground);
+        ctx.fillStyle = rgba(col.accent, 0.5); ctx.fillRect(0, ground, s.w, 1);
+        const pulse = ((t * 0.09) % 1.25) * s.w;
+        /* what stands along the line: each returns the windows and yard lights the power switches on */
+        const poly = (pts) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(x, y) : ctx.moveTo(x, y))); ctx.closePath(); ctx.fill(); ctx.stroke(); };
+        const box = (x, y, w, h) => { ctx.fillRect(x, y, w, h); ctx.strokeRect(x, y, w, h); };
+        const seg = (x1, y1, x2, y2) => { ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); };
+        const g = ground;
+        const BUILD = {
+          house(x) {
+            poly([[x - 31, g], [x - 26, g - 27], [x - 21, g]]);                                /* spruce */
+            box(x + 7, g - 31, 4, 10); box(x - 15, g - 17, 30, 17); poly([[x - 19, g - 17], [x, g - 30], [x + 19, g - 17]]);
+            ctx.strokeRect(x - 2, g - 9, 4, 9);
+            return [[x - 11, g - 12, 5, 6], [x + 6, g - 12, 5, 6]];
+          },
+          elevator(x) {                                                                      /* a prairie grain elevator */
+            box(x - 30, g - 20, 18, 20); poly([[x - 32, g - 20], [x - 12, g - 28], [x - 12, g - 20]]);
+            box(x + 12, g - 34, 26, 34); poly([[x + 12, g - 34], [x + 12, g - 43], [x + 39, g - 34]]);
+            box(x - 12, g - 64, 24, 64); poly([[x - 14, g - 64], [x - 6, g - 72], [x + 6, g - 72], [x + 14, g - 64]]);
+            box(x - 6, g - 82, 12, 12); poly([[x - 8, g - 82], [x, g - 89], [x + 8, g - 82]]);
+            return [[x - 2, g - 79, 4, 5], [x - 24, g - 13, 5, 6], [x + 22, g - 14, 5, 6]];
+          },
+          farm(x) {                                                                          /* hip-roof barn, silo, grain bins, yard light */
+            poly([[x - 40, g], [x - 40, g - 18], [x - 36, g - 28], [x - 24, g - 36], [x - 12, g - 28], [x - 8, g - 18], [x - 8, g]]);
+            ctx.strokeRect(x - 29, g - 13, 10, 13); seg(x - 29, g - 13, x - 19, g); seg(x - 19, g - 13, x - 29, g);
+            box(x - 4, g - 44, 11, 44); ctx.beginPath(); ctx.arc(x + 1.5, g - 44, 5.5, Math.PI, 0); ctx.fill(); ctx.stroke();
+            [16, 36].forEach((o) => { box(x + o, g - 20, 16, 20); poly([[x + o - 1, g - 20], [x + o + 8, g - 28], [x + o + 17, g - 20]]); seg(x + o, g - 13, x + o + 16, g - 13); seg(x + o, g - 6, x + o + 16, g - 6); });
+            seg(x + 60, g, x + 60, g - 30);
+            return [[x - 26, g - 28, 4, 5], [x + 58, g - 33, 4, 4]];
+          },
+          shop(x) {                                                                          /* a shop with an overhead door */
+            box(x - 24, g - 22, 48, 22); poly([[x - 26, g - 22], [x, g - 30], [x + 26, g - 22]]);
+            ctx.strokeRect(x - 18, g - 16, 16, 16); [4, 8, 12].forEach((o) => seg(x - 18, g - 16 + o, x - 2, g - 16 + o));
+            return [[x + 5, g - 14, 6, 6], [x + 14, g - 14, 6, 6]];
+          },
+          town(x) {                                                                          /* water tower and a house */
+            seg(x - 9, g, x - 5, g - 38); seg(x + 9, g, x + 5, g - 38); seg(x, g, x, g - 38); seg(x - 8, g - 12, x + 7, g - 24); seg(x + 8, g - 12, x - 7, g - 24);
+            ctx.beginPath(); ctx.ellipse(x, g - 46, 12, 9, 0, 0, 7); ctx.fill(); ctx.stroke();
+            box(x + 20, g - 15, 26, 15); poly([[x + 17, g - 15], [x + 33, g - 26], [x + 49, g - 15]]);
+            return [[x + 24, g - 11, 5, 6], [x + 37, g - 11, 5, 6], [x - 1.5, g - 58, 3, 3]];
+          },
+        };
+        const CAP = { elevator: "Commercial and Industrial", farm: "Farm", house: "Homes and Cottages" };
+        yard.forEach((y) => {                                                                  /* farmyards and towns on the horizon */
+          const x = y.f * s.w, lit = pulse > x ? clamp((pulse - x) / 120) : 0;
+          ctx.fillStyle = "#07172c"; ctx.strokeStyle = rgba(col.accent2, 0.55); ctx.lineWidth = 1; ctx.shadowBlur = 0;
+          const k = s.w < 820 ? 1.15 : 1.4;                                                  /* drawn larger than life so the detail reads */
+          ctx.save(); ctx.translate(x, g); ctx.scale(k, k); ctx.translate(-x, -g); ctx.lineWidth = 1 / k;
+          const wins = BUILD[y.kind](x);
+          ctx.fillStyle = rgba("#ffd98a", 0.12 + 0.88 * lit); ctx.shadowColor = "#ffd98a"; ctx.shadowBlur = 12 * lit;
+          wins.forEach((r) => ctx.fillRect(...r)); ctx.shadowBlur = 0;
+          ctx.restore();
+          if (y.cap && s.w >= 900) { ctx.font = "600 10px sans-serif"; ctx.textAlign = "center"; ctx.fillStyle = rgba("#ffd98a", 0.25 + 0.7 * lit); ctx.fillText(CAP[y.kind].toUpperCase(), x + (y.kind === "farm" ? 10 : 0), ground + 44); ctx.textAlign = "left"; }
+        });
+        ctx.strokeStyle = "rgba(190,225,235,.5)"; ctx.lineWidth = 1.2;                       /* the pole line */
+        const gap = 118;
+        for (let x = -30; x < s.w + gap; x += gap) {
+          ctx.beginPath(); ctx.moveTo(x, ground); ctx.lineTo(x, ground - 50); ctx.moveTo(x - 9, ground - 45); ctx.lineTo(x + 9, ground - 45); ctx.stroke();
+          ctx.beginPath(); ctx.moveTo(x, ground - 45); ctx.quadraticCurveTo(x + gap / 2, ground - 33, x + gap, ground - 45); ctx.stroke();
+        }
+        const bx = Math.floor((pulse + 30) / gap) * gap - 30, uu = (pulse - bx) / gap;
+        const py = ground - 45 + 24 * uu * (1 - uu) * 2;
+        ctx.fillStyle = col.accent; ctx.shadowColor = col.accent; ctx.shadowBlur = 22; ctx.beginPath(); ctx.arc(pulse, py, 4, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+        ctx.font = "600 11px sans-serif"; ctx.fillStyle = rgba(col.accent, 0.85); ctx.textAlign = "center";
+        ctx.fillText("N E E P A W A", s.w * 0.13, ground + 22); ctx.fillText("D A U P H I N", s.w * 0.86, ground + 22); ctx.textAlign = "left";
+      },
+    };
+  };
+
+  /* A&J Mechanical: hot and cold lines in the colours of their logo, with a thermostat the visitor can turn */
+  const pipes = (s) => {
+    const { ctx, col } = s;
+    const HOT = [[0.1, 2], [0.1, 0.2], [0.5, 0.2]];
+    const COLD = [[0.26, 2], [0.26, 0.62], [0.84, 0.62], [0.84, 0.76]];
+    let drops = [];
+    const box = s.ctl("<label class='stat-dial'>Thermostat <b>21&deg;C</b><input type='range' min='16' max='26' value='21' aria-label='Thermostat'></label>");
+    const input = box.querySelector("input"), out = box.querySelector("b");
+    input.addEventListener("input", () => { out.textContent = `${input.value}°C`; });
+    return {
+      seed() { drops = []; },
+      draw(t) {
+        const b = stage(s, 0.4), heat = (input.value - 16) / 10;
+        const P = (x, y) => [b.x + x * b.w, b.y + y * b.h];
+        const run = (pts) => { ctx.beginPath(); pts.forEach(([x, y], i) => (i ? ctx.lineTo(...P(x, y)) : ctx.moveTo(...P(x, y)))); ctx.stroke(); };
+        ctx.clearRect(0, 0, s.w, s.h); ctx.globalAlpha = b.dim; ctx.lineJoin = "round"; ctx.lineCap = "round";
+        [[HOT, col.accent, 60 + 240 * heat], [COLD, col.accent2, 90]].forEach(([pts, colour, speed]) => {
+          ctx.setLineDash([]); ctx.strokeStyle = "#3b3e45"; ctx.lineWidth = 17; run(pts);
+          ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 3; run(pts.map(([x, y]) => [x - 0.008, y - 0.012]));
+          ctx.strokeStyle = colour; ctx.lineWidth = 6; ctx.setLineDash([12, 26]); ctx.lineDashOffset = -t * speed;
+          ctx.shadowColor = colour; ctx.shadowBlur = 14; run(pts); ctx.shadowBlur = 0; ctx.setLineDash([]);
+          ctx.fillStyle = "#565a63"; pts.slice(1, -1).forEach(([x, y]) => { ctx.beginPath(); ctx.arc(...P(x, y), 12, 0, 7); ctx.fill(); });
+        });
+        const [rx, ry] = P(0.5, 0.2);                                                       /* radiator on the hot line */
+        for (let k = 0; k < 9; k++) {
+          ctx.fillStyle = rgba(col.accent, 0.18 + 0.7 * heat); ctx.shadowColor = col.accent; ctx.shadowBlur = 26 * heat;
+          ctx.fillRect(rx + 8 + k * 15, ry - 36, 10, 72);
+        }
+        ctx.shadowBlur = 0; ctx.strokeStyle = rgba(col.accent, 0.5 * heat + 0.08); ctx.lineWidth = 2;
+        for (let k = 0; k < 4; k++) {                                                        /* heat rising */
+          ctx.beginPath();
+          for (let y = 0; y < 70; y += 6) { const x = rx + 22 + k * 34 + Math.sin(y * 0.12 + t * 3 + k) * 7; y ? ctx.lineTo(x, ry - 46 - y) : ctx.moveTo(x, ry - 46 - y); }
+          ctx.stroke();
+        }
+        const [tx, ty] = P(0.84, 0.76);                                                      /* tap on the cold line */
+        ctx.fillStyle = "#565a63"; ctx.fillRect(tx - 15, ty, 30, 12);
+        if (!s.still && Math.random() < 0.12) drops.push({ y: ty + 14, v: 1 });
+        drops = drops.filter((d) => d.y < s.h);
+        drops.forEach((d) => { d.v += 0.25; d.y += d.v; ctx.fillStyle = col.accent2; ctx.beginPath(); ctx.arc(tx, d.y, 3.2, 0, 7); ctx.fill(); });
+        ctx.globalAlpha = 1;
+      },
+    };
+  };
+
+  /* Magnus LLP: loose figures fall into a balanced statement, and scatter again when the pointer disturbs them */
+  const figures = (s) => {
+    const { ctx, col } = s;
+    const HEAD = ["Assurance", "Taxation", "Estate planning", "Transactions"];
+    const ROWS = 6;
+    let cells = [], born = 0, next = 0;
+    const fmt = (n) => Math.round(n).toLocaleString("en-CA");
+    s.hint("Illustration only: the figures are not real. Move over them.");
+    return {
+      seed() {
+        const b = stage(s, 0.4); born = -1;
+        cells = [];
+        for (let r = 0; r <= ROWS; r++) for (let c = 0; c < 4; c++) {
+          cells.push({ r, c, v: rand(900, 98000), hx: b.x + b.w * (c + 1) / 4 - 6, hy: b.y + 44 + r * Math.min(46, b.h / 7.5), x: rand(0, s.w), y: rand(0, s.h), vx: 0, vy: 0, flash: 0 });
+        }
+      },
+      draw(t) {
+        if (born < 0) born = t;
+        const b = stage(s, 0.4), rowH = Math.min(46, b.h / 7.5);
+        ctx.clearRect(0, 0, s.w, s.h); ctx.globalAlpha = b.dim;
+        if (!s.still && t > next) { next = t + 1.4; const pick = cells[Math.floor(rand(0, ROWS * 4))]; pick.v = rand(900, 98000); pick.flash = 1; }
+        const totals = [0, 0, 0, 0];
+        cells.forEach((k) => { if (k.r < ROWS) totals[k.c] += k.v; });
+        let off = 0;
+        cells.forEach((k) => {
+          if (s.still || t - born > 0.5) { k.vx += (k.hx - k.x) * 0.02; k.vy += (k.hy - k.y) * 0.02; }
+          if (s.ptr.on) { const dx = k.x - s.ptr.x, dy = k.y - s.ptr.y, d = Math.hypot(dx, dy) || 1; if (d < 130) { k.vx += dx / d * (130 - d) * 0.06; k.vy += dy / d * (130 - d) * 0.06; } }
+          k.vx *= 0.86; k.vy *= 0.86; k.x += k.vx; k.y += k.vy;
+          if (s.still) { k.x = k.hx; k.y = k.hy; }
+          off += Math.hypot(k.hx - k.x, k.hy - k.y);
+        });
+        const settled = clamp(1 - off / cells.length / 60);
+        ctx.strokeStyle = rgba("#ffffff", 0.22 * settled); ctx.lineWidth = 1;                 /* the ruled statement appears as the figures land */
+        for (let r = 0; r <= ROWS; r++) { const y = b.y + 54 + r * rowH; ctx.beginPath(); ctx.moveTo(b.x, y); ctx.lineTo(b.x + b.w * settled, y); ctx.stroke(); }
+        ctx.strokeStyle = rgba(col.accent, settled); ctx.lineWidth = 2;
+        [0, 5].forEach((o) => { const y = b.y + 54 + (ROWS + 1) * rowH - rowH + 8 + rowH + o - rowH; ctx.beginPath(); ctx.moveTo(b.x, y); ctx.lineTo(b.x + b.w * settled, y); ctx.stroke(); });
+        ctx.textAlign = "right"; ctx.font = "600 11px Inter, sans-serif"; ctx.fillStyle = rgba(col.accent, 0.9 * settled);
+        if (b.w >= 460) HEAD.forEach((h, c) => ctx.fillText(h.toUpperCase(), b.x + b.w * (c + 1) / 4 - 6, b.y + 14));
+        cells.forEach((k) => {
+          const total = k.r === ROWS;
+          k.flash *= 0.94;
+          ctx.font = `${total ? 700 : 500} ${(total ? 22 : 19) * (b.w < 460 ? 0.8 : 1)}px 'Cormorant Garamond', Georgia, serif`;
+          ctx.fillStyle = total ? col.accent : rgba("#ffffff", 0.55 + 0.45 * k.flash);
+          ctx.fillText(fmt(total ? totals[k.c] : k.v), k.x, k.y);
+        });
+        ctx.textAlign = "left"; ctx.globalAlpha = 1;
+      },
+    };
+  };
+
+  /* Steingarten & Company: the client at the centre, with the firm's four services in orbit around them */
+  const orbit = (s) => {
+    const { ctx, col } = s;
+    const NAMES = ["Assurance Services", "Taxes", "Corporate Finance", "Litigation Support"];
+    let dust = [];
+    return {
+      seed() { dust = Array.from({ length: 70 }, () => ({ x: rand(0, s.w), y: rand(0, s.h), r: rand(0.5, 1.6), p: rand(0, 9) })); },
+      draw(t) {
+        ctx.clearRect(0, 0, s.w, s.h);
+        const cx = s.w / 2 + (s.ptr.on ? (s.ptr.x - s.w / 2) * 0.03 : 0), cy = s.h * 0.47 + (s.ptr.on ? (s.ptr.y - s.h / 2) * 0.03 : 0);
+        const unit = Math.min(s.w, 1500), tilt = -0.2 + (s.ptr.on ? (s.ptr.x / s.w - 0.5) * 0.16 : 0);
+        dust.forEach((d) => { ctx.globalAlpha = 0.2 + 0.4 * Math.abs(Math.sin(t * 0.6 + d.p)); ctx.fillStyle = "#fff"; ctx.fillRect(d.x, d.y, d.r, d.r); });
+        const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, unit * 0.3);
+        glow.addColorStop(0, rgba(col.accent, 0.2)); glow.addColorStop(1, rgba(col.accent, 0));
+        ctx.globalAlpha = 1; ctx.fillStyle = glow; ctx.fillRect(0, 0, s.w, s.h);
+        NAMES.forEach((name, i) => {
+          const rx = unit * (0.25 + i * 0.085), ry = rx * 0.34, a = t * (0.26 - i * 0.04) + i * 1.9;
+          ctx.save(); ctx.translate(cx, cy); ctx.rotate(tilt);
+          ctx.strokeStyle = rgba(i % 2 ? "#aa61aa" : col.accent, 0.34); ctx.lineWidth = 1.2;
+          ctx.beginPath(); ctx.ellipse(0, 0, rx, ry, 0, 0, 7); ctx.stroke();
+          const x = Math.cos(a) * rx, y = Math.sin(a) * ry, front = Math.sin(a) > 0;
+          const mx = s.ptr.on ? s.ptr.x - cx : 9999, my = s.ptr.on ? s.ptr.y - cy : 9999;
+          const near = clamp(1 - Math.hypot(x * Math.cos(tilt) - y * Math.sin(tilt) - mx, x * Math.sin(tilt) + y * Math.cos(tilt) - my) / 170);
+          const r = (front ? 9 : 6) + near * 8, colour = i % 2 ? "#b877c4" : col.accent;
+          for (let k = 1; k < 26; k++) { const ta = a - k * 0.022; ctx.globalAlpha = (1 - k / 26) * 0.5; ctx.fillStyle = colour; ctx.beginPath(); ctx.arc(Math.cos(ta) * rx, Math.sin(ta) * ry, r * 0.45, 0, 7); ctx.fill(); }
+          ctx.globalAlpha = 1; ctx.fillStyle = colour; ctx.shadowColor = colour; ctx.shadowBlur = 22 + near * 20;
+          ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); ctx.shadowBlur = 0;
+          ctx.translate(x, y); ctx.rotate(-tilt);
+          ctx.font = `${near > 0.3 ? 600 : 500} ${13 + near * 3}px Inter, sans-serif`; ctx.fillStyle = rgba("#ffffff", (front ? 0.85 : 0.5) + near * 0.15);
+          if (s.w >= 700 && (near > 0.25 || Math.abs(x) > unit * 0.3)) ctx.fillText(name.toUpperCase(), x < 0 ? -r - 10 - ctx.measureText(name.toUpperCase()).width : r + 10, 4);
+          ctx.restore();
+        });
+      },
+    };
+  };
+
+  /* Star Produce: a turning globe with produce routes running into Canada, after "searching the globe for great taste" */
+  const globe = (s) => {
+    const { ctx, col } = s;
+    const N = 1100, pts = [];
+    for (let i = 0; i < N; i++) { const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), a = i * 2.399963; pts.push([Math.cos(a) * r, y, Math.sin(a) * r]); }
+    let routes = [], spin = 0, last = 0;
+    const turn = ([x, y, z], rot) => {
+      const x1 = x * Math.cos(rot) + z * Math.sin(rot), z1 = -x * Math.sin(rot) + z * Math.cos(rot);
+      const tip = -0.42; return [x1, y * Math.cos(tip) - z1 * Math.sin(tip), y * Math.sin(tip) + z1 * Math.cos(tip)];
+    };
+    const newRoute = () => ({ a: pts[Math.floor(rand(0, N))], b: pts[Math.floor(rand(N * 0.1, N * 0.3))], u: 0, v: rand(0.004, 0.009) });
+    return {
+      seed() { routes = Array.from({ length: 7 }, newRoute).map((r) => ({ ...r, u: Math.random() })); },
+      draw(t) {
+        const R = Math.max(s.w * 0.44, 360), cx = s.w / 2, cy = s.h + R * 0.5;
+        spin += (t - last) * (0.1 + (s.ptr.on ? (s.ptr.x / s.w - 0.5) * 0.5 : 0)); last = t;
+        ctx.clearRect(0, 0, s.w, s.h);
+        const halo = ctx.createRadialGradient(cx, cy, R * 0.9, cx, cy, R * 1.25);
+        halo.addColorStop(0, rgba(col.accent3, 0.22)); halo.addColorStop(1, rgba(col.accent3, 0));
+        ctx.fillStyle = halo; ctx.fillRect(0, 0, s.w, s.h);
+        ctx.fillStyle = "#f4f8ef"; ctx.beginPath(); ctx.arc(cx, cy, R, 0, 7); ctx.fill();
+        pts.forEach((p) => {
+          const [x, y, z] = turn(p, spin); if (z < 0) return;
+          ctx.globalAlpha = 0.18 + z * 0.6; ctx.fillStyle = col.accent;
+          ctx.beginPath(); ctx.arc(cx + x * R, cy - y * R, 1 + z * 1.5, 0, 7); ctx.fill();
+        });
+        routes.forEach((r, i) => {                                                          /* produce routes: arcs lifted off the surface */
+          if (!s.still) r.u += r.v;
+          if (r.u > 1.3) routes[i] = newRoute();
+          ctx.beginPath(); let open = false;
+          for (let k = 0; k <= 40; k++) {
+            const u = k / 40; if (u > r.u || u < r.u - 0.55) continue;
+            const m = [0, 1, 2].map((j) => r.a[j] + (r.b[j] - r.a[j]) * u), len = Math.hypot(...m) || 1, lift = 1 + 0.28 * Math.sin(Math.PI * u);
+            const [x, y, z] = turn(m.map((v) => v / len * lift), spin);
+            if (z < -0.1) { open = false; continue; }
+            open ? ctx.lineTo(cx + x * R, cy - y * R) : ctx.moveTo(cx + x * R, cy - y * R); open = true;
+          }
+          ctx.globalAlpha = 0.9; ctx.strokeStyle = i % 2 ? col.accent2 : col.accent3; ctx.lineWidth = 2; ctx.lineCap = "round"; ctx.stroke();
+        });
+        ctx.globalAlpha = 1;
+      },
+    };
+  };
+
+  return { city, xray, aurora, pipes, figures, orbit, globe };
+})();
+/* Calas mock-up kit: motion and interaction. Vanilla JS, no libraries. Honours prefers-reduced-motion. */
+(() => {
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const fine = matchMedia("(pointer: fine)").matches;
+  const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
+  const css = (name) => getComputedStyle(document.querySelector(".hero") || document.body).getPropertyValue(name).trim();
+
+  /* headline: wrap each word so it rises into place */
+  $$("[data-split]").forEach((el) => {
+    let i = 0;
+    const wrap = (node) => {
+      [...node.childNodes].forEach((child) => {
+        if (child.nodeType === 3) {
+          const frag = document.createDocumentFragment();
+          child.textContent.split(/(\s+)/).forEach((part) => {
+            if (!part.trim()) { frag.append(part); return; }
+            const outer = document.createElement("span");
+            const inner = document.createElement("span");
+            outer.className = "w";
+            inner.style.setProperty("--i", i++);
+            inner.textContent = part;
+            outer.append(inner);
+            frag.append(outer);
+          });
+          child.replaceWith(frag);
+        } else if (child.nodeType === 1) { wrap(child); }
+      });
+    };
+    wrap(el);
+  });
+
+  /* nav state, scroll progress, phone menu */
+  const nav = document.querySelector(".nav");
+  const bar = document.querySelector(".bar");
+  const sizeNav = () => document.body.style.setProperty("--navh", `${nav.offsetHeight}px`);
+  sizeNav();
+  addEventListener("resize", sizeNav);
+  const onScroll = () => {
+    nav.classList.toggle("on", scrollY > 30);
+    const max = document.documentElement.scrollHeight - innerHeight;
+    bar.style.transform = `scaleX(${max > 0 ? scrollY / max : 0})`;
+  };
+  addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  const menu = document.querySelector(".menu");
+  menu.addEventListener("click", () => menu.setAttribute("aria-expanded", nav.classList.toggle("open")));
+  $$(".links a").forEach((a) => a.addEventListener("click", () => nav.classList.remove("open")));
+
+  /* reveal on scroll + count up */
+  const countUp = (el) => {
+    const end = Number(el.dataset.count);
+    if (still) { el.textContent = end.toLocaleString("en-CA"); return; }
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / 1400);
+      el.textContent = Math.round(end * (1 - Math.pow(1 - t, 4))).toLocaleString("en-CA");
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const seen = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    entry.target.classList.add("in");
+    $$("[data-count]", entry.target).forEach(countUp);
+    seen.unobserve(entry.target);
+  }), { threshold: 0.18 });
+  $$(".rv, .step").forEach((el) => seen.observe(el));
+
+  /* preview form: shows the confirmation, sends nothing */
+  $$("form").forEach((form) => form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    form.classList.add("done");
+    form.querySelector(".sent").focus();
+  }));
+
+  /* nav: mark the section being read */
+  const navLinks = new Map($$(".links a").map((a) => [a.getAttribute("href").slice(1), a]));
+  const here = new IntersectionObserver((entries) => entries.forEach((entry) => {
+    if (!entry.isIntersecting) return;
+    navLinks.forEach((a) => a.classList.remove("here"));
+    navLinks.get(entry.target.id).classList.add("here");
+  }), { rootMargin: "-45% 0px -50% 0px" });
+  $$("section[id]").filter((sec) => navLinks.has(sec.id)).forEach((sec) => here.observe(sec));
+
+  /* footer wordmark: sized to span the page */
+  const mark = document.querySelector(".mark span");
+  const fitMark = () => {
+    if (!mark) return;
+    mark.style.fontSize = "100px";
+    mark.style.fontSize = `${Math.floor(100 * mark.parentNode.clientWidth / mark.scrollWidth)}px`;
+  };
+  fitMark();
+  addEventListener("resize", fitMark);
+  if (document.fonts) document.fonts.ready.then(fitMark);
+
+  /* the page's two type moments: the quote reads itself in, the wordmark fills */
+  if (!still) {
+    document.documentElement.classList.add("fx");
+    const quotes = $$(".quote blockquote").map((el) => {
+      const words = el.textContent.split(/\s+/).filter(Boolean).map((word) => {
+        const span = document.createElement("span");
+        span.className = "q";
+        span.textContent = word;
+        return span;
+      });
+      el.textContent = "";
+      words.forEach((span, i) => el.append(span, i < words.length - 1 ? " " : ""));
+      return { el, words };
+    });
+    const moments = () => {
+      const vh = innerHeight;
+      quotes.forEach(({ el, words }) => {
+        const box = el.getBoundingClientRect();
+        if (box.bottom < 0 || box.top > vh) return;
+        const lit = Math.max(0, Math.min(1, (vh * 0.94 - box.top) / (vh * 0.34))) * (words.length + 1);
+        words.forEach((span, i) => span.classList.toggle("lit", i < lit));
+      });
+      if (mark) {
+        const box = mark.getBoundingClientRect();
+        if (box.top < vh) mark.style.setProperty("--fill", `${(Math.max(0, Math.min(1, (vh - box.top) / (box.height + 110))) * 100).toFixed(1)}%`);
+      }
+    };
+    addEventListener("scroll", moments, { passive: true });
+    addEventListener("resize", moments);
+    moments();
+  }
+
+  /* hero scene: the picture for this business, from scenes.js */
+  const hero = document.querySelector(".hero");
+  const canvas = hero && hero.querySelector("canvas");
+  const fx = canvas && canvas.dataset.fx;
+  let gl = null;                                      /* 3D when the browser can, the flat scene when it cannot */
+  if (fx && window.THREE && window.SCENES3D && window.SCENES3D[fx]) {
+    try { gl = new window.THREE.WebGLRenderer({ canvas, antialias: true, alpha: true }); } catch (err) { gl = null; }
+  }
+  const make = gl ? window.SCENES3D[fx] : fx && window.SCENES && window.SCENES[fx];
+  if (!make) return;
+  const ctx = gl ? null : canvas.getContext("2d");
+  const slot = (cls, html) => {
+    const el = document.createElement("div");
+    el.className = cls; el.innerHTML = html;
+    hero.querySelector(".wrap > div").prepend(el);
+    return el;
+  };
+  const stage = {
+    ctx, gl, canvas, hero, still, scroll: 0, w: 0, h: 0, ptr: { x: 0, y: 0, on: false },
+    col: { accent: css("--accent"), accent2: css("--accent-2"), accent3: css("--accent-3") },
+    ctl: (html) => slot("fxctl", html),
+    hint: (text) => { if (fine && !still) slot("fxhint", "").textContent = text; },
+  };
+  hero.addEventListener("pointermove", (e) => {
+    const box = canvas.getBoundingClientRect();
+    stage.ptr = { x: e.clientX - box.left, y: e.clientY - box.top, on: e.pointerType !== "touch" };
+  });
+  hero.addEventListener("pointerleave", () => { stage.ptr.on = false; });
+  const scene = make(stage);
+  let running = true;
+  const size = () => {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    stage.w = canvas.clientWidth; stage.h = canvas.clientHeight;
+    if (gl) { gl.setPixelRatio(dpr); gl.setSize(stage.w, stage.h, false); }
+    else { canvas.width = stage.w * dpr; canvas.height = stage.h * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0); }
+    scene.seed();
+    if (still) scene.draw(6);                         /* reduced motion: one settled picture */
+  };
+  const loop = (now) => {
+    stage.scroll = Math.min(1, scrollY / (hero.offsetHeight || 1));
+    hero.style.setProperty("--hs", stage.scroll.toFixed(3));
+    if (running && stage.scroll < 1) scene.draw(now / 1000);      /* once the page has covered the hero, rest */
+    requestAnimationFrame(loop);
+  };
+  new IntersectionObserver(([entry]) => { running = entry.isIntersecting; }).observe(canvas);
+  new ResizeObserver(() => { if (canvas.clientHeight !== stage.h || canvas.clientWidth !== stage.w) size(); }).observe(hero);   /* fonts loading can grow the hero */
+  size();
+  const pin = () => hero.classList.toggle("pin", !still && innerWidth >= 900 && hero.offsetHeight <= innerHeight + 40);
+  pin();
+  addEventListener("resize", pin);
+  if (still) hero.addEventListener("input", () => scene.draw(6));
+  else requestAnimationFrame(loop);
+})();
+</script>
+</body></html>
