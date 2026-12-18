@@ -18,6 +18,7 @@ Contact: office@calasautomations.com, (431) 244-9026. Website assistant: Cara (A
 - [ReceiptSort](https://calasautomations.com/receiptsort/): receipt photos and PDFs into one spreadsheet, on your own device.
 - [ScamCatch](https://calasautomations.com/guardian/): checks a message for common scam signs.
 - [Permit Checker](https://calasautomations.com/permits/): general information about Winnipeg building permits. Not advice.
+- [Manitoba accessibility kit](https://calasautomations.com/accessibility/): a quick check against Manitoba's accessibility checklists and printable filled-in documents for small businesses. Not legal advice.
 - [Load calculator](https://calasautomations.com/haul-me/calculator/): single-load cost check for truckers.
 - [Dropwatch](https://calasautomations.com/dropwatch/): dated prices for trading cards and sneakers.
 
