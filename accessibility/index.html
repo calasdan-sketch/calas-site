@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-oJEb6ntTQmUAsvQTI75JIB7jZRVo+hy8H+F1CFWDdfk=' 'sha256-vqxMOfExh1toBErMJrOHQ+5Dckms6+MrDB9ZsHT7CoE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: 'self'; form-action 'none'; base-uri 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-T/RwqVErGaEKQIVmzeZAXo1TNyLzyKkqK1pwpYq85Y8=' 'sha256-vqxMOfExh1toBErMJrOHQ+5Dckms6+MrDB9ZsHT7CoE='; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data: 'self'; form-action 'none'; base-uri 'none'">
 <title>Manitoba accessibility kit for small business</title>
 <meta name="description" content="Free kit for Manitoba small businesses: a quick check against the province's accessibility checklists, then a filled-in notice, feedback process, log and training record to print. Not legal advice.">
 <link rel="canonical" href="https://calasautomations.com/accessibility/">
@@ -172,8 +172,10 @@ footer{margin:40px auto;color:var(--ink-2);font-size:.9rem}
     p = p || {};
     var days = parseInt(p.days, 10);
     return {
-      name: String(p.name || "").trim() || "Our business",
+      name: String(p.name || "").trim() || "our business",
       contact: String(p.contact || "").trim() || "the owner",
+      nameGiven: !!String(p.name || "").trim(),
+      contactGiven: !!String(p.contact || "").trim(),
       phone: String(p.phone || "").trim(),
       email: String(p.email || "").trim(),
       address: String(p.address || "").trim(),
@@ -198,6 +200,11 @@ footer{margin:40px auto;color:var(--ink-2);font-size:.9rem}
     return applicable(p).filter(function (r) { return answers[r.id] !== "yes"; })
       .map(function (r) { return { id: r.id, std: r.std, q: r.q, answer: answers[r.id] || "unanswered", doc: r.doc || null, src: SRC[r.src] }; });
   }
+  // Start a sentence with a name: capitalize only our own fallback words, never what the owner typed.
+  function lead(v, given) {
+    v = esc(v);
+    return given ? v : v.charAt(0).toUpperCase() + v.slice(1);
+  }
   function ways(p) {
     var w = [];
     if (p.phone) w.push("by phone at " + esc(p.phone));
@@ -212,7 +219,7 @@ footer{margin:40px auto;color:var(--ink-2);font-size:.9rem}
   var DOCS = {
     notice: function (p) {
       return '<h3>Accessibility at ' + esc(p.name) + '</h3>' +
-        '<p>' + esc(p.name) + ' wants everyone to be able to use our services.</p>' +
+        '<p>' + lead(p.name, p.nameGiven) + ' wants everyone to be able to use our services.</p>' +
         '<ul><li>You are welcome to use assistive devices, such as wheelchairs, walkers and hearing or communication devices.</li>' +
         '<li>Support persons and service animals are welcome. Admission for support persons: ______________</li>' +
         '<li>Our information is available in accessible formats, such as large print or electronic text, and with communication supports, such as plain language or written notes, on request. We will work with you to find what works, at no extra cost.</li></ul>' +
@@ -221,18 +228,18 @@ footer{margin:40px auto;color:var(--ink-2);font-size:.9rem}
     },
     process: function (p) {
       return '<h3>Accessibility feedback and request process</h3>' +
-        '<p><strong>Business:</strong> ' + esc(p.name) + '<br><strong>Person responsible:</strong> ' + esc(p.contact) + '</p>' +
+        '<p><strong>Business:</strong> ' + lead(p.name, p.nameGiven) + '<br><strong>Person responsible:</strong> ' + lead(p.contact, p.contactGiven) + '</p>' +
         '<ol><li>Anyone can give feedback or ask for an accessible format or support: ' + (ways(p).length ? ways(p).join("; ") : "______________") + '.</li>' +
         '<li>Any staff member who receives it writes it in the feedback and request log the same day and tells ' + esc(p.contact) + '.</li>' +
         '<li>For a format or support request, we ask the person what works for them before choosing how to provide it.</li>' +
         '<li>We reply within ' + p.days + ' business days, in the way the person prefers. If we need longer, we tell them why and when to expect an answer.</li>' +
         '<li>We do not charge more than we would charge anyone else.</li>' +
         '<li>We write down what we did in the log. The log is available to anyone who asks.</li>' +
-        '<li>' + esc(p.contact) + ' reviews the log every three months to look for barriers we can remove.</li></ol>';
+        '<li>' + lead(p.contact, p.contactGiven) + ' reviews the log every three months to look for barriers we can remove.</li></ol>';
     },
     log: function (p) {
       var row = '<tr>' + new Array(7).join('<td>&nbsp;</td>') + '</tr>';
-      return '<h3>Accessibility feedback and request log</h3><p>' + esc(p.name) + '. Available to anyone on request.</p>' +
+      return '<h3>Accessibility feedback and request log</h3><p>' + lead(p.name, p.nameGiven) + '. Available to anyone on request.</p>' +
         '<table class="grid"><thead><tr><th scope="col">Date received</th><th scope="col">How (phone, email, in person, mail)</th><th scope="col">What it was about</th><th scope="col">What we did</th><th scope="col">Date we replied</th><th scope="col">Handled by</th></tr></thead><tbody>' +
         new Array(13).join(row) + '</tbody></table>';
     },
@@ -247,13 +254,13 @@ footer{margin:40px auto;color:var(--ink-2);font-size:.9rem}
     },
     training: function (p) {
       var rows = new Array(11).join('<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>');
-      return '<h3>Accessibility training record</h3><p>' + esc(p.name) + '</p>' +
+      return '<h3>Accessibility training record</h3><p>' + lead(p.name, p.nameGiven) + '</p>' +
         '<h4>Topics covered</h4><ul>' + TRAINING_TOPICS.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join("") + '</ul>' +
         '<p class="note">The province offers online training for the customer service standard. Record which course or session each person took.</p>' +
         '<table class="grid"><thead><tr><th scope="col">Name</th><th scope="col">Role</th><th scope="col">Date</th><th scope="col">Course or session</th><th scope="col">Staff initials</th></tr></thead><tbody>' + rows + '</tbody></table>';
     },
     policy: function (p) {
-      return '<h3>Accessibility policies (written record)</h3><p>' + esc(p.name) + '</p>' +
+      return '<h3>Accessibility policies (written record)</h3><p>' + lead(p.name, p.nameGiven) + '</p>' +
         '<p class="note">For organizations with 50 or more employees in Manitoba. Fill in each section in your own words, then have it reviewed.</p>' +
         '<h4>1. Accessible customer service</h4><p>How we communicate in different ways, welcome assistive devices, support persons and service animals, keep accessibility features working, post notices of disruption, and take feedback. ______________________</p>' +
         '<h4>2. Accessible information and communication</h4><p>How we provide accessible formats and communication supports on request, keep our website accessible, and respond to feedback. ______________________</p>' +
