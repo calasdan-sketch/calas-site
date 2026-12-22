@@ -1,4 +1,4 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8">
+<!doctype html><html lang="en"><head><meta charset="utf-8"><script>document.documentElement.classList.add('cm-js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Calas ScamCatch — check a message for scam signs · Calas Automations</title>
 <meta name="description" content="Paste a suspicious text or screenshot and Calas ScamCatch flags common scam signs. A warning is not proof, and no warning is not a guarantee. Free, runs on your phone. Your message stays on your phone; link and number checks send only a short code.">
@@ -66,10 +66,37 @@ h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif}
 <meta name="twitter:image" content="https://calasautomations.com/og/guardian.jpg">
 <meta name="twitter:image:alt" content="Calas ScamCatch — free scam checker: Is this text a scam?">
 <!-- og:end -->
-<link rel="stylesheet" href="/calas-glance.css?v=20261026a"><link rel="canonical" href="https://calasautomations.com/guardian/"></head><body>
-<section class="calas-hero">
+<link rel="stylesheet" href="/calas-glance.css?v=20261026a"><link rel="canonical" href="https://calasautomations.com/guardian/"><link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/libre-baskerville-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/ibm-plex-sans-latin-wght-normal.woff2" crossorigin><link rel="stylesheet" href="/calas-nav.css?v=20261105b"><link rel="stylesheet" href="/assets/motion/cm.css?v=20261222b">
+</head><body class="cm" data-cm-scene="contours">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="hdr" class="is-dark">
+  <div class="mast">
+    <a class="lockup" href="/" aria-label="Calas Automations, home">
+      <span class="crestflip" aria-hidden="true"><span class="crest hdr face"></span><span class="crest hdr face back"></span></span>
+      <span><span class="lk-name"><span class="r">Calas</span></span><span class="lk-rule"></span><span class="lk-sub">AUTOMATIONS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lab">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="/accounting/">On File</a>
+      <a href="/leadme/">Lead Me</a>
+      <a href="/quote-me/">Quote Me</a>
+      <a href="/haul-me/">Haul Me</a>
+      <a href="/watchpost/">Watchpost</a>
+      <a href="/dispatchme/">Dispatch Me</a>
+      <div class="nav-more">
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-menu">All tools</button>
+        <span class="more-label">All tools</span>
+        <div class="more-menu" id="more-menu"><a href="/trades/">On File for trades<small>Sub insurance and WCB tracking</small></a><a href="/receiptsort/">ReceiptSort<small>Free receipts to spreadsheet</small></a><a href="/guardian/">ScamCatch<small>Free scam message checker</small></a><a href="/dropwatch/">Dropwatch<small>Free card and sneaker price tracker</small></a><a href="/devtools/">Dev Tools<small>Free open-source tools for AI developers</small></a><a href="/demo/">Guided demos<small>Watch any tool in action</small></a><a href="/pay/">Pricing<small>Every price in one place</small></a><a href="/about/">About<small>Who we are, Winnipeg</small></a><a class="all" href="/tools/">All tools and prices</a></div>
+      </div>
+      <a href="/signin/" class="nav-signin">Sign in</a>
+      <a class="nav-cta" href="/pay/">See pricing</a>
+    </nav>
+  </div>
+</header>
+<span id="main" tabindex="-1"></span>
+<section class="cm-hero cm-intro calas-hero">
       <div class="hero-art"></div>
-      <div class="hero-overlay"></div><div class="calas-hero-in">
+      <div class="hero-overlay"></div><div class="calas-hero-in" data-cm-in>
 <div class="eyebrow">Free scam checker · Winnipeg</div>
 <a class="of-lockup" href="/" aria-label="ScamCatch by Calas Automations"><span class="crest" aria-hidden="true"></span><span class="of-lk-text"><span class="of-lk-name"><span class="r">ScamCatch</span></span><span class="of-lk-sub">BY CALAS AUTOMATIONS</span></span></a>
 <h1>Check a message <em>before you trust it.</em></h1>
@@ -102,7 +129,7 @@ h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif}
 <p style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;margin:0">
 <a class="bigbtn" href="#" data-pay="watchpost_family" hidden style="display:none;max-width:320px;margin:0">Start ScamCatch Family</a>
 <a href="#" data-pay="watchpost_family_yr" hidden style="display:none;color:#F0C171">or C$99/year</a></p>
-<p style="margin:14px 0 0;font-size:14px;opacity:.8">Questions? Call Cara, our assistant: <a href="tel:+14312449026" data-cara style="color:#F0C171">431-244-9026</a>. Cancel any time from your account.</p>
+<p style="margin:14px 0 0;font-size:14px;opacity:.8">Questions? Call Cara, our assistant: <a href="tel:+14312449026" data-cara style="color:#F0C171">431-244-9026</a>. Cancel any time from <a href="/watchpost/account/" style="color:#F0C171">your account</a>.</p>
 </section>
 
 <script src="/guardian/scamrules.js"></script>
@@ -199,4 +226,6 @@ if(/[?&]shared=1/.test(location.search)&&"caches" in window){caches.open("guardi
       var done=function(){c.delete("/guardian/_shared-text");c.delete("/guardian/_shared-image");history.replaceState(null,"","/guardian/");};
       if(r[1])return r[1].blob().then(readPicture).then(done);done();});});});}
 </script><script src="/pay/pay.js" defer></script><script src="/cara/cara.js" data-app="guardian" defer></script>
-<script src="/calas-brandbar.js?v=20261105b" defer></script></body></html>
+<script src="/calas-brandbar.js?v=20261105b" defer></script><script src="/calas-nav.js?v=20261105b" defer></script>
+<script src="/assets/lib/vendor/gsap.min.js" defer></script><script src="/assets/lib/vendor/ScrollTrigger.min.js" defer></script><script src="/assets/lib/vendor/SplitText.min.js" defer></script><script src="/assets/lib/vendor/lenis.min.js" defer></script><script src="/assets/motion/stage.js?v=20261222b" defer></script><script src="/assets/motion/scenes/contours.js?v=20261222b" defer></script><script src="/assets/motion/cm.js?v=20261222b" defer></script>
+</body></html>

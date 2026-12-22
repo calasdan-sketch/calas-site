@@ -1,16 +1,13 @@
 <!doctype html>
 <html lang="en-CA">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>document.documentElement.classList.add('cm-js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Narrated demos — watch every Calas tool work</title>
 <meta name="description" content="Short narrated tours of each Calas Automations tool — On File, Lead Me, Quote Me, Haul Me, Watchpost, Dispatch Me, Calas ScamCatch and more. They play by themselves, with made-up data. No signup.">
 <link rel="canonical" href="https://calasautomations.com/demo/">
 <meta name="theme-color" content="#0B2E45">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/calas-ui.css?v=20261001a">
 <link rel="stylesheet" href="/calas-theme.css?v=20261002a">
 <style>
@@ -36,13 +33,41 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex San
 .dcard p{font-size:14px;margin:0;color:var(--ink-2)}
 @media(prefers-reduced-motion:reduce){.dcard{transition:none}}
 </style>
+<link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/libre-baskerville-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/ibm-plex-sans-latin-wght-normal.woff2" crossorigin><link rel="stylesheet" href="/calas-nav.css?v=20261105b"><link rel="stylesheet" href="/assets/motion/cm.css?v=20261222b">
 </head>
-<body>
-<main class="dw" id="main">
-  <p class="eyebrow">Guided demos</p>
+<body class="cm" data-cm-scene="contours">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="hdr" class="is-dark">
+  <div class="mast">
+    <a class="lockup" href="/" aria-label="Calas Automations, home">
+      <span class="crestflip" aria-hidden="true"><span class="crest hdr face"></span><span class="crest hdr face back"></span></span>
+      <span><span class="lk-name"><span class="r">Calas</span></span><span class="lk-rule"></span><span class="lk-sub">AUTOMATIONS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lab">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="/accounting/">On File</a>
+      <a href="/leadme/">Lead Me</a>
+      <a href="/quote-me/">Quote Me</a>
+      <a href="/haul-me/">Haul Me</a>
+      <a href="/watchpost/">Watchpost</a>
+      <a href="/dispatchme/">Dispatch Me</a>
+      <div class="nav-more">
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-menu">All tools</button>
+        <span class="more-label">All tools</span>
+        <div class="more-menu" id="more-menu"><a href="/trades/">On File for trades<small>Sub insurance and WCB tracking</small></a><a href="/receiptsort/">ReceiptSort<small>Free receipts to spreadsheet</small></a><a href="/guardian/">ScamCatch<small>Free scam message checker</small></a><a href="/dropwatch/">Dropwatch<small>Free card and sneaker price tracker</small></a><a href="/devtools/">Dev Tools<small>Free open-source tools for AI developers</small></a><a href="/demo/">Guided demos<small>Watch any tool in action</small></a><a href="/pay/">Pricing<small>Every price in one place</small></a><a href="/about/">About<small>Who we are, Winnipeg</small></a><a class="all" href="/tools/">All tools and prices</a></div>
+      </div>
+      <a href="/signin/" class="nav-signin">Sign in</a>
+      <a class="nav-cta" href="/pay/">See pricing</a>
+    </nav>
+  </div>
+</header>
+<main class="cm-has-band dw" id="main">
+<section class="cm-band cm-hero cm-intro" data-tone="dark"><div class="cm-band-in" data-cm-in>
+<p class="eyebrow">Guided demos</p>
   <h1>See each tool in action</h1>
   <p class="lede">Short demos with made-up data &mdash; no signup, no credit card, nothing to install. Pick one and try it; several have a narrated tour, and the On File demos are click-through simulations. Every demo uses made-up data.</p>
-  <div class="grid">
+</div></section>
+<div class="grid">
     <a class="dcard" href="/demo/leadme/"><span class="thumb"><img src="/demo/_thumbs/leadme.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Narrated tour &middot; about 2 min</span></span><div class="txt"><h2>Lead Me</h2><p>Finds and scores local businesses that fit what you sell, then drafts the first email for you to approve.</p></div></a>
     <a class="dcard" href="/demo/quote-me/"><span class="thumb"><img src="/demo/_thumbs/quote-me.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Narrated tour &middot; about 2 min</span></span><div class="txt"><h2>Quote Me</h2><p>A voice note on site becomes a priced quote from your own rate card. The customer accepts and pays the deposit from one link.</p></div></a>
     <a class="dcard" href="/demo/haul-me/"><span class="thumb"><img src="/demo/_thumbs/haul-me.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><span class="play"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1l9 5-9 5z"/></svg>Narrated tour &middot; about 1&frac12; min</span></span><div class="txt"><h2>Haul Me</h2><p>A green, yellow or red call on any load &mdash; fuel, distance, deadhead and margin, once your costs are in.</p></div></a>
@@ -57,5 +82,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex San
   </div>
 </main>
 <script src="/calas-brandbar.js?v=20261105b" defer></script>
+<script src="/calas-nav.js?v=20261105b" defer></script>
+<script src="/assets/lib/vendor/gsap.min.js" defer></script><script src="/assets/lib/vendor/ScrollTrigger.min.js" defer></script><script src="/assets/lib/vendor/SplitText.min.js" defer></script><script src="/assets/lib/vendor/lenis.min.js" defer></script><script src="/assets/motion/stage.js?v=20261222b" defer></script><script src="/assets/motion/scenes/contours.js?v=20261222b" defer></script><script src="/assets/motion/cm.js?v=20261222b" defer></script>
 </body>
 </html>

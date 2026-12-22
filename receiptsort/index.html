@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-CA"><head><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset="utf-8"><meta name=viewport content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en-CA"><head><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset="utf-8"><script>document.documentElement.classList.add('cm-js')</script><meta name=viewport content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://calasautomations.com/receiptsort/">
 <style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}
 .demo-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:0 0 20px}
@@ -33,9 +33,6 @@
 <!-- og:end -->
 <title>ReceiptSort — drop receipts, get one CSV · Calas Automations</title>
 <meta name="description" content="ReceiptSort is a free tool: drop a folder of receipt photos and PDFs, get one CSV. Works in the browser on any phone or computer, nothing uploaded. Rows it is not sure about are marked needs review.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{
   --paper:#FFFFFF; --surface:#FFFFFF; --sunk:#F1F6F9;
@@ -207,9 +204,10 @@ header::after{content:"";display:block;height:2px;background:linear-gradient(90d
 .csv .rv{color:var(--red);font-weight:600}
 </style>
 <style>#hdr{position:relative}#hdr::after{content:"";display:block;height:2px;background:linear-gradient(90deg,transparent,var(--gold,#F0C171),transparent)}</style>
-<link rel="stylesheet" href="/calas-glance.css?v=20261026a"><link rel="stylesheet" href="/calas-nav.css?v=20261105b"></head>
-<body><a class="skip-link" href="#main">Skip to content</a>
-<header id="hdr">
+<link rel="stylesheet" href="/calas-glance.css?v=20261026a"><link rel="stylesheet" href="/calas-nav.css?v=20261105b"><link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/libre-baskerville-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/ibm-plex-sans-latin-wght-normal.woff2" crossorigin><link rel="stylesheet" href="/assets/motion/cm.css?v=20261222b">
+</head>
+<body class="cm" data-cm-scene="receipts"><a class="skip-link" href="#main">Skip to content</a>
+<header id="hdr" class="is-dark">
   <div class="mast">
     <a class="lockup" href="/" aria-label="Calas Automations, home">
       <span class="crestflip" aria-hidden="true"><span class="crest hdr face"></span><span class="crest hdr face back"></span></span>
@@ -229,16 +227,16 @@ header::after{content:"";display:block;height:2px;background:linear-gradient(90d
         <div class="more-menu" id="more-menu"><a href="/trades/">On File for trades<small>Sub insurance and WCB tracking</small></a><a href="/receiptsort/" aria-current="page">ReceiptSort<small>Free receipts to spreadsheet</small></a><a href="/guardian/">ScamCatch<small>Free scam message checker</small></a><a href="/dropwatch/">Dropwatch<small>Free card and sneaker price tracker</small></a><a href="/devtools/">Dev Tools<small>Free open-source tools for AI developers</small></a><a href="/demo/">Guided demos<small>Watch any tool in action</small></a><a href="/pay/">Pricing<small>Every price in one place</small></a><a href="/about/">About<small>Who we are, Winnipeg</small></a><a class="all" href="/tools/">All tools and prices</a></div>
       </div>
       <a href="/signin/" class="nav-signin">Sign in</a>
-      <a class="nav-cta" href="/quote-me/app/">Start free</a>
+      <a class="nav-cta" href="/pay/">See pricing</a>
     </nav>
   </div>
 </header>
 <main id="main">
 
-<div class="hero">
+<div class="cm-hero cm-intro hero">
       <div class="hero-art"></div>
       <div class="hero-overlay"></div>
-  <div class="wrap">
+  <div class="wrap" data-cm-in>
     <p class="by">ReceiptSort &middot; by Calas Automations &middot; free</p>
     <a class="of-lockup" href="/" aria-label="ReceiptSort by Calas Automations"><span class="crest" aria-hidden="true"></span><span class="of-lk-text"><span class="of-lk-name">Receipt<span class="r">Sort</span></span><span class="of-lk-sub">BY CALAS AUTOMATIONS</span></span></a>
 <h1>Drop a folder of receipts. <em>Get one CSV.</em></h1>
@@ -363,7 +361,7 @@ header::after{content:"";display:block;height:2px;background:linear-gradient(90d
     <div class="sec-head">
       <p class="eyebrow">From the same shop</p>
       <h2>Free for your shoebox. Built for your whole office.</h2>
-      <p>ReceiptSort is the free one &mdash; receipts in, spreadsheet out, on your own computer. <a href="/accounting/">On File</a> is the paid one: it chases every document your business is still waiting on &mdash; certificates, sign-offs, client paperwork &mdash; kindly and on time, with a guarantee.</p>
+      <p>ReceiptSort is the free one &mdash; receipts in, spreadsheet out, on your own computer. <a href="/accounting/">On File</a> is the paid one: it chases every document your business is still waiting on &mdash; certificates, sign-offs, client paperwork &mdash; kindly and on time.</p>
       <p style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
         <a class="btn" href="/accounting/">See On File &rarr;</a>
         <a class="btn ghost" href="/">&larr; Back to home</a>
@@ -401,4 +399,5 @@ header::after{content:"";display:block;height:2px;background:linear-gradient(90d
 })();
 </script>
 <script src="/cara/cara.js" data-app="site" defer></script>
-<script src="/calas-nav.js?v=20261105b" defer></script><script src="/calas-brandbar.js?v=20261105b" defer></script></body></html>
+<script src="/calas-nav.js?v=20261105b" defer></script><script src="/calas-brandbar.js?v=20261105b" defer></script><script src="/assets/lib/vendor/gsap.min.js" defer></script><script src="/assets/lib/vendor/ScrollTrigger.min.js" defer></script><script src="/assets/lib/vendor/SplitText.min.js" defer></script><script src="/assets/lib/vendor/lenis.min.js" defer></script><script src="/assets/home/papers.js?v=20261222b" defer></script><script src="/assets/motion/cm.js?v=20261222b" defer></script>
+</body></html>

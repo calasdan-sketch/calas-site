@@ -1,16 +1,13 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>document.documentElement.classList.add('cm-js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Winnipeg Permit Checker &mdash; free &middot; Calas Automations</title>
 <meta name="description" content="Describe your job and see the permits you likely need in Winnipeg, who must sign each, and where to confirm. Free, honest, no signup. Not legal advice.">
 <link rel="canonical" href="https://calasautomations.com/permits/">
 <meta name="theme-color" content="#0B2E45">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
 :root{--paper:#fff;--sunk:#F1F6F9;--ink:#12212C;--ink-2:#4E5B66;--rule:#D9E3EA;--accent:#155F87;--navy:#0B2E45;--gold:#F0C171;--ok:#17794A;--okbg:#E9F5EE;--warn:#8A5A12;--warnbg:#FBF1DF;--red:#8b1a1a;--redbg:#FBEDED}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#0F2231;--sunk:#0A1722;--ink:#EEF4F8;--ink-2:#B2C3CF;--rule:#1E3A4D;--accent:#5CAAD6;--okbg:#16302A;--ok:#6FD9A2;--warnbg:#352A10;--warn:#F2C465;--redbg:#3A1C1C;--red:#F19B9B}}
@@ -105,11 +102,37 @@ h1,h2,h3{font-family:"Libre Baskerville",Georgia,serif}
 <meta name="twitter:image" content="https://calasautomations.com/og/permits.jpg">
 <meta name="twitter:image:alt" content="Winnipeg Permit Checker — free: What permits do I need?">
 <!-- og:end -->
+<link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/libre-baskerville-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/ibm-plex-sans-latin-wght-normal.woff2" crossorigin><link rel="stylesheet" href="/calas-nav.css?v=20261105b"><link rel="stylesheet" href="/assets/motion/cm.css?v=20261222b">
 </head>
 
-<body>
+<body data-cm-quiet class="cm" data-cm-scene="none">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="hdr">
+  <div class="mast">
+    <a class="lockup" href="/" aria-label="Calas Automations, home">
+      <span class="crestflip" aria-hidden="true"><span class="crest hdr face"></span><span class="crest hdr face back"></span></span>
+      <span><span class="lk-name"><span class="r">Calas</span></span><span class="lk-rule"></span><span class="lk-sub">AUTOMATIONS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lab">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="/accounting/">On File</a>
+      <a href="/leadme/">Lead Me</a>
+      <a href="/quote-me/">Quote Me</a>
+      <a href="/haul-me/">Haul Me</a>
+      <a href="/watchpost/">Watchpost</a>
+      <a href="/dispatchme/">Dispatch Me</a>
+      <div class="nav-more">
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-menu">All tools</button>
+        <span class="more-label">All tools</span>
+        <div class="more-menu" id="more-menu"><a href="/trades/">On File for trades<small>Sub insurance and WCB tracking</small></a><a href="/receiptsort/">ReceiptSort<small>Free receipts to spreadsheet</small></a><a href="/guardian/">ScamCatch<small>Free scam message checker</small></a><a href="/dropwatch/">Dropwatch<small>Free card and sneaker price tracker</small></a><a href="/devtools/">Dev Tools<small>Free open-source tools for AI developers</small></a><a href="/demo/">Guided demos<small>Watch any tool in action</small></a><a href="/pay/">Pricing<small>Every price in one place</small></a><a href="/about/">About<small>Who we are, Winnipeg</small></a><a class="all" href="/tools/">All tools and prices</a></div>
+      </div>
+      <a href="/signin/" class="nav-signin">Sign in</a>
+      <a class="nav-cta" href="/pay/">See pricing</a>
+    </nav>
+  </div>
+</header>
 <header class="top"><div class="in"><div><b>Permit Checker</b><small>Free &middot; by Calas Automations</small></div><a href="/">Calas Automations</a></div></header>
-<main>
+<main id="main">
   <div class="printhead"><b>Permit checklist</b> &middot; <span id="ph-job"></span><br><small id="ph-meta"></small></div>
   <div class="form">
   <h1>What permits do I likely need?</h1>
@@ -275,5 +298,7 @@ $("city").addEventListener("change",function(){ if($("job").value.trim()) render
 })();
 </script>
 <script src="/calas-brandbar.js?v=20261105b" defer></script>
+<script src="/calas-nav.js?v=20261105b" defer></script>
+<script src="/assets/lib/vendor/gsap.min.js" defer></script><script src="/assets/lib/vendor/ScrollTrigger.min.js" defer></script><script src="/assets/lib/vendor/SplitText.min.js" defer></script><script src="/assets/lib/vendor/lenis.min.js" defer></script><script src="/assets/motion/cm.js?v=20261222b" defer></script>
 </body>
 </html>

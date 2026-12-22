@@ -1,4 +1,4 @@
-<!doctype html><html lang="en-CA"><head><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en-CA" data-theme="dark"><head><script>document.documentElement.classList.add('cm-js')</script><link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" type="image/png" href="/favicon.png"><link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png"><link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1">
 <link rel="canonical" href="https://calasautomations.com/devtools/ai-testing/">
 <style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}.nav-signin{font-weight:600;color:var(--ink) !important;border:1px solid currentColor;padding:8px 14px;border-radius:2px}
 </style><style>/*calas-gold-hairline*/:root{--gold:#F0C171}body::before{content:"";position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:2147483647;pointer-events:none}</style><link rel="stylesheet" href="/calas-ui.css?v=20261001a"><link rel="stylesheet" href="/calas-theme.css?v=20261002a">
@@ -9,9 +9,6 @@
 <meta name="twitter:card" content="summary_large_image">
 <title>AI Testing suite — Dev Tools · Calas Automations</title>
 <meta name="description" content="AI Testing: Tests for prompts, agent behaviour and search quality, so a model update can&#x27;t quietly break your product. 5 tools, 5 free to install today. Pro C$19/month, coming soon.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;450;500;600&display=swap">
 <style>
 :root{
   --paper:#FFFFFF; --surface:#FFFFFF; --sunk:#F1F6F9;
@@ -110,11 +107,11 @@ footer{border-top:1px solid var(--rule);margin-top:0}
 <script src="/calas-nav.js?v=20261105b" defer></script>
 <style>
 /* dev tools 2026-11-05: neural background, suites */
-#neural{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
 header{z-index:50}
 .hero{position:relative;background:radial-gradient(1100px 520px at 80% 15%,rgba(21,95,135,.55),transparent 70%),radial-gradient(700px 420px at 5% 100%,rgba(14,74,107,.6),transparent 70%),var(--night)}
 /* the site-wide hero photo stays; the hero is not its own layer so the net floats over the photo */
-.hero.dt:not(:has(> .hero-art)){position:static;isolation:auto}
+
 .hero .wrap,main,footer{position:relative;z-index:1}
 .hero .wrap{padding-top:72px;padding-bottom:68px;gap:18px}
 .hero h1{font-size:clamp(40px,5.6vw,76px);line-height:1.04;letter-spacing:-.015em;max-width:17ch}
@@ -159,12 +156,12 @@ header{z-index:50}
 .others a:hover{border-color:var(--red);color:var(--red)}
 @media(max-width:640px){.hero .wrap{padding-top:48px;padding-bottom:48px}.bundle{padding:22px}}
 </style>
-<script src="/devtools/neural.js?v=20261105a" defer></script>
+<link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/libre-baskerville-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/ibm-plex-sans-latin-wght-normal.woff2" crossorigin><link rel="stylesheet" href="/assets/motion/cm.css?v=20261222b">
 </head>
-<body>
+<body class="cm cm-dev" data-cm-scene="neural">
 <a class="skip-link" href="#main">Skip to content</a>
 
-<header id="hdr">
+<header id="hdr" class="is-dark">
   <div class="mast">
     <a class="lockup" href="/" aria-label="Calas Automations, home">
       <span class="crestflip" aria-hidden="true"><span class="crest hdr face"></span><span class="crest hdr face back"></span></span>
@@ -184,20 +181,21 @@ header{z-index:50}
         <div class="more-menu" id="more-menu"><a href="/trades/">On File for trades<small>Sub insurance and WCB tracking</small></a><a href="/receiptsort/">ReceiptSort<small>Free receipts to spreadsheet</small></a><a href="/guardian/">ScamCatch<small>Free scam message checker</small></a><a href="/dropwatch/">Dropwatch<small>Free card and sneaker price tracker</small></a><a href="/devtools/" aria-current="page">Dev Tools<small>Free open-source tools for AI developers</small></a><a href="/demo/">Guided demos<small>Watch any tool in action</small></a><a href="/pay/">Pricing<small>Every price in one place</small></a><a href="/about/">About<small>Who we are, Winnipeg</small></a><a class="all" href="/tools/">All tools and prices</a></div>
       </div>
       <a href="/signin/" class="nav-signin">Sign in</a>
-      <a class="nav-cta" href="/quote-me/app/">Start free</a>
+      <a class="nav-cta" href="/pay/">See pricing</a>
     </nav>
   </div>
 </header>
 
 
-<div class="hero dt">
-  <div class="wrap">
+<div class="cm-hero cm-intro hero dt">
+  <div class="wrap" data-cm-in>
     <a class="crumb" href="/devtools/">&larr; All Dev Tools</a>
     <a class="of-lockup" href="/devtools/ai-testing/" aria-label="AI Testing by Calas Automations"><span class="crest" aria-hidden="true"></span><span class="of-lk-text"><span class="of-lk-name">AI <span class="r">Testing</span></span><span class="of-lk-sub">BY CALAS AUTOMATIONS</span></span></a>
     <span class="pill"><i></i>Dev Tools suite &middot; 5 tools</span>
     <h1>Prove the AI works before <em>it ships.</em></h1>
     <p class="lede">Tests for prompts, agent behaviour and search quality, so a model update can&#x27;t quietly break your product. Built for: Developers building AI features.</p>
     <div class="stats"><div class="stat"><b>5</b><span>tools in this suite</span></div><div class="stat"><b>5</b><span>free to use today</span></div><div class="stat"><b>C$19</b><span>/month Pro, coming soon</span></div></div>
+    <div class="cm-netband" aria-hidden="true"></div>
   </div>
 </div>
 <main id="main">
@@ -207,6 +205,7 @@ header{z-index:50}
       <span class="eyebrow">Install every free tool in this suite</span>
       <div class="install" style="margin-top:10px" data-cmd="pip install prompt-assert promptpin passgate rerankgate trajtest"><span class="prompt">$</span>&nbsp;pip install prompt-assert promptpin passgate rerankgate trajtest</div>
     </div>
+    <p class="py-note">Most Python tools here need Python 3.10 or newer (licwatch needs 3.11). On Ubuntu, Debian or Homebrew Python, install inside a virtual environment, or use <code>pipx install</code> in place of <code>pip install</code>.</p>
     <div class="grid">
       <div class="card">
         <h3><span class="pkg">prompt-assert</span><span class="badge free">Free &middot; open source</span></h3>
@@ -268,14 +267,17 @@ header{z-index:50}
   function onScroll(){hdr.classList.toggle('stuck',window.scrollY>4)}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   document.querySelectorAll('.install[data-cmd]').forEach(function(el){
-    el.title='Click to copy';
-    el.addEventListener('click',function(){
-      var cmd=el.getAttribute('data-cmd');
-      function done(){var p=el.querySelector('.prompt');var t=document.createElement('span');t.textContent='copied';t.style.color='var(--ok)';t.style.marginLeft='auto';el.appendChild(t);setTimeout(function(){t.remove()},1200)}
-      if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(cmd).then(done).catch(function(){done()})}else{done()}
-    });
+    var cmd=el.getAttribute('data-cmd');
+    el.title='Click to copy';el.setAttribute('role','button');el.setAttribute('tabindex','0');el.setAttribute('aria-label','Copy the command: '+cmd);
+    function say(msg,ok){var t=el.querySelector('.copied');if(!t){t=document.createElement('span');t.className='copied';t.setAttribute('role','status');t.style.marginLeft='auto';t.style.flex='none';el.appendChild(t)}t.textContent=msg;t.style.color=ok?'var(--ok)':'var(--ink-2)';clearTimeout(t._h);t._h=setTimeout(function(){t.remove()},ok?1400:4500)}
+    function pick(){try{var r=document.createRange();r.selectNodeContents(el.querySelector('.cm-type')||el);var s=getSelection();s.removeAllRanges();s.addRange(r)}catch(e){}say('selected: press Ctrl+C',false)}
+    function copy(){if(navigator.clipboard&&navigator.clipboard.writeText&&window.isSecureContext!==false){navigator.clipboard.writeText(cmd).then(function(){say('copied',true)},pick)}else{pick()}}
+    el.addEventListener('click',copy);
+    el.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();copy()}});
   });
 })();
 </script>
 
+<script src="/assets/lib/vendor/gsap.min.js" defer></script><script src="/assets/lib/vendor/ScrollTrigger.min.js" defer></script><script src="/assets/lib/vendor/SplitText.min.js" defer></script><script src="/assets/lib/vendor/lenis.min.js" defer></script><script src="/assets/motion/stage.js?v=20261222b" defer></script><script src="/assets/motion/scenes/neural.js?v=20261222b" defer></script><script src="/assets/motion/cm.js?v=20261222b" defer></script>
+<script src="/assets/motion/plexus.js?v=20261222b" defer></script>
 </body></html>

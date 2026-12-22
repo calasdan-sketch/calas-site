@@ -7,7 +7,7 @@
    .sec-head/.lnsech h2) + gold flourishes + a gold top hairline. Never bare h1/h2,
    so app and widget UI labels and in-card headings keep their sizes. */
 
-@import url('https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap');
+/* fonts: self-hosted (2026-12-21) */@font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/lib/fonts/libre-baskerville-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Libre Baskerville";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/lib/fonts/libre-baskerville-latin-400-italic.woff2) format("woff2")}@font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/lib/fonts/libre-baskerville-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url(/assets/lib/fonts/ibm-plex-sans-latin-wght-normal.woff2) format("woff2")}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/lib/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/lib/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
 
 :root{--gold:#F0C171;--gold-2:#D9A443;--accent:#155F87;--night:#0B2E45}
 

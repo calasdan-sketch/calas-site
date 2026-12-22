@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en-CA">
 <head>
-<meta charset="utf-8">
+<meta charset="utf-8"><script>document.documentElement.classList.add('cm-js')</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>About Calas Automations — Winnipeg business automation software</title>
 <meta name="description" content="Calas Automations (pronounced CAL-us) is a Winnipeg, Manitoba company building simple, honest automation software for small businesses. Here's who we are and how we work.">
@@ -16,9 +16,6 @@
 <meta property="og:url" content="https://calasautomations.com/about/">
 <meta property="og:image" content="https://calasautomations.com/og/home.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <link rel="stylesheet" href="/calas-ui.css?v=20261001a">
 <link rel="stylesheet" href="/calas-theme.css?v=20261002a">
 <script type="application/ld+json">
@@ -44,24 +41,51 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex San
 .aw .nap a.cta{color:#fff;text-decoration:none}
 @media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .aw .nap a.cta,:root:not([data-theme="light"]) .aw .cta{color:#0B2E45}}
 </style>
+<link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/libre-baskerville-latin-700-normal.woff2" crossorigin><link rel="preload" as="font" type="font/woff2" href="/assets/lib/fonts/ibm-plex-sans-latin-wght-normal.woff2" crossorigin><link rel="stylesheet" href="/calas-nav.css?v=20261105b"><link rel="stylesheet" href="/assets/motion/cm.css?v=20261222b">
 </head>
-<body>
-<main class="aw" id="main">
-  <p class="eyebrow">About</p>
+<body class="cm" data-cm-scene="contours">
+<a class="skip-link" href="#main">Skip to content</a>
+<header id="hdr" class="is-dark">
+  <div class="mast">
+    <a class="lockup" href="/" aria-label="Calas Automations, home">
+      <span class="crestflip" aria-hidden="true"><span class="crest hdr face"></span><span class="crest hdr face back"></span></span>
+      <span><span class="lk-name"><span class="r">Calas</span></span><span class="lk-rule"></span><span class="lk-sub">AUTOMATIONS</span></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav"><span class="nt-bars" aria-hidden="true"></span><span class="nt-lab">Menu</span></button>
+    <nav class="site-nav" id="site-nav" aria-label="Primary">
+      <a href="/accounting/">On File</a>
+      <a href="/leadme/">Lead Me</a>
+      <a href="/quote-me/">Quote Me</a>
+      <a href="/haul-me/">Haul Me</a>
+      <a href="/watchpost/">Watchpost</a>
+      <a href="/dispatchme/">Dispatch Me</a>
+      <div class="nav-more">
+        <button class="more-btn" type="button" aria-expanded="false" aria-controls="more-menu">All tools</button>
+        <span class="more-label">All tools</span>
+        <div class="more-menu" id="more-menu"><a href="/trades/">On File for trades<small>Sub insurance and WCB tracking</small></a><a href="/receiptsort/">ReceiptSort<small>Free receipts to spreadsheet</small></a><a href="/guardian/">ScamCatch<small>Free scam message checker</small></a><a href="/dropwatch/">Dropwatch<small>Free card and sneaker price tracker</small></a><a href="/devtools/">Dev Tools<small>Free open-source tools for AI developers</small></a><a href="/demo/">Guided demos<small>Watch any tool in action</small></a><a href="/pay/">Pricing<small>Every price in one place</small></a><a href="/about/">About<small>Who we are, Winnipeg</small></a><a class="all" href="/tools/">All tools and prices</a></div>
+      </div>
+      <a href="/signin/" class="nav-signin">Sign in</a>
+      <a class="nav-cta" href="/pay/">See pricing</a>
+    </nav>
+  </div>
+</header>
+<main class="cm-has-band aw" id="main">
+<section class="cm-band cm-hero cm-intro" data-tone="dark"><div class="cm-band-in" data-cm-in>
+<p class="eyebrow">About</p>
   <h1>Honest automation, built in Winnipeg.</h1>
   <p class="say">Calas Automations — pronounced <strong>&ldquo;CAL-us&rdquo;</strong>, and sometimes written <em>Callus Automations</em>.</p>
 
   <p class="lede">Calas Automations builds simple software that takes the repetitive busywork off a small business&rsquo;s plate &mdash; chasing documents, sending quotes, finding leads, pricing loads, watching for scams &mdash; so the people running the business can spend their time on the work that actually pays.</p>
-
-  <h2>Who we are</h2>
+</div></section>
+<h2>Who we are</h2>
   <p>We&rsquo;re a small, independent software company based in Winnipeg, Manitoba. We build the tools ourselves and we stand behind them ourselves. When you call or chat with us, our AI assistant, Cara, answers right away, and anything she can&rsquo;t sort out goes to a person on our team, who follows up. That closeness is the point: you deal directly with the people who build what you&rsquo;re using, not a call centre.</p>
 
   <h2>How we work</h2>
   <ul>
-    <li><strong>Try before you pay.</strong> Several of our tools are free forever. The paid ones come with a free trial, a free pilot, a free first month or a money-back guarantee, exactly as stated on each page. We are a new company with no customers yet, so there are no testimonials here.</li>
+    <li><strong>Try before you pay.</strong> Several of our tools are free forever. The paid ones come with a free trial, a free pilot or a free first month, exactly as stated on each page.</li>
     <li><strong>No lock-in.</strong> Month to month. Cancel any time and you&rsquo;re never billed again.</li>
     <li><strong>Your data stays yours.</strong> We don&rsquo;t sell it, and the free tools keep your files on your own machine.</li>
-    <li><strong>Terms in writing.</strong> Each tool&rsquo;s page says what it does, what it does not do, and what happens if it is not for you. Where a page offers money back, it says exactly when.</li>
+    <li><strong>Terms in writing.</strong> Each tool&rsquo;s page says what it does, what it does not do, and what happens if it is not for you.</li>
   </ul>
 
   <h2>Why &ldquo;Calas&rdquo;</h2>
@@ -74,5 +98,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex San
   </div>
 </main>
 <script src="/calas-brandbar.js?v=20261105b" defer></script>
+<script src="/calas-nav.js?v=20261105b" defer></script>
+<script src="/assets/lib/vendor/gsap.min.js" defer></script><script src="/assets/lib/vendor/ScrollTrigger.min.js" defer></script><script src="/assets/lib/vendor/SplitText.min.js" defer></script><script src="/assets/lib/vendor/lenis.min.js" defer></script><script src="/assets/motion/stage.js?v=20261222b" defer></script><script src="/assets/motion/scenes/contours.js?v=20261222b" defer></script><script src="/assets/motion/cm.js?v=20261222b" defer></script>
 </body>
 </html>

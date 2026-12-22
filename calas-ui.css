@@ -1,7 +1,7 @@
 /* calas-ui.css — Calas Automations shared UI: brand font + one button system.
    Loaded LAST on every page so it unifies fonts and button edging site-wide.
    Blue #155F87 primary, gold #F0C171 hairline, IBM Plex Sans body / Libre Baskerville headings. */
-@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Libre+Baskerville:wght@400;700&display=swap');
+/* fonts: self-hosted (2026-12-21) */@font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/lib/fonts/libre-baskerville-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"Libre Baskerville";font-style:italic;font-weight:400;font-display:swap;src:url(/assets/lib/fonts/libre-baskerville-latin-400-italic.woff2) format("woff2")}@font-face{font-family:"Libre Baskerville";font-style:normal;font-weight:700;font-display:swap;src:url(/assets/lib/fonts/libre-baskerville-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"IBM Plex Sans";font-style:normal;font-weight:100 700;font-display:swap;src:url(/assets/lib/fonts/ibm-plex-sans-latin-wght-normal.woff2) format("woff2")}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:400;font-display:swap;src:url(/assets/lib/fonts/ibm-plex-mono-latin-400-normal.woff2) format("woff2")}@font-face{font-family:"IBM Plex Mono";font-style:normal;font-weight:500;font-display:swap;src:url(/assets/lib/fonts/ibm-plex-mono-latin-500-normal.woff2) format("woff2")}
 
 :root{--accent:#155F87;--accent-2:#0E4A6B;--gold:#F0C171}
 

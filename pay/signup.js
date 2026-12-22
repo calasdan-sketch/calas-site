@@ -13,7 +13,7 @@
   var OWN_LOGIN = /^(onfile|leadme|haulme|greenmile)_/;   // calas-access makes these accounts
   var MIN = 10;
 
-  function appName(key) { return NAMES[(key || '').split('_')[0]] || 'Calas Automations'; }
+  function appName(key) { if (/^watchpost_family/.test(key || '')) return 'ScamCatch Family'; return NAMES[(key || '').split('_')[0]] || 'Calas Automations'; }
 
   function suggest() {
     var a = 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789', out = '', r = new Uint32Array(16);
@@ -103,7 +103,7 @@
         })
         .catch(function (x) {
           go.disabled = false; go.textContent = 'Continue to checkout';
-          err.textContent = (x && x.message && x.message.indexOf('fetch') < 0) ? x.message : 'Couldn’t reach our server. Please try again.';
+          err.textContent = (x && x.name !== 'TypeError' && x.message && x.message.indexOf('fetch') < 0) ? x.message : 'Couldn’t reach our server. Check your connection and try again.';
         });
     });
   }
