@@ -170,6 +170,9 @@ body.cm main a:not(.btn):not([class*="nav"]):focus-visible{outline:2px solid var
 /* ---------- Dev Tools: night catalog, pointer light, typed installs, two-column hero ---------- */
 body.cm-dev{background-color:var(--paper);background-image:linear-gradient(rgba(124,196,234,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(124,196,234,.04) 1px,transparent 1px);background-size:56px 56px;background-position:center -1px}
 body.cm-dev main{background:transparent}
+/* narrow phones: cards may shrink below their longest install line; the line scrolls inside its box instead of pushing the page sideways */
+body.cm-dev .grid>*{min-width:0}body.cm-dev .install{max-width:100%;min-width:0}body.cm-dev .card h3{overflow-wrap:anywhere}
+@media (pointer:coarse){body.cm-dev .card .links a,body.cm-dev a.crumb{display:inline-block;padding-block:9px}body.cm-dev .card .links{row-gap:0}}
 .cm-plexus{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 @media print{.cm-plexus{display:none}}
 body.cm-dev .card,body.cm-dev .suite{position:relative;isolation:isolate;transition:border-color .3s,box-shadow .3s,transform .3s}

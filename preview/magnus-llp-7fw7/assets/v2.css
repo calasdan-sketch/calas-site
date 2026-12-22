@@ -11,7 +11,7 @@
   --nav-h: 64px;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg)}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%;background:var(--bg);overflow-x:hidden}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
 .lenis.lenis-stopped{overflow:hidden}
@@ -281,7 +281,7 @@ main{position:relative;z-index:1}
 @media (max-width:900px){.smedia{grid-template-columns:1fr}.sm-pics{display:none}.sm-list li{min-height:0;opacity:1;padding-block:28px}.sm-list img{display:block}}
 
 /* horizontal scroll */
-.hs{position:relative}
+.hs{position:relative;overflow-x:clip}
 .hs-track{display:flex;gap:clamp(14px,1.6vw,24px);padding-inline:var(--gut);width:max-content;will-change:transform}
 .hs-card{flex:none;width:clamp(290px,30vw,440px);min-height:clamp(340px,46vh,460px);border-radius:var(--rc);padding:clamp(26px,2.4vw,38px);display:flex;flex-direction:column;background:var(--card,var(--bg-2));border:1px solid var(--line);position:relative;overflow:hidden;isolation:isolate}
 .hs-card .n{font:600 13px var(--fb);letter-spacing:.16em;color:var(--eye)}
@@ -430,7 +430,8 @@ main{position:relative;z-index:1}
 .pre-in{position:absolute;inset:0;display:grid;place-items:center;z-index:2;color:var(--hero-ink)}
 .pre-logo{width:min(46vw,var(--pre-logo-w,260px));display:grid;place-items:center}
 .pre-logo img,.pre-logo svg{width:100%;height:auto;max-height:22vh;object-fit:contain}
-.pre-logo .wordmark{font-family:var(--fd);font-weight:700;font-size:clamp(1.8rem,5vw,3rem);white-space:nowrap}
+.pre-logo:has(.wordmark){width:min(88vw,620px)}
+.pre-logo .wordmark{font-family:var(--fd);font-weight:700;font-size:clamp(1.8rem,5vw,3rem);line-height:1.1;text-align:center;max-width:100%}
 .pre-meta{position:absolute;left:var(--gut);right:var(--gut);bottom:clamp(28px,5vh,52px);display:flex;justify-content:space-between;align-items:flex-end;font:600 12px var(--fb);letter-spacing:.2em;text-transform:uppercase;color:var(--hero-ink-2)}
 .pre-count{font-family:var(--fd);font-size:clamp(3rem,8vw,7rem);line-height:.8;letter-spacing:-.04em;color:var(--hero-ink);font-variant-numeric:tabular-nums;text-transform:none}
 .pre-bar{position:absolute;left:0;bottom:0;height:2px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}

@@ -7,12 +7,13 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:16px;background:#0B2E45;color:#fff;font:16px/1.55 "IBM Plex Sans",-apple-system,Segoe UI,Roboto,sans-serif}
-.card{width:100%;max-width:460px;background:#0E3A55;border:1px solid #1E4A66;border-radius:14px;padding:28px 22px;text-align:center}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:0 0 16px;background:#0B2E45;color:#fff;font:16px/1.55 "IBM Plex Sans",-apple-system,Segoe UI,Roboto,sans-serif}
+body>.cbar{align-self:stretch;width:100%}
+.card{margin:auto 16px;width:calc(100% - 32px);max-width:460px;background:#0E3A55;border:1px solid #1E4A66;border-radius:14px;padding:28px 22px;text-align:center}
 h1{font:700 23px/1.25 "Libre Baskerville",Georgia,serif;margin:0 0 8px}p{color:#B9CFDD;margin:0 0 14px}
 .code{font:500 26px "IBM Plex Mono",monospace;letter-spacing:2px;background:#0B2E45;border:1px solid #1E4A66;border-radius:10px;padding:16px;margin:8px 0 14px;word-break:break-all}
-a.btn,button{display:block;width:100%;padding:13px;border:0;border-radius:10px;font:600 16px "IBM Plex Sans",sans-serif;cursor:pointer;text-decoration:none;margin-top:10px}
-a.btn{background:#4FA3D1;color:#0B2E45}button{background:#fff;color:#0B2E45}small{color:#8FB0C4}small a{color:#B9CFDD}
+.card a.btn,.card button{display:block;width:100%;padding:13px;border:0;border-radius:10px;font:600 16px "IBM Plex Sans",sans-serif;cursor:pointer;text-decoration:none;margin-top:10px}
+.card a.btn{background:#4FA3D1;color:#0B2E45}.card button{background:#fff;color:#0B2E45}small{color:#8FB0C4}small a{color:#B9CFDD}
 </style><style>/*calas-gold-hairline*/:root{--gold:#F0C171}body::before{content:"";position:fixed;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold),transparent);z-index:2147483647;pointer-events:none}</style><link rel="stylesheet" href="/calas-ui.css?v=20261001a"><link rel="stylesheet" href="/calas-theme.css?v=20261002a"><style>.cfoot{display:none!important}</style></head><body>
 <div class="card" id="c">
   <h1>Thank you!</h1>
