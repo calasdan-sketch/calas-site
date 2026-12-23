@@ -520,6 +520,160 @@
   .where .st.btn{font-family:inherit;cursor:pointer;font-size:inherit}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
+<style id="dw-motion">
+/* ==== motion layer (2026-12-22): 3D foil cards in the hero, "where the money goes" bars, dealt cards, moving calendar.
+   Everything readable is in the page without script; motion stops under prefers-reduced-motion. ==== */
+.hero{grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:26px 34px;padding:52px 0 44px}
+.hero h1{font-size:clamp(38px,4.7vw,60px)}
+@media(min-width:1100px){.hero h1 .l{white-space:nowrap}}
+.hero h1 .l{display:block;overflow:hidden;padding:.06em .06em .14em;margin:0 -.06em -.14em}
+.hero h1 .l>span{display:block;animation:lineup .95s var(--ease) both;animation-delay:calc(var(--i)*.1s)}
+.hero h1.rise{animation:none;opacity:1;transform:none}
+@keyframes lineup{from{transform:translateY(112%) rotate(3deg)}to{transform:none}}
+#dwgl{position:absolute;left:50%;top:0;width:100vw;height:100%;margin-left:-50vw;z-index:0;pointer-events:none}
+.heroart{align-self:stretch;min-height:430px;position:relative}
+.heroart::before{content:"";position:absolute;inset:8% -6%;border-radius:50%;background:radial-gradient(closest-side,rgba(255,93,143,.34),rgba(123,92,255,.22) 55%,transparent);animation:thud 1.1s .75s var(--ease) both}
+@keyframes thud{0%{transform:scale(.3);opacity:0}45%{transform:scale(1.18);opacity:1}100%{transform:none;opacity:.9}}
+.heroart.flat{display:flex;align-items:center;justify-content:center}
+.heroart.flat canvas{width:34%;border-radius:12px;margin:0 -5%;box-shadow:0 18px 40px -12px #000}
+.heroart.flat canvas:nth-child(1){rotate:-10deg}.heroart.flat canvas:nth-child(2){z-index:1;scale:1.14}.heroart.flat canvas:nth-child(3){rotate:10deg}
+
+/* the readout: one box, weighed in public */
+.hero .readout{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);column-gap:36px;padding:20px 24px;background:#10131d}
+.hero .readout .rh{grid-column:1/-1}
+.hero .sub{max-width:40ch}
+.hero .readout h2{margin-top:12px;font-size:18px}
+.hero .readout .fig{font-size:clamp(44px,5vw,60px);line-height:1;margin:16px 0 0;font-variant-numeric:tabular-nums}
+.hero .readout .rl{grid-column:1}.hero .readout .fall{grid-column:2;align-self:center}
+.hero .readout .figlab{grid-column:1/-1;margin-top:14px}
+.hero .readout .src{grid-column:1/-1;margin-top:12px;padding-top:12px}
+.fall{display:grid;gap:8px}
+.fall div{display:grid;grid-template-columns:9.5em minmax(0,1fr) 6.6em;gap:12px;align-items:center;font-size:14.5px}
+.fall span{color:var(--ink-2);line-height:1.2}
+.fall i{height:20px;position:relative;border-radius:5px;background:rgba(255,255,255,.05);display:block}
+.fall i::before{content:"";position:absolute;top:0;bottom:0;left:var(--a);width:var(--w);min-width:2px;border-radius:5px;background:var(--c);transition:left .7s var(--ease),width .7s var(--ease)}
+.fall b{font-family:var(--mono);font-weight:600;font-size:14.5px;text-align:right;white-space:nowrap}
+.fall .sell{--c:var(--volt)}.fall .fee{--c:repeating-linear-gradient(115deg,var(--pink) 0 5px,#8f2c4e 5px 10px)}.fall .keep{--c:var(--accent)}.fall .paid{--c:#8e9ac4}
+.fall .neg{--c:var(--neg)}.fall .pos{--c:var(--pos)}.fall .neg b{color:var(--neg)}.fall .pos b{color:var(--pos)}.fall .neg span,.fall .pos span{color:var(--ink);font-weight:600}
+.fall.wait i::before{width:0}
+.fall div:nth-child(2) i::before{transition-delay:.18s}.fall div:nth-child(3) i::before{transition-delay:.36s}.fall div:nth-child(4) i::before{transition-delay:.54s}.fall div:nth-child(5) i::before{transition-delay:.8s}
+.calc .fall{margin:18px 0 4px}.calc .fall div:nth-child(n) i::before{transition-delay:0s}
+.card .fall{margin:12px 0 6px;gap:5px}
+.card .fall div{grid-template-columns:4.6em minmax(0,1fr) auto;font-size:13px;gap:9px}.card .fall i{height:12px}.card .fall b{font-size:13px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr);padding:34px 0 34px;gap:18px}.heroart{min-height:310px}.hero .readout{display:block;padding:18px}.hero .readout .fall{margin:20px 0 4px}}
+@media(max-width:480px){.fall div{grid-template-columns:minmax(0,1fr) auto;gap:3px 10px}.fall i{grid-column:1/-1;grid-row:2;height:14px}.card .fall div{grid-template-columns:4.6em minmax(0,1fr) auto}.card .fall i{grid-column:auto;grid-row:auto}}
+
+/* buttons get a foil sweep */
+.btn.p{position:relative;overflow:hidden;display:inline-block}
+.btn.p::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.75) 50%,transparent 65%);transform:translateX(-110%)}
+.btn.p:hover::after{transform:translateX(110%);transition:transform .7s var(--ease)}
+
+/* calendar: the year on one band; the days that matter light up in date order */
+@media(min-width:900px) and (max-width:1829px){#ycal-wrap{max-width:none;margin:0;padding:0 0 40px;border-top:0}.ycal{zoom:1;padding:18px 18px 14px}.ycal-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}}
+/* the old sideways nudge used a transform, which stopped the pinned calendar from pinning and laid it over the hero */
+@media(min-width:1830px){.wrap{transform:none}main.wrap{position:relative;left:1.5cm}#drops .card[data-g="pokemon"],#drops .card[data-g="pokemon"][data-out="1"]{left:0}#ycal-wrap{border-top:0;padding:0}}
+.ycal{position:relative;overflow:hidden}
+.ycal::after{content:"";position:absolute;top:0;bottom:0;left:0;width:26%;pointer-events:none;background:linear-gradient(90deg,transparent,rgba(46,242,255,.16) 92%,#2ef2ff);transform:translateX(-101%)}
+.ycal.go::after{transform:translateX(400%);transition:transform 1.7s cubic-bezier(.4,0,.3,1)}
+.ycal.go .drop,.ycal.go .today{animation:litup .6s calc(var(--n)*.12s + .25s) var(--ease) backwards}
+@keyframes litup{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.7);opacity:1}100%{transform:none}}
+
+/* chase cards: dealt, then they lean toward the pointer and the foil moves */
+.showcase{gap:34px;perspective:1100px;padding-top:54px}
+.pcard{width:212px}
+.holo{display:block;position:relative;border-radius:11px;transform:rotateZ(var(--z,0deg)) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .5s var(--ease);transform-style:preserve-3d}
+.pcard:nth-child(1){--z:-5deg}.pcard:nth-child(3){--z:5deg}
+.pcard .holo img,.pcard:hover .holo img{transform:none;border-radius:11px}
+.holo.live{transition-duration:.08s;--z:0deg}
+.holo::after{content:"";position:absolute;inset:0;border-radius:11px;pointer-events:none;mix-blend-mode:color-dodge;opacity:var(--o,.22);
+  background:radial-gradient(circle at var(--mx,30%) var(--my,20%),rgba(255,255,255,.75),transparent 42%),repeating-linear-gradient(115deg,#ff5d8f55 0 6%,#ffd84a55 12%,#38e0d455 18%,#7b5cff55 24%,#ff5d8f55 30%);background-size:auto,220% 220%;background-position:0 0,var(--mx,30%) var(--my,20%)}
+.pcard.deal{animation:deal .95s calc(var(--k)*.14s) var(--ease) backwards}
+@keyframes deal{from{opacity:0;transform:translate(calc((1 - var(--k))*170px),-190px) rotate(calc((var(--k) - 1)*-50deg)) rotateY(190deg)}}
+
+/* drops: the featured release runs the full width, the rest sit three to a row */
+.card.rise{animation:none;opacity:1;transform:none}
+@media(min-width:861px){.card.foil{grid-column:1/-1;display:block;columns:3;column-gap:30px;padding:24px}.card.foil>*{break-inside:avoid}.card.foil .pics{margin-bottom:16px}.card.foil h3{font-size:30px;line-height:1.1;font-weight:800}}
+#drops .sh h2{font-size:clamp(32px,4.6vw,52px);line-height:1.1}
+.none{grid-column:1/-1;margin:0;color:var(--ink-2);font-size:17px}
+
+/* phones: nothing wider than the screen, and the three chase cards share one row */
+@media(max-width:860px){.bento{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.showcase{flex-wrap:nowrap;gap:12px;align-items:flex-start;padding-top:36px}.pcard{width:auto;flex:1 1 0;min-width:0;font-size:11.5px}.pcard b{font-size:13px;line-height:1.25}.pcard .px{font-size:16px}#drops .sh{display:block}#drops .sh p{text-align:left;margin-top:8px}}
+@media(min-width:861px){.honest:has(>:nth-child(3):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* how it works: three working pictures in place of three numbers */
+.rows.how{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.how .row{display:block;border:0;padding:0}
+.how .num{font-size:0;height:190px;border-radius:16px;overflow:hidden;margin-bottom:16px}
+.how .row:nth-child(1) .num{background:#1d4fd8}.how .row:nth-child(2) .num{background:#ffd84a}.how .row:nth-child(3) .num{background:#e2386f}
+.how svg{width:100%;height:100%;display:block}
+.how h4{font-size:21px}.how p{font-size:15.5px}
+@media(max-width:760px){.rows.how{grid-template-columns:minmax(0,1fr)}}
+.how g{transform-box:view-box}
+.pg{transform-origin:150px 62px;animation:page 3.6s ease-in infinite}
+@keyframes page{0%,55%{transform:none;opacity:1}78%{transform:rotateX(-100deg);opacity:1}79%,100%{transform:rotateX(-100deg);opacity:0}}
+.beam{transform-origin:150px 58px;animation:tip 5s ease-in-out infinite}.pan1{transform-origin:78px 58px;animation:tipb 5s ease-in-out infinite}.pan2{transform-origin:222px 58px;animation:tipb 5s ease-in-out infinite}
+@keyframes tip{0%,100%{transform:rotate(-9deg)}45%,60%{transform:rotate(9deg)}}@keyframes tipb{0%,100%{transform:rotate(9deg)}45%,60%{transform:rotate(-9deg)}}
+.stampg{transform-origin:150px 90px;animation:stampdown 3.4s cubic-bezier(.5,0,.2,1) infinite}
+@keyframes stampdown{0%,18%{transform:translateY(-46px) rotate(-6deg)}34%,52%{transform:none}70%,100%{transform:translateY(-46px) rotate(-6deg)}}
+.mark{animation:mk 3.4s linear infinite}@keyframes mk{0%,33%{opacity:0}34%,92%{opacity:1}100%{opacity:0}}
+
+/* sections arrive as you reach them; the class is only ever added by script to things still below the screen */
+.arr{opacity:0;transform:translateY(34px)}
+.arr.in{opacity:1;transform:none;transition:opacity .6s,transform .9s var(--ease);transition-delay:calc(var(--k,0)*.08s)}
+.sh h2{transform-origin:0 100%}
+.pop{animation:pop .45s var(--ease)}@keyframes pop{0%{transform:scale(1.14)}100%{transform:none}}#cProfit{transform-origin:0 50%}
+@media (prefers-reduced-motion:reduce){.hero h1 .l>span,.heroart::before,.pcard.deal,.ycal.go .drop,.ycal.go .today,.how g,.how .mark,.pop{animation:none!important}.arr{opacity:1;transform:none}.fall i::before,.holo,.btn.p::after,.ycal.go::after{transition:none!important}.stampg{transform:none}}
+@media print{.arr{opacity:1;transform:none}}
+/* ==== price charts (2026-12-23): real daily TCGplayer market prices from charts.js; nothing is drawn where there is no data ==== */
+.tape{overflow:hidden;border-block:1px solid var(--line);background:#0a0c14;margin:0 0 8px;width:100vw;position:relative;left:50%;margin-left:-50vw;height:54px}
+@media(min-width:1830px){.tape{width:auto;left:0;margin-left:0;border-inline:1px solid var(--line);border-radius:12px}}
+.tape ul{display:flex;width:max-content;margin:0;padding:0;list-style:none;animation:tape 150s linear infinite}
+.tape:hover ul{animation-play-state:paused}
+@keyframes tape{to{transform:translateX(-50%)}}
+.tape li{display:flex;gap:10px;align-items:center;height:54px;padding:0 22px;font-size:15px;font-weight:600;white-space:nowrap;border-right:1px solid var(--line)}
+.tape b{font-family:var(--mono);font-weight:600;color:var(--ink-2)}
+.up{color:var(--pos)}.dn{color:var(--neg)}
+#market{border-top:0}
+#market .sh h2{font-size:clamp(32px,4.6vw,52px);line-height:1.05}
+.mk{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#0d1019;height:590px}
+.mk-main{padding:22px 24px 16px;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;min-width:0}
+.mk-id{display:grid;grid-template-columns:74px minmax(0,1fr) auto;gap:18px;align-items:center}
+.mk-id img{width:74px;height:103px;object-fit:contain;border-radius:5px;background:var(--panel)}
+.mk-id h3{margin:0;font-size:25px;font-weight:800;line-height:1.1}
+.mk-id p{margin:5px 0 0;color:var(--ink-2);font-size:14.5px}
+.mk-px{text-align:right;font-family:var(--mono);font-variant-numeric:tabular-nums}
+.mk-px b{display:block;font-size:clamp(28px,3.2vw,38px);line-height:1.05;font-weight:600}
+.mk-px span{font-size:15px;font-weight:600}
+.mk-px small{display:block;color:var(--ink-2);font-size:13px;margin-top:3px}
+.rng{display:flex;gap:6px;margin:16px 0 6px}
+.rng button{flex:none;min-width:48px;height:36px;border:0;border-radius:9px;background:transparent;color:var(--ink-2);font:600 14.5px var(--display);cursor:pointer}
+.rng button:hover{background:var(--panel)}.rng button[aria-pressed=true]{background:var(--ink);color:#0b0d12}
+.plot{position:relative;min-height:0;touch-action:pan-y;cursor:crosshair;outline-offset:4px}
+.plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.plot text{font:12.5px var(--mono);fill:var(--ink-2)}
+.plot .g{stroke:#1d2232}.plot .ln{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}
+.plot .x{stroke:#6d7694;stroke-dasharray:3 4}.plot .hi{fill:var(--ink);font-weight:600}
+.pulse{transform-box:fill-box;transform-origin:center;animation:ping 2.2s var(--ease) infinite}
+@keyframes ping{0%{transform:scale(1);opacity:.65}80%,100%{transform:scale(4);opacity:0}}
+.mk-st{display:flex;flex-wrap:wrap;gap:4px 22px;font-size:14px;color:var(--ink-2);padding-top:10px}.mk-st b{color:var(--ink);font-family:var(--mono);font-weight:600}
+.mk-side{border-left:1px solid var(--line);display:grid;grid-template-rows:auto minmax(0,1fr);min-width:0;min-height:0;background:#0a0c14}
+.mk-ctl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px;border-bottom:1px solid var(--line)}
+.mk-ctl input,.mk-ctl select{min-width:0;height:42px;border-radius:10px;border:1px solid var(--line);background:var(--bg-2);color:var(--ink);font:500 16px var(--display);padding:0 11px}
+.mk-ls{overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#39415c transparent}
+.mk-ls button{display:grid;grid-template-columns:minmax(0,1fr) 62px auto;gap:12px;align-items:center;width:100%;min-height:60px;padding:8px 14px;border:0;border-bottom:1px solid #181c29;background:none;color:var(--ink);text-align:left;font:inherit;cursor:pointer}
+.mk-ls button:hover{background:#121624}.mk-ls button[aria-current=true]{background:#1a2036}
+.mk-ls strong,.mk-ls em{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-style:normal}
+.mk-ls strong{font-weight:600;font-size:15px}.mk-ls em{color:var(--ink-2);font-size:12.5px}
+.mk-ls svg{width:62px;height:28px;overflow:visible}.mk-ls path{fill:none;stroke-width:1.8;stroke-linejoin:round}
+.mk-ls i{font:600 14px var(--mono);text-align:right;display:block}.mk-ls i+i{font-size:12.5px;margin-top:2px}
+.mk-ls p{padding:18px 14px;margin:0;color:var(--ink-2)}
+.mk-note{color:var(--ink-2);font-size:14.5px;max-width:86ch;margin:14px 0 0}
+@media(max-width:860px){.mk{grid-template-columns:minmax(0,1fr);height:auto}.mk-main{padding:16px 14px;grid-template-rows:auto auto 270px auto}.mk-side{border-left:0;border-top:1px solid var(--line);height:430px}
+  .mk-id{grid-template-columns:52px minmax(0,1fr);gap:12px}.mk-id img{width:52px;height:73px}.mk-id h3{font-size:20px}.mk-px{grid-column:1/-1;text-align:left}.mk-px b{display:inline;margin-right:10px}.rng button{flex:1;min-width:0}}
+nav .stamp{display:none} /* the date is on the price box and the charts; the menu needs the room */
+@media (prefers-reduced-motion:reduce){.tape ul,.pulse{animation:none}.tape{overflow-x:auto}}
+</style>
 </head>
 <body>
 <div class="anime-bg" aria-hidden="true"><svg viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice">
@@ -576,6 +730,7 @@
     </div>
     <nav>
       <a class="lnk" href="#drops">Drops</a>
+      <a class="lnk" href="#market">Charts</a>
       <a class="lnk" href="pokemon-cards.html">Pokémon prices</a>
       <a class="lnk" href="#calc">Flip calculator</a>
       <a class="lnk" href="#lookup">My collection</a>
@@ -601,28 +756,44 @@
 <main class="wrap">
   <!-- HERO (asymmetric) -->
   <section class="hero" style="border-top:0">
-    <svg class="bolts" viewBox="0 0 520 360" aria-hidden="true">
-      <path class="bolt" d="M380 0 L330 120 L380 120 L300 250 L345 250 L250 360"/>
-      <path class="bolt b2" d="M470 30 L440 110 L475 110 L420 200"/>
-      <path class="bolt b3" d="M250 20 L225 90 L255 90 L210 170"/>
-    </svg>
+    <canvas id="dwgl" aria-hidden="true"></canvas>
     <div>
       <div class="kick rise">Pokémon · Sneakers · Cards · Winnipeg &amp; Canada</div>
-      <h1 class="rise" style="--i:1">Know the <em>real odds</em><br>before you buy.</h1>
+      <h1 class="rise"><span class="l" style="--i:1"><span>Know the <em>real odds</em></span></span> <span class="l" style="--i:2"><span>before you buy.</span></span></h1>
       <p class="sub rise" style="--i:2">Dropwatch tracks Pokémon and sneaker releases and shows what you'd actually clear after fees, shipping, tax and exchange — with the downside in plain sight. Real sold data, or we say so.</p>
       <div class="cta rise" style="--i:3">
         <a class="btn p" href="#drops">See this week's drops</a>
       </div>
       <p class="vow rise" style="--i:4"><b>Our one rule:</b> we show a price only when a real source published it. No sold data, no number — we print "unknown" and move on. No hype, no buying bots.</p>
     </div>
-    <aside class="readout rise" style="--i:3">
+    <div class="heroart" id="heroArt" aria-hidden="true"></div>
+    <aside class="readout rise" style="--i:4">
       <div class="rh"><span><span class="dot"></span>Prices as of <b id="readAsOf">the last refresh</b></span><span>net of fees</span></div>
-      <h2 id="heroTitle">Delta Reign — Booster Box</h2>
+      <div class="rl"><h2 id="heroTitle">Delta Reign — Booster Box</h2>
       <div class="meta">Market est. · TCGplayer via TCGCSV</div>
-      <div class="fig" id="heroFig">…</div>
+      <div class="fig" id="heroFig">…</div></div>
+      <div class="fall" id="heroFall"></div>
       <div class="figlab">est. result in <b>CAD</b> if you bought one box at an <b>assumed <span id="heroAssume">US$160</span></b> (not a checked store price) and resold at today's TCGplayer market estimate on eBay.ca, after fees and 12% Manitoba tax &mdash; converted at <b id="fxNote">today's Bank of Canada rate</b></div>
       <div class="src"><span>Source: market estimate</span><span class="badge modeled">modeled</span></div>
     </aside>
+  </section>
+
+  <div class="tape" id="tape" aria-hidden="true" hidden></div>
+
+  <!-- PRICE CHARTS: charts.js, real daily prices -->
+  <section id="market" hidden>
+    <div class="sh"><h2>50 cards, charted like stocks</h2></div>
+    <div class="mk">
+      <div class="mk-main">
+        <div class="mk-id"><img id="mkImg" alt="" referrerpolicy="no-referrer"><div><h3 id="mkName"></h3><p id="mkSet"></p></div><div class="mk-px"><b id="mkNow"></b><span id="mkChg"></span><small id="mkWhen"></small></div></div>
+        <div class="rng" id="mkRng" role="group" aria-label="How far back"></div>
+        <div class="plot" id="mkPlot" tabindex="0" role="img"></div>
+        <div class="mk-st" id="mkStat"></div>
+      </div>
+      <div class="mk-side"><div class="mk-ctl"><input id="mkQ" type="search" placeholder="Find a card" aria-label="Find a card" autocomplete="off"><select id="mkSort" aria-label="Sort by"><option value="pick">Our order</option><option value="up">Biggest gain</option><option value="down">Biggest drop</option><option value="px">Highest price</option></select></div>
+        <div class="mk-ls" id="mkList"></div></div>
+    </div>
+    <p class="mk-note" id="mkNote"></p>
   </section>
 
   <section id="ycal-wrap" aria-label="Release calendar for the year"><div class="ycal">
@@ -805,10 +976,10 @@
   <!-- HOW -->
   <section id="how">
     <div class="sh"><h2>How it works</h2><p>free · local · legal</p></div>
-    <div class="rows">
-      <div class="row"><div class="num">01</div><div><h4>Track</h4><p>One calendar for Pokémon and sneakers — pulled from release feeds and official schedules, with a Winnipeg/Canada lens on exchange, duty and local stock.</p></div></div>
-      <div class="row"><div class="num">02</div><div><h4>Weigh the odds</h4><p>Real sold comps from sources that publish them, minus marketplace fees, shipping, exchange and tax — with the downside shown. When there's no real data, you get "unknown," never a guess.</p></div></div>
-      <div class="row"><div class="num">03</div><div><h4>Decide</h4><p>Buy manually, within store limits. We grade our own past calls in the open — hits and misses both — so "honest" is something you can actually check.</p></div></div>
+    <div class="rows how">
+      <div class="row"><div class="num"><svg viewBox="0 0 300 190" aria-hidden="true"><rect x="82" y="34" width="150" height="138" rx="12" fill="#0b1c5a"/><rect x="75" y="26" width="150" height="138" rx="12" fill="#fff"/><path d="M75 62V38a12 12 0 0 1 12-12h126a12 12 0 0 1 12 12v24z" fill="#ffd84a"/><g fill="#c9d4f5"><path d="M92 76h20v18H92zM124 76h20v18h-20zM156 76h20v18h-20zM188 76h20v18h-20zM92 102h20v18H92zM124 102h20v18h-20zM188 102h20v18h-20zM92 128h20v18H92zM124 128h20v18h-20zM156 128h20v18h-20zM188 128h20v18h-20z"/></g><path d="M156 102h20v18h-20z" fill="#e2386f"/><g class="pg"><path d="M75 62h150v90a12 12 0 0 1-12 12H87a12 12 0 0 1-12-12z" fill="#eef2ff"/><path d="M158 76l-28 40h18l-9 34 32-46h-19z" fill="#1d4fd8"/></g><g fill="#0b1c5a"><rect x="104" y="14" width="9" height="26" rx="4"/><rect x="187" y="14" width="9" height="26" rx="4"/></g></svg></div><div><h4>Track</h4><p>One calendar for Pokémon and sneakers — pulled from release feeds and official schedules, with a Winnipeg/Canada lens on exchange, duty and local stock.</p></div></div>
+      <div class="row"><div class="num"><svg viewBox="0 0 300 190" aria-hidden="true"><path d="M144 58h12v104h-12z" fill="#170f05"/><rect x="104" y="158" width="92" height="14" rx="7" fill="#170f05"/><g class="beam"><rect x="70" y="52" width="160" height="11" rx="5.500" fill="#170f05"/><g class="pan1"><path d="M78 58 52 112h52z" fill="none" stroke="#170f05" stroke-width="3"/><path d="M46 112h64a32 24 0 0 1-64 0z" fill="#1d4fd8"/><rect x="62" y="74" width="30" height="38" rx="4" fill="#e2386f" stroke="#170f05" stroke-width="3"/></g><g class="pan2"><path d="M222 58l-26 54h52z" fill="none" stroke="#170f05" stroke-width="3"/><path d="M190 112h64a32 24 0 0 1-64 0z" fill="#1d4fd8"/><circle cx="212" cy="100" r="11" fill="#fff" stroke="#170f05" stroke-width="3"/><circle cx="233" cy="100" r="11" fill="#fff" stroke="#170f05" stroke-width="3"/><circle cx="222" cy="83" r="11" fill="#fff" stroke="#170f05" stroke-width="3"/></g></g><circle cx="150" cy="57" r="10" fill="#e2386f" stroke="#170f05" stroke-width="4"/></svg></div><div><h4>Weigh the odds</h4><p>Real sold comps from sources that publish them, minus marketplace fees, shipping, exchange and tax — with the downside shown. When there's no real data, you get "unknown," never a guess.</p></div></div>
+      <div class="row"><div class="num"><svg viewBox="0 0 300 190" aria-hidden="true"><path d="M66 92l170-14 8 88-170 14z" fill="#6d1034"/><path d="M60 84l170-14 8 88-170 14z" fill="#fff"/><path d="M78 100l58-5M79 116l44-4M81 132l50-4" stroke="#d9c6cf" stroke-width="7" stroke-linecap="round"/><g class="mark"><circle cx="186" cy="118" r="29" fill="none" stroke="#13805a" stroke-width="7"/><path d="M172 119l10 11 20-24" fill="none" stroke="#13805a" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></g><g class="stampg"><g transform="translate(36 4)"><rect x="118" y="100" width="64" height="16" rx="5" fill="#170f05"/><path d="M136 100c0-22-8-28-8-44a22 22 0 0 1 44 0c0 16-8 22-8 44z" fill="#ffd84a" stroke="#170f05" stroke-width="4"/></g></g></svg></div><div><h4>Decide</h4><p>Buy manually, within store limits. We grade our own past calls in the open — hits and misses both — so "honest" is something you can actually check.</p></div></div>
     </div>
   </section>
 
@@ -1641,6 +1812,219 @@ document.querySelectorAll('#mkt-rail .chartwrap').forEach(function(wrap){
   /* calendar buttons */
   $('icsAll').addEventListener('click',e=>{ e.preventDefault(); const ev=calendarEvents(); if(!ev.length){ alert('No upcoming drops with a date right now.'); return; } dlFile('dropwatch.ics',DWCore.buildIcs(ev),'text/calendar'); });
   if(/^https?:$/.test(location.protocol)){ const s=$('icsSub'); s.hidden=false; s.href='webcal://'+location.host+location.pathname.replace(/[^/]*$/,'')+'dropwatch.ics'; }
+})();
+</script>
+<script>
+/* ==== motion layer (2026-12-22). Uses the page's own numbers (modeledEval, calcEval); it never makes one up. No libraries. ==== */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const seen=(el,fn,m)=>{ if(!el) return; if(!('IntersectionObserver' in window)||still) return fn(); const o=new IntersectionObserver(e=>{ if(e.some(x=>x.isIntersecting)){ o.disconnect(); fn(); } },{rootMargin:m||'0px 0px -12% 0px'}); o.observe(el); };
+
+/* ---- where the money goes: every bar shares one scale, so the gap you lose (or keep) is the gap you see ---- */
+function bars(sale,r,mini){
+  const top=Math.max(sale,r.cost,r.net,1), p=v=>(Math.max(0,v)/top*100).toFixed(2)+'%', lo=Math.min(r.cost,r.net);
+  const row=(c,l,a,w,t)=>`<div class="${c}" style="--a:${p(a)};--w:${p(w)}"><span>${l}</span><i></i><b>${t}</b></div>`;
+  if(mini) return row('paid','You pay',0,r.cost,cadMoney(r.cost))+row('keep','You keep',0,r.net,cadMoney(r.net));
+  return row('sell','Sells for',0,sale,cadMoney(sale))+row('fee','Fees'+(r.net<sale-r.fees.total-.01?' and postage':''),r.net,sale-r.net,cadMoney(r.net-sale))+row('keep','You keep',0,r.net,cadMoney(r.net))+row('paid','You paid, with tax',0,r.cost,cadMoney(r.cost))
+    +row(r.profit<0?'neg':'pos',r.profit<0?'You lose':'You make',lo,Math.abs(r.profit),cadMoney(r.profit,true));
+}
+function paint(box,sale,r){ /* move the bars that are there; build them once */
+  const t=document.createElement('div'); t.innerHTML=bars(sale,r);
+  if(box.children.length!==t.children.length){ box.innerHTML=t.innerHTML; return; }
+  [...t.children].forEach((n,i)=>{ const o=box.children[i]; o.className=n.className; o.style.cssText=n.style.cssText; o.children[0].textContent=n.children[0].textContent; o.children[2].textContent=n.children[2].textContent; });
+}
+const fall=$('heroFall'), hero=()=>{ const d=DROPS.find(x=>x.feature&&x.comp!=null), r=d&&modeledEval(d); return r&&r.known&&r.fees?{d,r}:null; };
+const baseHero=heroReadout;
+heroReadout=function(){ baseHero(); const h=hero(); fall.hidden=!h; if(h) paint(fall,usdToCad(h.d.comp),h.r); };
+heroReadout();
+if(!still&&hero()){
+  fall.classList.add('wait');
+  seen(fall,()=>{ setTimeout(()=>{ fall.classList.remove('wait'); const f=$('heroFig'), t0=performance.now()+650;
+    (function run(t){ const h=hero(); if(!h) return; const k=Math.min(1,Math.max(0,(t-t0)/1000)), e=1-Math.pow(1-k,4); f.textContent=cadMoney(h.r.profit*e,true); if(k<1) requestAnimationFrame(run); else baseHero(); })(performance.now()); },450); });
+}
+/* calculator: same bars, driven by what is typed */
+const cf=document.createElement('div'); cf.className='fall'; cf.hidden=true; $('cBreak').before(cf);
+const baseCalc=runCalc; let lastP=null;
+runCalc=function(){ baseCalc(); const o=calcInputs(), r=calcEval(o); cf.hidden=!(r.known&&r.fees&&r.cost>0); if(!cf.hidden) paint(cf,o.sale,r);
+  const e=$('cProfit'); if(!still&&lastP!==null&&e.textContent!==lastP){ e.classList.remove('pop'); void e.offsetWidth; e.classList.add('pop'); } lastP=e.textContent; };
+runCalc();
+/* release cards: pay against keep */
+function dress(){ const box=$('bento');
+  if(!box.children.length){ const p=document.createElement('p'); p.className='none'; p.textContent='No upcoming releases listed here right now.'; box.appendChild(p); }
+  box.querySelectorAll('.card').forEach(c=>{ const d=DROPS.find(x=>'card-'+x.id===c.id), r=d&&d.badge!=='unknown'&&modeledEval(d), v=c.querySelector('.verdict'); if(r&&r.known&&v){ const f=document.createElement('div'); f.className='fall'; f.innerHTML=bars(usdToCad(d.comp),r,true); v.after(f); } }); }
+const baseBento=renderBento; renderBento=function(){ baseBento(); dress(); }; dress();
+$('filters').addEventListener('click',e=>{ if(still||!e.target.closest('button')) return; setTimeout(()=>document.querySelectorAll('#bento>.card').forEach((c,i)=>{ c.classList.remove('arr'); if(c.animate) c.animate([{opacity:0,transform:'translateY(40px) rotate('+(i%2?1.6:-1.6)+'deg)'},{opacity:1,transform:'none'}],{duration:560,delay:i*70,easing:'cubic-bezier(.16,1,.3,1)',fill:'backwards'}); })); });
+
+/* ---- chase cards ---- */
+document.querySelectorAll('.pcard').forEach((c,i)=>{ const im=c.querySelector('img'), h=document.createElement('span'); h.className='holo'; c.style.setProperty('--k',i); im.before(h); h.appendChild(im);
+  if(still) return;
+  h.addEventListener('pointermove',e=>{ const b=h.getBoundingClientRect(), x=(e.clientX-b.left)/b.width, y=(e.clientY-b.top)/b.height, s=h.style; h.classList.add('live'); s.setProperty('--ry',(x-.5)*34+'deg'); s.setProperty('--rx',(.5-y)*26+'deg'); s.setProperty('--mx',x*100+'%'); s.setProperty('--my',y*100+'%'); s.setProperty('--o','.62'); });
+  h.addEventListener('pointerleave',()=>{ h.classList.remove('live'); ['--ry','--rx','--o'].forEach(v=>h.style.removeProperty(v)); }); });
+if(!still){ const sc=document.querySelector('.showcase'); if(sc&&sc.getBoundingClientRect().top>innerHeight*.75){ sc.querySelectorAll('.pcard').forEach(c=>c.style.visibility='hidden'); seen(sc,()=>sc.querySelectorAll('.pcard').forEach(c=>{ c.style.visibility=''; c.classList.add('deal'); }),'0px 0px -18% 0px'); } }
+
+/* ---- calendar ---- */
+if(!still){ const cal=document.querySelector('.ycal'); const number=()=>cal.querySelectorAll('.drop,.today').forEach((d,i)=>d.style.setProperty('--n',i));
+  seen(cal,()=>{ number(); cal.classList.add('go'); setTimeout(()=>cal.classList.remove('go'),3400); }); }
+
+/* ---- sections arrive ---- */
+if(!still&&'IntersectionObserver' in window){
+  const o=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); o.unobserve(e.target); setTimeout(()=>e.target.classList.remove('arr','in'),1900); } }),{rootMargin:'0px 0px -6% 0px'});
+  document.querySelectorAll('main .sh,#bento>.card,.how .row,.hcard,.calc .pane,.wl,.tform,.tlist,.ledger').forEach(e=>{ if(e.getBoundingClientRect().top<innerHeight) return; e.style.setProperty('--k',[...e.parentNode.children].indexOf(e)%4); e.classList.add('arr'); o.observe(e); });
+}
+
+/* ---- the hero: five foil cards drop in and settle. Original art, drawn here; plain WebGL2. ---- */
+const art=$('heroArt'), cv=$('dwgl'), CW=512, CH=716;
+const VOLT='#ffd84a', CY='#38e0d4', PK='#ff5d8f', VI='#7b5cff';
+function face(kind){ /* left half: colour. right half: where the foil shines (white = most) */
+  const c=document.createElement('canvas'); c.width=CW*2; c.height=CH; const x=c.getContext('2d');
+  const RR=(a,b,w,h,r,f)=>{ x.beginPath(); x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h); x.fillStyle=f; x.fill(); };
+  const P=(pts,f)=>{ x.beginPath(); pts.forEach((p,i)=>i?x.lineTo(p[0],p[1]):x.moveTo(p[0],p[1])); x.closePath(); x.fillStyle=f; x.fill(); };
+  const T={watch:[VI,'#1b1147',CY,'Watch'],drop:['#ffb01f','#c22a12','#fff2b8','Drop'],kicks:[PK,'#5a0f49',VOLT,'Kicks'],grail:['#1fc7b8','#0b2f6b','#e9fffb','Grail'],back:['#231a52','#0c0b20',VOLT,'']}[kind];
+  const draw=mask=>{ const M=(col,m)=>mask?m:col;
+    RR(0,0,CW,CH,0,M(kind==='back'?'#0c0b20':'#f4f1e6','#4a4a4a')); 
+    let g=x.createLinearGradient(0,20,CW,CH); g.addColorStop(0,M(T[0],'#fff')); g.addColorStop(1,M(T[1],'#c8c8c8')); RR(24,24,CW-48,CH-48,22,g);
+    x.save(); x.beginPath(); x.rect(24,24,CW-48,CH-48); x.clip();
+    for(let i=0;i<30;i+=2){ const a=i/30*6.283,b=(i+.9)/30*6.283; P([[256,310],[256+900*Math.cos(a),310+900*Math.sin(a)],[256+900*Math.cos(b),310+900*Math.sin(b)]],M('rgba(255,255,255,.12)','rgba(120,120,120,.5)')); }
+    for(let r=0;r<11;r++) for(let k=0;k<9;k++){ x.beginPath(); x.arc(40+k*56+(r%2)*28,470+r*22,2+r*.8,0,7); x.fillStyle=M('rgba(0,0,0,.2)','rgba(0,0,0,.25)'); x.fill(); }
+    x.restore(); const ink=M('#0b0a18','#101010'), pale=M(T[2],'#5a5a5a');
+    if(kind==='watch'||kind==='back'){ const y=kind==='back'?358:310, s=kind==='back'?1:1.12; x.save(); x.translate(256,y); x.scale(s,s);
+      x.lineCap='round'; x.strokeStyle=ink; x.lineWidth=58; x.beginPath(); x.moveTo(84,84); x.lineTo(150,150); x.stroke(); x.strokeStyle=M(PK,'#888'); x.lineWidth=32; x.stroke();
+      x.beginPath(); x.arc(0,0,122,0,7); x.fillStyle=ink; x.fill(); x.lineWidth=20; x.strokeStyle=M(kind==='back'?VOLT:CY,'#aaa'); x.stroke();
+      x.beginPath(); x.moveTo(0,-84); x.bezierCurveTo(-66,-84,-80,-20,-78,26); x.bezierCurveTo(-70,86,-30,100,0,104); x.bezierCurveTo(30,100,70,86,78,26); x.bezierCurveTo(80,-20,66,-84,0,-84); x.fillStyle=M('#2a2060','#444'); x.fill();
+      x.beginPath(); x.ellipse(0,26,50,58,0,0,7); x.fillStyle=ink; x.fill(); x.beginPath(); x.ellipse(-22,20,13,17,0,0,7); x.fillStyle=M(CY,'#fff'); x.fill(); x.beginPath(); x.ellipse(22,20,13,17,0,0,7); x.fillStyle=M(VOLT,'#fff'); x.fill(); x.restore(); }
+    if(kind==='drop'){ const b=[[300,96],[142,342],[246,342],[196,540],[384,262],[272,262],[344,96]]; P(b.map(p=>[p[0]+14,p[1]+16]),ink); P(b,pale); P([[300,96],[142,342],[186,342],[322,96]],M('#fff','#fff')); }
+    if(kind==='kicks'){ x.save(); x.translate(256,320); x.rotate(-.16); x.scale(1.02,1.02);
+      const up=(dx,dy,f)=>{ x.beginPath(); x.moveTo(-196+dx,48+dy); x.lineTo(-190+dx,-74+dy); x.quadraticCurveTo(-150+dx,-46+dy,-112+dx,-92+dy); x.lineTo(-66+dx,-118+dy); x.quadraticCurveTo(-30+dx,-30+dy,54+dx,-12+dy); x.quadraticCurveTo(176+dx,0+dy,196+dx,48+dy); x.closePath(); x.fillStyle=f; x.fill(); };
+      up(12,16,ink); RR(-190,58,398,48,20,ink); up(0,0,M('#fff','#777')); x.beginPath(); x.moveTo(60,-12); x.quadraticCurveTo(176,0,196,48); x.lineTo(92,48); x.quadraticCurveTo(96,8,60,-12); x.fillStyle=M(CY,'#eee'); x.fill(); P([[-196,48],[-191,-50],[-138,-40],[-128,48]],M(VI,'#eee'));
+      P([[-92,34],[-6,-26],[-20,8],[58,-2],[-36,44],[-24,16]],M(VOLT,'#fff')); x.strokeStyle=ink; x.lineWidth=9; x.lineCap='round'; [[-88,-66,-46,-88],[-68,-42,-28,-66],[-44,-22,-6,-46]].forEach(l=>{ x.beginPath(); x.moveTo(l[0],l[1]); x.lineTo(l[2],l[3]); x.stroke(); });
+      RR(-202,46,404,44,20,M('#fff','#999')); RR(-202,72,404,18,9,M(VOLT,'#ddd')); x.restore(); }
+    if(kind==='grail'){ const g2=[[256,120],[390,240],[330,470],[182,470],[122,240]]; P(g2.map(p=>[p[0]+12,p[1]+16]),ink); P(g2,M('#bffcf4','#fff')); P([[256,120],[390,240],[256,270]],M('#6ff0e6','#eee')); P([[256,270],[390,240],[330,470]],M('#22a9c9','#ccc')); P([[256,270],[330,470],[182,470]],M('#3f7fe0','#ddd')); P([[122,240],[256,270],[182,470]],M('#8be9ff','#fff')); }
+    if(T[3]){ RR(44,584,CW-88,88,16,ink); x.fillStyle=M('#fff','#666'); x.font='italic 800 62px Outfit,system-ui,sans-serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillText(T[3],256,631); } };
+  draw(false); x.save(); x.translate(CW,0); draw(true); x.restore(); return c;
+}
+function flat(){ cv.hidden=true; art.classList.add('flat'); ['drop','watch','kicks'].forEach(k=>{ const c=face(k), d=document.createElement('canvas'); d.width=CW; d.height=CH; d.getContext('2d').drawImage(c,0,0); art.appendChild(d); }); }
+function cards3d(){
+  const gl=cv.getContext('webgl2',{alpha:true,antialias:true,premultipliedAlpha:true}); if(!gl) return flat();
+  const vs=`#version 300 es
+in vec2 a;uniform mat3 R;uniform vec3 pos;uniform vec2 size,view;uniform float off;out vec2 uv;out vec3 wp;
+void main(){uv=a*.5+.5;vec3 p=R*vec3(a*size*.5,off)+pos;wp=p;float w=(1500.-p.z)/1500.;gl_Position=vec4(p.x/(view.x*.5),p.y/(view.y*.5),0.,w);}`;
+  const fs=`#version 300 es
+precision highp float;in vec2 uv;in vec3 wp;out vec4 o;uniform sampler2D F,B;uniform mat3 R;uniform vec2 size,light;uniform float edge,time;
+float h1(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*43758.5);}
+void main(){vec2 q=abs(uv-.5)*size-(size*.5-size.x*.055);float d=length(max(q,0.))+min(max(q.x,q.y),0.)-size.x*.055;float aa=fwidth(d);float al=1.-smoothstep(-aa,aa*.2,d);if(al<.01)discard;
+vec3 n=R[2];bool front=n.z>0.;if(!front)n=-n;
+if(edge>.5){o=vec4(vec3(.82,.8,.74)*(.45+.4*n.y+.3)*al,al);return;}
+vec2 t=vec2(front?uv.x:1.-uv.x,1.-uv.y);vec2 tc=vec2(t.x*.5,t.y);vec3 c;float m;if(front){c=texture(F,tc).rgb;m=texture(F,tc+vec2(.5,0.)).r;}else{c=texture(B,tc).rgb;m=texture(B,tc+vec2(.5,0.)).r*.6;}
+vec3 V=normalize(vec3(-wp.xy*.7,1500.-wp.z)),L=normalize(vec3(light-wp.xy,620.)),H=normalize(V+L);float nh=max(dot(n,H),0.);
+float ph=dot(uv,vec2(1.15,.75))*1.5+n.x*2.6+n.y*2.1+dot(H,vec3(1.4,.9,0.));vec3 rb=.5+.5*cos(6.283*(ph+vec3(0.,.33,.67)));
+float grate=.72+.28*sin((uv.x*size.x+uv.y*size.y)*.55);float band=pow(.5+.5*sin(ph*4.2),3.);
+vec2 gp=uv*size/5.;vec2 cell=floor(gp);float r=h1(cell);float gl=step(.95,r)*smoothstep(.5,.1,length(fract(gp)-.5))*pow(.5+.5*sin(r*90.+n.x*34.+n.y*27.+time*1.3),14.);
+float dif=.62+.5*max(dot(n,L),0.);vec3 col=c*dif;
+vec3 foil=rb*(.05+.5*band)*grate*m;col=1.-(1.-clamp(col,0.,1.))*(1.-clamp(foil,0.,.85));
+col+=m*gl*vec3(1.,.96,.85)*.9+pow(nh,90.)*.4+pow(nh,12.)*.04;o=vec4(col*al,al);}`;
+  const mk=(t,s)=>{ const h=gl.createShader(t); gl.shaderSource(h,s); gl.compileShader(h); if(!gl.getShaderParameter(h,gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); return h; };
+  const pr=gl.createProgram(); gl.attachShader(pr,mk(gl.VERTEX_SHADER,vs)); gl.attachShader(pr,mk(gl.FRAGMENT_SHADER,fs)); gl.linkProgram(pr); gl.useProgram(pr);
+  const U={}; ['R','pos','size','view','off','F','B','light','edge','time'].forEach(n=>U[n]=gl.getUniformLocation(pr,n));
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,1,-1,-1,1,1,1]),gl.STATIC_DRAW); const al=gl.getAttribLocation(pr,'a'); gl.enableVertexAttribArray(al); gl.vertexAttribPointer(al,2,gl.FLOAT,false,0,0);
+  gl.enable(gl.BLEND); gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  const tex=k=>{ const t=gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D,t); gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,face(k)); gl.generateMipmap(gl.TEXTURE_2D); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_MIN_FILTER,gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D,gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE); return t; };
+  const back=tex('back');
+  /* x, y, z, lean, turn, size: fractions of the card width; the lens card lands last, in front */
+  const C=[['grail',-1.02,.34,-190,.3,.34,.86],['back',1.0,.42,-210,-.3,Math.PI-.4,.84],['drop',-.6,-.12,-60,.15,.26,.96],['kicks',.66,-.1,-40,-.14,-.26,.98],['watch',.03,-.04,90,-.03,-.1,1.08]].map((c,i)=>({t:tex(c[0]),x:c[1],y:c[2],z:c[3],rz:c[4],ry:c[5],s:c[6],i}));
+  let W=1,H=1,cx=0,cy=0,cw=200,mx=0,my=0,tx=0,ty=0,t0=0,vis=true,raf=0;
+  function size(){ const b=cv.getBoundingClientRect(), a=art.getBoundingClientRect(), q=Math.min(devicePixelRatio||1,2); W=b.width; H=b.height; cv.width=W*q; cv.height=H*q; gl.viewport(0,0,cv.width,cv.height); cx=a.left+a.width/2-b.left-W/2; cy=H/2-(a.top+a.height*(a.width<420?.5:.46)-b.top); cw=a.width<420?a.width*.37:Math.min(a.width*.45,a.height*.52,245); }
+  const mul=(rx,ry,rz)=>{ const a=Math.cos(rx),b=Math.sin(rx),c=Math.cos(ry),d=Math.sin(ry),e=Math.cos(rz),f=Math.sin(rz); /* Ry Rx Rz, by column */ return [c*e+d*b*f,a*f,-d*e+c*b*f, -c*f+d*b*e,a*e,d*f+c*b*e, d*a,-b,c*a]; };
+  function draw(ms){ const t=still?9:(ms-t0)/1000; tx+=(mx-tx)*.07; ty+=(my-ty)*.07; const sp=still?0:Math.min(1,Math.max(0,scrollY/620));
+    gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(U.view,W,H); gl.uniform1f(U.time,t); gl.uniform2f(U.light,cx+tx*420+Math.sin(t*.6)*120,cy+190+ty*260); gl.uniform1i(U.F,0); gl.uniform1i(U.B,1); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D,back); gl.activeTexture(gl.TEXTURE0);
+    C.forEach(c=>{ const k=still?1:Math.min(1,Math.max(0,(t-.15-c.i*.16)/1.25)), e=1-Math.pow(1-k,3), b=k<1?1+2.2*Math.pow(k-1,3)+1.2*Math.pow(k-1,2):1, f=still?0:1;
+      const s=cw*c.s, X=cx+c.x*cw*(1+sp*.75)+f*Math.sin(t*.7+c.i*1.7)*4+tx*(14+c.z*.08), Y=cy+c.y*cw+(1-b)*(H*.5+cw*2.4)+f*Math.sin(t*.9+c.i*2.1)*7+sp*c.y*120, Z=c.z+(1-e)*260;
+      const R=mul(-ty*.28+f*Math.sin(t*.8+c.i)*.05+(1-e)*1.2,c.ry+tx*.42+f*Math.sin(t*.6+c.i*1.3)*.11+(1-e)*(c.i%2?-7.5:7.5)+sp*(c.x||.1)*.7,c.rz*(1+sp*.8)+(1-e)*(c.i%2?1.4:-1.4)+f*Math.sin(t*.5+c.i)*.015);
+      gl.uniformMatrix3fv(U.R,false,R); gl.uniform3f(U.pos,X,Y,Z); gl.uniform2f(U.size,s,s*1.4); gl.bindTexture(gl.TEXTURE_2D,c.t);
+      const dir=R[8]>0?1:-1; gl.uniform1f(U.edge,1); for(let j=-3;j<3;j++){ gl.uniform1f(U.off,j*.8*dir); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); } gl.uniform1f(U.edge,0); gl.uniform1f(U.off,2.6*dir); gl.drawArrays(gl.TRIANGLE_STRIP,0,4); });
+    raf=!still&&vis&&!document.hidden?requestAnimationFrame(draw):0; }
+  const wake=()=>{ if(!raf) raf=requestAnimationFrame(draw); };
+  size(); addEventListener('resize',()=>{ size(); wake(); });
+  if(!still){ addEventListener('pointermove',e=>{ mx=e.clientX/innerWidth*2-1; my=1-e.clientY/innerHeight*2; },{passive:true});
+    if('IntersectionObserver' in window) new IntersectionObserver(e=>{ vis=e[e.length-1].isIntersecting; if(vis) wake(); }).observe(cv); document.addEventListener('visibilitychange',wake); }
+  cv.addEventListener('webglcontextlost',e=>{ e.preventDefault(); vis=false; if(!cv.hidden) flat(); });
+  requestAnimationFrame(ms=>{ t0=ms; raf=requestAnimationFrame(draw); });
+}
+const go=()=>{ if(go.d) return; go.d=1; try{ cards3d(); }catch(e){ flat(); } };
+if(document.fonts&&document.fonts.load){ document.fonts.load('italic 800 62px Outfit').then(go,go); setTimeout(go,1500); } else go();
+})();
+</script>
+<script>
+/* ==== price charts (2026-12-23). Every point is a real daily TCGplayer market price (US$) from charts.js, shown in CAD at today's rate. Gaps are never filled in. ==== */
+(function(){
+'use strict';
+const $=id=>document.getElementById(id), still=matchMedia('(prefers-reduced-motion:reduce)').matches, box=$('market'), tape=$('tape');
+const RNG=[['1M',30],['3M',91],['6M',182],['1Y',365],['All',1e5]];
+let D=null, cur=null, rng='1Y', sort='pick', q='', pts=[], geo=null;
+const cad=(v,dp)=>'C$'+usdToCad(v).toLocaleString('en-CA',{minimumFractionDigits:dp==null?2:dp,maximumFractionDigits:dp==null?2:dp});
+const ms=d=>Date.parse(d+'T12:00:00Z'), day=(d,o)=>new Date(ms(d)).toLocaleDateString('en-CA',Object.assign({timeZone:'UTC'},o||{month:'short',day:'numeric',year:'numeric'}));
+const series=(c,n)=>{ const from=ms(D.days[D.days.length-1])-n*864e5, a=[]; D.days.forEach((d,i)=>{ if(c.p[i]!=null&&ms(d)>=from) a.push([d,c.p[i]]); }); return a; };
+const chg=a=>a.length>1?a[a.length-1][1]/a[0][1]-1:null;
+const pct=v=>v==null?'new':(v>0?'+':v<0?'−':'')+Math.abs(v*100).toFixed(1)+'%', tone=v=>v==null?'':v<0?'dn':'up', ink=v=>v<0?'#e8716b':'#4fd69c';
+const img=c=>window.DWCore?DWCore.imageUrl(c.id,400):'';
+const days=()=>RNG.find(r=>r[0]===rng)[1];
+
+function list(){
+  const n=days(), s=q.toLowerCase();
+  const L=D.cards.map((c,i)=>{ const a=series(c,n); return {c,i,a,v:chg(a),px:a.length?a[a.length-1][1]:0}; }).filter(x=>!s||(x.c.n+' '+x.c.s+' '+x.c.no).toLowerCase().includes(s));
+  if(sort==='up') L.sort((a,b)=>(b.v==null?-9:b.v)-(a.v==null?-9:a.v)); if(sort==='down') L.sort((a,b)=>(a.v==null?9:a.v)-(b.v==null?9:b.v)); if(sort==='px') L.sort((a,b)=>b.px-a.px);
+  $('mkList').innerHTML=L.map(x=>{ const lo=Math.min(...x.a.map(p=>p[1])), hi=Math.max(...x.a.map(p=>p[1])), st=Math.max(1,Math.floor(x.a.length/40)), z=x.a.filter((_,i)=>i%st===0||i===x.a.length-1), t0=z.length?ms(z[0][0]):0, t1=z.length?ms(z[z.length-1][0]):1;
+    return `<button type="button" data-id="${x.c.id}" aria-current="${cur===x.c}"><span><strong>${hx(x.c.n)}</strong><em>${hx(x.c.s)} · ${hx(x.c.no)}</em></span>${z.length>1?`<svg viewBox="0 0 62 28" aria-hidden="true"><path stroke="${ink(x.v)}" d="${z.map((p,i)=>(i?'L':'M')+((ms(p[0])-t0)/(t1-t0||1)*62).toFixed(1)+' '+(26-(p[1]-lo)/(hi-lo||1)*24).toFixed(1)).join('')}"/></svg>`:'<span></span>'}<span><i>${cad(x.px,x.px*FX_USD_CAD<1000?2:0)}</i><i class="${tone(x.v)}">${pct(x.v)}</i></span></button>`; }).join('')||'<p>No card matches that. For every card, use <a href="pokemon-cards.html">Pokémon prices</a>.</p>';
+}
+function step(r){ const p=Math.pow(10,Math.floor(Math.log10(r))); return [1,2,2.5,5,10].map(k=>k*p).find(k=>k>=r)||10*p; }
+function plot(anim){
+  const el=$('mkPlot'), W=el.clientWidth, H=el.clientHeight; if(!W||!H) return;
+  const all=pts.map(p=>usdToCad(p[1])), up=chg(pts), col=ink(up); let lo=Math.min(...all), hi=Math.max(...all); if(hi-lo<hi*.02){ lo*=.98; hi*=1.02; }
+  const L=2, R=66, T=16, B=26, pad=(hi-lo)*.08; lo=Math.max(0,lo-pad); hi+=pad; const t0=ms(pts[0][0]), t1=ms(pts[pts.length-1][0]);
+  const X=d=>L+(ms(d)-t0)/(t1-t0||1)*(W-L-R), Y=v=>T+(hi-v)/(hi-lo)*(H-T-B); geo={X,Y,W,H,T,B,R};
+  const s=step((hi-lo)/4); let g=''; for(let v=Math.ceil(lo/s)*s;v<hi;v+=s) g+=`<line class="g" x1="0" x2="${W-R+8}" y1="${Y(v)}" y2="${Y(v)}"/><text x="${W-R+14}" y="${Y(v)+4}">$${v>=1000?v.toLocaleString('en-CA'):+v.toFixed(2)}</text>`;
+  const k=W<460?3:5, long=(t1-t0)/864e5>200; for(let i=0;i<k;i++){ const t=t0+(t1-t0)*i/(k-1), x=L+(W-L-R)*i/(k-1); g+=`<text x="${x}" y="${H-5}" text-anchor="${i?i===k-1?'end':'middle':'start'}">${new Date(t).toLocaleDateString('en-CA',long?{month:'short',year:'numeric',timeZone:'UTC'}:{month:'short',day:'numeric',timeZone:'UTC'})}</text>`; }
+  const line=pts.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(all[i]).toFixed(1)).join(''), e=pts.length-1, ex=X(pts[e][0]), ey=Y(all[e]);
+  el.innerHTML=`<svg aria-hidden="true"><defs><linearGradient id="mkG" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${col}" stop-opacity=".34"/><stop offset="1" stop-color="${col}" stop-opacity="0"/></linearGradient><clipPath id="mkC"><rect id="mkCr" x="-4" y="-20" width="${W+30}" height="${H+30}"/></clipPath></defs>${g}<g clip-path="url(#mkC)"><path fill="url(#mkG)" d="${line}L${ex} ${H-B}L${L} ${H-B}Z"/><path class="ln" stroke="${col}" d="${line}"/></g><g id="mkEnd"><circle class="pulse" cx="${ex}" cy="${ey}" r="5" fill="${col}"/><circle cx="${ex}" cy="${ey}" r="4.500" fill="${col}"/></g><g id="mkX"></g></svg>`;
+  if(anim&&!still&&el.animate){ const r=$('mkCr'); r.animate([{width:'0px'},{width:W+30+'px'}],{duration:1150,easing:'cubic-bezier(.6,0,.2,1)'}); $('mkEnd').animate([{opacity:0},{opacity:0,offset:.88},{opacity:1}],{duration:1250}); }
+}
+let at=null;
+function read(i){ /* price panel: the latest price, or the day under the pointer */
+  const e=pts.length-1, j=i==null?e:i, v=j>0?pts[j][1]/pts[0][1]-1:null; at=i;
+  $('mkNow').textContent=cad(pts[j][1]); const c=$('mkChg'); c.className=tone(v); c.textContent=j===0&&i!=null?'start':pct(v); $('mkWhen').textContent=(j>0?day(pts[0][0])+' to ':'')+day(pts[j][0]);
+  const g=$('mkX'); if(!g) return; if(i==null){ g.innerHTML=''; return; } const x=geo.X(pts[j][0]), y=geo.Y(usdToCad(pts[j][1])); g.innerHTML=`<line class="x" x1="${x}" x2="${x}" y1="${geo.T}" y2="${geo.H-geo.B}"/><circle cx="${x}" cy="${y}" r="6" fill="#fff" stroke="#0b0d12" stroke-width="2.500"/>`;
+}
+function open(c,anim){
+  cur=c; pts=series(c,days()); if(!pts.length) pts=series(c,1e5); const lo=pts.reduce((a,b)=>b[1]<a[1]?b:a), hi=pts.reduce((a,b)=>b[1]>a[1]?b:a);
+  $('mkName').textContent=c.n; $('mkSet').textContent=c.s+' · '+c.no; const im=$('mkImg'); if(im.dataset.id!==String(c.id)){ im.dataset.id=c.id; im.src=img(c); im.alt=c.n+' '+c.no+' card'; if(!still&&im.animate) im.animate([{transform:'perspective(400px) rotateY(180deg)'},{transform:'none'}],{duration:700,easing:'cubic-bezier(.16,1,.3,1)'}); }
+  $('mkStat').innerHTML=`<span>High <b>${cad(hi[1])}</b> ${day(hi[0])}</span><span>Low <b>${cad(lo[1])}</b> ${day(lo[0])}</span>`;
+  $('mkPlot').setAttribute('aria-label',`${c.n} price chart, ${day(pts[0][0])} to ${day(pts[pts.length-1][0])}: from ${cad(pts[0][1])} to ${cad(pts[pts.length-1][1])}. Use the left and right arrow keys to read each day.`);
+  plot(anim); read(null); $('mkList').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',+b.dataset.id===c.id));
+}
+function ticker(){
+  const L=D.cards.map(c=>({c,a:series(c,30)})).filter(x=>x.a.length>1), h=L.map(x=>{ const v=chg(x.a); return `<li>${hx(x.c.n)} <b>${cad(x.a[x.a.length-1][1],0)}</b> <span class="${tone(v)}">${v<0?'▼':'▲'} ${pct(v).replace(/^[+−]/,'')}</span></li>`; }).join('');
+  tape.innerHTML='<ul>'+h+(still?'':h)+'</ul>'; tape.hidden=!L.length; tape.title='Price change over the last 30 days';
+}
+/* the three big cards used to show frozen October prices; the same cards are tracked here, so show today's */
+function showcase(){ const last=D.days[D.days.length-1]; let n=0; document.querySelectorAll('.showcase .pcard').forEach(f=>{ const im=f.querySelector('img'), px=f.querySelector('.px'), m=/product\/(\d+)_/.exec(im?im.src:''), c=m&&D.cards.find(x=>x.id===+m[1]), v=c&&c.p[c.p.length-1]; if(v&&px){ px.dataset.usd=v; px.textContent='~'+fmtCad(usdToCad(v)); n++; } });
+  if(n===3&&$('showNote')) $('showNote').textContent='Market estimates as of '+day(last)+' (TCGplayer via TCGCSV, converted from US dollars), modeled, not verified sales.'; }
+function ready(){
+  D=window.DW_CHARTS; if(!D||!D.cards||!D.cards.length||D.days.length<2) return gone();
+  box.hidden=false; $('mkRng').innerHTML=RNG.map(r=>`<button type="button" aria-pressed="${r[0]===rng}">${r[0]}</button>`).join('');
+  $('mkNote').textContent=`50 chase cards we picked by hand: well-known favourites, not a sales ranking. Ungraded cards. Prices are TCGplayer market estimates from ${day(D.days[0])} on (via TCGCSV), not verified sales, all converted at today's exchange rate. Past prices don't tell you where a card goes next.`;
+  ticker(); showcase(); list(); open(D.cards[0],false);
+  $('mkRng').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; rng=b.textContent; $('mkRng').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b)); list(); open(cur,true); });
+  $('mkList').addEventListener('click',e=>{ const b=e.target.closest('button'); if(!b) return; open(D.cards.find(c=>c.id===+b.dataset.id),true); if(innerWidth<861) box.querySelector('.mk').scrollIntoView({behavior:still?'auto':'smooth',block:'start'}); });
+  $('mkQ').addEventListener('input',e=>{ q=e.target.value.trim(); list(); }); $('mkSort').addEventListener('change',e=>{ sort=e.target.value; list(); $('mkList').scrollTop=0; });
+  const el=$('mkPlot'), hit=e=>{ const x=e.clientX-el.getBoundingClientRect().left; let b=0,m=1e9; pts.forEach((p,i)=>{ const d=Math.abs(geo.X(p[0])-x); if(d<m){ m=d; b=i; } }); read(b); };
+  el.addEventListener('pointermove',hit); el.addEventListener('pointerdown',hit); el.addEventListener('pointerleave',()=>read(null)); el.addEventListener('blur',()=>read(null));
+  el.addEventListener('keydown',e=>{ const k={ArrowLeft:-1,ArrowRight:1}[e.key]; if(!k) return; e.preventDefault(); read(Math.max(0,Math.min(pts.length-1,(at==null?pts.length-1:at)+k))); });
+  let w=0; new ResizeObserver(()=>{ if(el.clientWidth!==w){ w=el.clientWidth; plot(false); read(null); } }).observe(el);
+  if('IntersectionObserver' in window&&!still){ const o=new IntersectionObserver(e=>{ if(e.some(x=>x.isIntersecting)){ o.disconnect(); plot(true); read(null); } },{threshold:.35}); o.observe(el); }
+  const base=heroReadout; heroReadout=function(){ base(); ticker(); list(); open(cur,false); }; /* a fresh exchange rate re-prices everything */
+}
+function gone(){ box.hidden=true; tape.hidden=true; document.querySelectorAll('a[href="#market"]').forEach(a=>a.hidden=true); }
+const s=document.createElement('script'); s.src='charts.js'; s.onload=ready; s.onerror=gone; document.head.appendChild(s);
 })();
 </script>
 </body>
