@@ -1,4 +1,4 @@
-/* Magnus LLP · "Glass Ledger": the Magnus mark cast in refractive glass, floating over a living ledger. */
+/* Magnus LLP · "Glass Ledger": a living ledger. The glass mark is switched off: Magnus has no published logo. */
 (() => {
   const digitsAtlas = () => {
     const c = document.createElement('canvas'); c.width = 640; c.height = 96;
@@ -123,7 +123,7 @@ void main(){
   vec3 bgc = ledger(p, intro);
   vec3 col = bgc; bool hit = false;
   float t0, t1;
-  if (boxHit(ro, rd, vec3(1.7, 1.5, .9), t0, t1)) {
+  if (false && boxHit(ro, rd, vec3(1.7, 1.5, .9), t0, t1)) {
     float t = max(t0, 0.); vec2 h = vec2(1.); hit = false; float minD = 9.;
     for (int i=0; i<110; i++) { h = map(ro + rd*t); minD = min(minD, h.x); if (h.x < .0011) { hit = true; break; } t += h.x*.92; if (t > t1) break; }
     if (hit) {
