@@ -14,8 +14,8 @@
 <meta property="og:locale" content="en_CA">
 <meta property="og:title" content="StuntKey: your AI agent uses your keys without seeing them">
 <meta property="og:description" content="Free and open source. Keys stay in your keychain, the agent gets a stand-in, every key gets a spending cap.">
-<meta property="og:url" content="https://calasautomations.com/privacy/">
-<meta property="og:image" content="https://calasautomations.com/og/home.jpg">
+<meta property="og:url" content="https://calasautomations.com/devtools/stuntkey/">
+<meta property="og:image" content="https://calasautomations.com/devtools/stuntkey/demo/stuntkey-demo.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="/calas-ui.css?v=20261001a">
 <link rel="stylesheet" href="/calas-theme.css?v=20261002a">
@@ -72,6 +72,8 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:"IBM Plex San
   <h1>StuntKey</h1>
   <p class="lede">Your AI coding agent uses your API keys without seeing them. The real key stays in your computer&rsquo;s keychain; the agent only ever gets a stand-in &mdash; a stunt double.</p>
 </div></section>
+<video controls muted playsinline preload="none" poster="demo/stuntkey-demo.png" width="1920" height="1080" style="width:100%;height:auto;border-radius:10px;margin:0 0 14px" aria-label="Silent 30-second demo with a pretend key: a script leaks the key into the chat, then Stunt Key blocks the same script, then the AI gets an answer without the key."><source src="demo/stuntkey-demo.mp4" type="video/mp4"></video>
+  <p><strong><a href="demo/">Try to steal the key yourself</a></strong>, in your browser, with a pretend key.</p>
 <pre style="background:#0B1B2B;color:#E0ECF3;padding:16px;border-radius:10px;overflow:auto"><code>pip install stuntkey
 stuntkey get openai        # opens the key page, you click Copy, it tests and stores the key
 stuntkey install           # connects Claude Code, Cursor, VS Code, Codex and more
