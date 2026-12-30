@@ -174,6 +174,7 @@ function rsShare(e){var L=window.RSI18N,url='https://calasautomations.com/receip
 <script src="/receiptsort/app/i18n.js?v=20261119a"></script>
 <script src="/receiptsort/app/parse.js?v=20261119a"></script>
 <script src="/receiptsort/app/prep.js?v=20261119a"></script>
+<script src="/receiptsort/app/scan.js?v=20261230a"></script>
 <script src="/receiptsort/app/xlsx.js?v=20261119a"></script><!-- bump ?v= here and in sw.js whenever a script changes: the host lets browsers keep files for hours (live site fix 2026-11-13) -->
 <script>
 (function () {
@@ -277,15 +278,24 @@ function rsShare(e){var L=window.RSI18N,url='https://calasautomations.com/receip
     }
     var qsrc = crop || full, qs = Math.min(1, 1000 / Math.max(qsrc.width, qsrc.height)), qc = document.createElement('canvas');
     qc.width = Math.max(1, Math.round(qsrc.width * qs)); qc.height = Math.max(1, Math.round(qsrc.height * qs)); qc.getContext('2d').drawImage(qsrc, 0, 0, qc.width, qc.height);
-    return { canvas: crop || full, full: crop ? full : null, qcanvas: qc, w: W, h: H };
+    return { canvas: crop || full, full: crop ? full : null, qcanvas: qc, scan: scanPaper(src, W, H, big), w: W, h: H };
+  }
+  // 2026-12-30: the paper found, straightened and freed of shadows (scan.js), or null when it is not sure where the paper is.
+  // A failure here must never stop a receipt from being read: the reads below work without it.
+  function scanPaper(src, W, H, big) {
+    try {
+      var c = draw(src, 0, 0, W, H, Math.min(1, 3000 / big));
+      return CalasScan.scan(c.getContext('2d').getImageData(0, 0, c.width, c.height));
+    } catch (e) { console.warn('ReceiptSort: could not straighten this photo, reading it as it is.', e); return null; }
   }
   function decode(blob) {
     return createImageBitmap(blob, { imageOrientation: 'from-image' }).then(function (bmp) { var d = prepare(bmp); if (bmp.close) bmp.close(); return d; });
   }
-  function grey(canvas) {
-    var g = canvas.getContext('2d'), d = g.getImageData(0, 0, canvas.width, canvas.height), p = d.data, n = canvas.width * canvas.height, o = new Uint8ClampedArray(n);
+  function grey(canvas) { return greyPixels(canvas.getContext('2d').getImageData(0, 0, canvas.width, canvas.height)); }
+  function greyPixels(d) {
+    var p = d.data, n = d.width * d.height, o = new Uint8ClampedArray(n);
     for (var i = 0, j = 0; j < n; i += 4, j++) o[j] = p[i] * .299 + p[i + 1] * .587 + p[i + 2] * .114;
-    return { width: canvas.width, height: canvas.height, data: o };
+    return { width: d.width, height: d.height, data: o };
   }
   function toCanvas(img) {
     var c = document.createElement('canvas'); c.width = img.width; c.height = img.height;
@@ -297,15 +307,17 @@ function rsShare(e){var L=window.RSI18N,url='https://calasautomations.com/receip
     return ocrWorker().then(function (w) { return w.setParameters({ tessedit_pageseg_mode: String(psm) }).then(function () { return w.recognize(canvas); }); })
       .then(function (r) { return (r.data && r.data.text || '').trim(); });
   }
-  // Up to four reads of the same picture, each cleaned or laid out differently. Stops at the first read whose numbers add up.
+  // Up to five reads of the same picture, each cleaned or laid out differently. Stops at the first read whose numbers add up.
   // If none does, RSParse.pickBest keeps the least doubtful one (or the amounts that add up across reads).
+  // First the straightened page, when there is one (2026-12-30). Then, as before:
   // 1 smoothed + stretched, as one block of text; 2 black-and-white (Otsu); 3 plain, column layout; 4 the whole photo (if the
   // first three read a crop) or automatic layout.
-  function readCanvas(canvas, qcanvas, onStep, fullCanvas) {
+  function readCanvas(canvas, qcanvas, onStep, fullCanvas, scan) {
     var g = grey(canvas), enh = RSPrep.stretch(RSPrep.smooth(RSPrep.stretch(g))), plain = RSPrep.stretch(g);
     var q = qcanvas ? RSPrep.quality(grey(qcanvas)) : null, texts = [];
     var plan = [function () { return [enh, 6]; }, function () { return [RSPrep.binarize(enh), 6]; }, function () { return [plain, 4]; },
       fullCanvas ? function () { var fg = grey(fullCanvas); return [RSPrep.stretch(RSPrep.smooth(RSPrep.stretch(fg))), 6]; } : function () { return [plain, 3]; }];
+    if (scan) plan.unshift(function () { return [RSPrep.stretch(RSPrep.smooth(RSPrep.stretch(greyPixels(scan)))), 6]; });
     function step(i) {
       if (onStep) onStep(i);
       var p = plan[i]();
@@ -348,7 +360,7 @@ function rsShare(e){var L=window.RSI18N,url='https://calasautomations.com/receip
                 var vp1 = pg.getViewport({ scale: 1 }), vp = pg.getViewport({ scale: Math.min(3, Math.max(1, 1600 / vp1.width)) });
                 var c = document.createElement('canvas'); c.width = vp.width; c.height = vp.height;
                 return pg.render({ canvasContext: c.getContext('2d'), viewport: vp }).promise.then(function () {
-                  var d = prepare(c); return readCanvas(d.canvas, d.qcanvas, onStep, d.full);
+                  var d = prepare(c); return readCanvas(d.canvas, d.qcanvas, onStep, d.full, d.scan);
                 }).then(function (r) { acc.push(r); return acc; });
               });
             }, Promise.resolve([])) : Promise.resolve(null);
@@ -373,7 +385,7 @@ function rsShare(e){var L=window.RSI18N,url='https://calasautomations.com/receip
   }
   function readFile(file, onStep) {
     var isPdf = /pdf$/i.test(file.type) || /\.pdf$/i.test(file.name);
-    return isPdf ? readPdf(file, onStep) : decode(file).then(function (d) { return readCanvas(d.canvas, d.qcanvas, onStep, d.full); });
+    return isPdf ? readPdf(file, onStep) : decode(file).then(function (d) { return readCanvas(d.canvas, d.qcanvas, onStep, d.full, d.scan); });
   }
 
   // ---- the table ---------------------------------------------------------------------------------

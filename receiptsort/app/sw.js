@@ -1,8 +1,8 @@
 // ReceiptSort offline support: its own page, rules and the reading engine are kept
 // on the device after the first use. Receipts themselves are never stored or sent.
-const CACHE = 'receiptsort-v7';   // v7 (2026-11-19): replaces both earlier v6 caches (the live site and expert-1 each had one)
+const CACHE = 'receiptsort-v8'; // v8 (2026-12-30): adds scan.js
 const V = '?v=20261119a';   // same as the ?v= on the page's script tags
-const OWN = ['/receiptsort/app/', '/receiptsort/app/index.html', '/receiptsort/app/i18n.js' + V, '/receiptsort/app/parse.js' + V, '/receiptsort/app/prep.js' + V, '/receiptsort/app/xlsx.js' + V, '/receiptsort/app/manifest.json'];
+const OWN = ['/receiptsort/app/', '/receiptsort/app/index.html', '/receiptsort/app/i18n.js' + V, '/receiptsort/app/parse.js' + V, '/receiptsort/app/prep.js' + V, '/receiptsort/app/scan.js?v=20261230a', '/receiptsort/app/xlsx.js' + V, '/receiptsort/app/manifest.json'];
 self.addEventListener('install', (e) => { e.waitUntil(caches.open(CACHE).then((c) => c.addAll(OWN))); self.skipWaiting(); });
 self.addEventListener('activate', (e) => {
   e.waitUntil(caches.keys().then((k) => Promise.all(k.filter((x) => x !== CACHE).map((x) => caches.delete(x)))).then(() => self.clients.claim()));
