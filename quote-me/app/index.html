@@ -2,41 +2,25 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>Quote Me</title>
+    <link rel="icon" href="/quote-me/app/favicon.ico" sizes="any" />
+    <link rel="preload" href="/quote-me/app/fonts/IBMPlexSans-400.woff2" as="font" type="font/woff2" crossorigin />
+    <style>
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:400;font-display:swap;src:url('/quote-me/app/fonts/IBMPlexSans-400.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:500;font-display:swap;src:url('/quote-me/app/fonts/IBMPlexSans-500.woff2') format('woff2')}
+@font-face{font-family:'IBM Plex Sans';font-style:normal;font-weight:600;font-display:swap;src:url('/quote-me/app/fonts/IBMPlexSans-600.woff2') format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:400;font-display:swap;src:url('/quote-me/app/fonts/LibreBaskerville-400.woff2') format('woff2')}
+@font-face{font-family:'Libre Baskerville';font-style:normal;font-weight:700;font-display:swap;src:url('/quote-me/app/fonts/LibreBaskerville-700.woff2') format('woff2')}
+    </style>
+    <meta name="theme-color" content="#0B2E45" />
+    <link rel="manifest" href="/quote-me/app/manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="/quote-me/app/apple-touch-icon.png" />
     <meta name="description" content="Record a job-site voice note, review the quote, send the PDF." />
-    <!-- 2026-12-04 OUTAGE FIX: the 2026-11-21 build (index-BV9UqtXs.js) was made without VITE_API_BASE_URL, so the app sent
-         sign-in and sign-up to calasautomations.com/api/... (a static site, answers 405) instead of the Quote Me server.
-         This sends every /api/ call to the real server. Remove it once the app is rebuilt with VITE_API_BASE_URL set. -->
-    <script>
-      (function () {
-        var API = 'https://quoteme.calasdan.workers.dev', f = window.fetch;
-        window.fetch = function (u, o) {
-          if (typeof u === 'string' && u.indexOf('/api/') === 0) u = API + u;
-          return f.call(this, u, o);
-        };
-      })();
-    </script>
-    <script type="module" crossorigin src="/quote-me/app/assets/index-BV9UqtXs.js"></script>
-    <link rel="stylesheet" crossorigin href="/quote-me/app/assets/index-B8oJmnSy.css">
-    <!-- 2026-12-04: the Sign in / Create account tabs were dark text on a dark fill (a global button rule beat the tab rule), so the labels could not be read. -->
-    <!-- Same cause for the top menu: muted grey text was sitting on a dark fill. Root cause in the app's CSS: the rule
-         button:not(.secondary):not(.danger):not(.linklike):not(.link-button){background:var(--accent)} outranks 'nav.topbar button' and '.auth-tabs button'. -->
-    <style>.auth-tabs button,nav.topbar button{background:transparent!important}</style>
+    <script type="module" crossorigin src="/quote-me/app/assets/index-Cnrsd6iP.js"></script>
+    <link rel="stylesheet" crossorigin href="/quote-me/app/assets/index-CocESv5U.css">
   </head>
   <body>
-    <div id="root"></div>
-    <!-- 2026-12-04: links ending in ?signup (for example from our emails) open straight on "Create account" instead of "Sign in".
-         Remove this once LoginPage reads the link itself (source: ventures/apps/sitequote/app/src/pages/LoginPage.tsx). -->
-    <script>
-      (function () {
-        if (!/[?&#/]signup\b/i.test(location.search + location.hash)) return;
-        var tries = 0, t = setInterval(function () {
-          var tab = [].filter.call(document.querySelectorAll('.auth-tabs [role=tab]'), function (b) { return /create account/i.test(b.textContent); })[0];
-          if (tab) { if (tab.getAttribute('aria-selected') !== 'true') tab.click(); clearInterval(t); }
-          else if (++tries > 80) clearInterval(t);
-        }, 100);
-      })();
-    </script>
+    <div id="root"></div>
   </body>
 </html>
